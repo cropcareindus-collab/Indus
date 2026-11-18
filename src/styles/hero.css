@@ -1,0 +1,997 @@
+/* ========================================================
+   Cinematic Hero Section & Credentials Motion System
+   Inspired by Reference Website Standard
+   ======================================================== */
+
+.hero-section {
+  position: relative;
+  background-color: #030E07;
+  color: #FFFFFF;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-top: max(112px, clamp(100px, 12vh, 136px));
+  padding-bottom: clamp(64px, 8vh, 96px);
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0;
+  border-top: none;
+}
+
+.hero-section.hero-height-compact {
+  min-height: clamp(520px, 75vh, 680px);
+}
+
+.hero-section.hero-height-standard {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.hero-section.hero-height-tall {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.hero-section.hero-height-fullscreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (max-width: 768px) {
+
+  .hero-section,
+  .hero-section.hero-height-compact,
+  .hero-section.hero-height-standard,
+  .hero-section.hero-height-tall,
+  .hero-section.hero-height-fullscreen {
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: max(88px, calc(env(safe-area-inset-top, 0px) + 80px));
+    padding-bottom: max(68px, calc(env(safe-area-inset-bottom, 0px) + 60px));
+    box-sizing: border-box;
+  }
+}
+
+/* Subtle architectural divider transitioning from hero to next section */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.12) 75%, transparent 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Cinematic Agricultural Landscape & Media Layer - Smooth GPU-Accelerated Parallax */
+.hero-cinematic-bg {
+  position: absolute;
+  inset: -40px 0 -40px 0;
+  height: calc(100% + 80px);
+  background-color: #0b1c10;
+  background-size: cover;
+  background-position: center 36%;
+  background-repeat: no-repeat;
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform;
+  transform: translate3d(0, var(--hero-scroll-parallax, 0px), 0);
+}
+
+/* Bottom-to-Top Cinematic Hero Background Reveal following Intro */
+@keyframes heroBgRevealUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--hero-scroll-parallax, 0px) + 16px), 0);
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, var(--hero-scroll-parallax, 0px), 0);
+  }
+}
+
+html.intro-active .hero-cinematic-bg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(0, calc(var(--hero-scroll-parallax, 0px) + 16px), 0);
+}
+
+html.intro-active .site-header-wrapper {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.hero-cinematic-bg.hero-bg-revealing {
+  animation: heroBgRevealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html.intro-active .hero-cinematic-bg,
+  .hero-cinematic-bg.hero-bg-revealing {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+
+
+
+.hero-image-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--hero-fit, cover);
+  object-position: var(--hero-pos-desktop, center 36%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+
+@media (max-width: 640px) {
+  .hero-image-element {
+    object-position: var(--hero-pos-mobile, var(--hero-pos-desktop, center center));
+  }
+}
+
+.hero-video-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+  pointer-events: none;
+  z-index: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  opacity: 1;
+}
+
+.hero-video-element.is-playing {
+  opacity: 1;
+}
+
+html.intro-active .hero-video-element {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 768px) {
+  .hero-video-element {
+    object-position: center center;
+  }
+
+  .hero-video-desktop {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hero-video-mobile {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-element {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+
+/* Multi-stop Editorial Gradient Overlays for High Legibility & Cinematic Visibility */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(3, 14, 7, 0.90) 0%,
+      rgba(3, 14, 7, 0.80) 45%,
+      rgba(3, 14, 7, 0.44) 78%,
+      rgba(3, 14, 7, 0.28) 100%),
+    linear-gradient(180deg,
+      rgba(3, 14, 7, 0.55) 0%,
+      transparent 35%,
+      rgba(3, 14, 7, 0.88) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .hero-overlay {
+    background:
+      linear-gradient(180deg,
+        rgba(3, 14, 7, 0.86) 0%,
+        rgba(3, 14, 7, 0.76) 48%,
+        rgba(3, 14, 7, 0.92) 100%);
+  }
+}
+
+.hero-content-wrap {
+  width: 100%;
+  max-width: 820px;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+/* Intro-to-Home Animation Synchronization
+   Guarantees hero content never appears prematurely during or behind intro */
+html.intro-active .hero-content-wrap,
+.hero-content-wrap.hero-waiting {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.intro-active .hero-content-wrap *,
+.hero-content-wrap.hero-waiting * {
+  animation: none !important;
+}
+
+.hero-content-wrap.hero-revealed {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease-out;
+}
+
+/* 1. Introductory Eyebrow Badge (Step 1: subtle fade-in) */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(4, 20, 11, 0.72);
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: clamp(0.74rem, 1.3vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #E6F8EA;
+  margin-bottom: clamp(14px, 2.2vw, 18px);
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  animation: heroBadgeFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.hero-badge-rule {
+  width: 20px;
+  height: 1px;
+  background: rgba(74, 222, 128, 0.45);
+  display: inline-block;
+  margin-left: 2px;
+}
+
+.hero-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-action-green);
+  box-shadow: 0 0 10px var(--color-action-green);
+  animation: pulseDot 2s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+
+  70% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 8px rgba(37, 211, 102, 0);
+  }
+
+  100% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* 2. Editorial Hero Headline (Cinematic staggered text entrance) */
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.45rem, 4.6vw, 3.85rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.14;
+  margin-bottom: clamp(16px, 2.2vw, 22px);
+  letter-spacing: -0.028em;
+  max-width: 800px;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+}
+
+.hero-title-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.hero-title-line1 {
+  color: #FFFFFF;
+  animation: heroLineFadeUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.hero-title-line2 {
+  display: inline-block;
+  animation: heroLineFadeUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+/* 3. Highlighted heading text (Elegant subtle gold/green radiance) */
+.hero-gradient-text {
+  background: linear-gradient(135deg, #4ADE80 15%, #FDE047 88%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* 4. Telugu Brand Motto Banner (Step 4: soft fade-in) */
+.hero-telugu-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: rgba(245, 158, 11, 0.11);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-left: 3.5px solid #F59E0B;
+  padding: 6px 16px;
+  border-radius: 4px 10px 10px 4px;
+  margin-bottom: clamp(16px, 2.4vw, 22px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-telugu);
+  font-size: clamp(0.96rem, 1.6vw, 1.08rem);
+  font-weight: 500;
+  color: #FEF3C7;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  will-change: transform, opacity;
+  animation: heroBannerFadeIn 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both;
+}
+
+/* 5. Hero Supporting Paragraph (Step 5: fade-in after heading) */
+.hero-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  line-height: 1.74;
+  color: #E0EFE5;
+  font-weight: 400;
+  letter-spacing: -0.008em;
+  margin-bottom: clamp(24px, 3.2vw, 32px);
+  max-width: 680px;
+  box-sizing: border-box;
+  text-wrap: pretty;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  will-change: transform, opacity;
+  animation: heroDescFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
+}
+
+/* Refined Primary/Secondary Hero CTA Container */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 480px) {
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    max-width: none;
+  }
+}
+
+/* Shared Base Ergonomics — Clean, compact silhouette within 46-52px height */
+.hero-btn-primary,
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 10px;
+  /* Sophisticated architectural silhouette, not oversized bubbly pill */
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+  transition: all 0.22s var(--ease-out-expo);
+  cursor: pointer;
+  position: relative;
+  line-height: 1;
+}
+
+/* 6. Primary Button (Step 6: "Explore Products" subtle entrance) */
+.hero-btn-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(135deg, #128A46 0%, #0E733A 46%, #085527 100%);
+  color: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid rgba(74, 222, 128, 0.44);
+  border-top-color: rgba(134, 239, 172, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 4px 18px rgba(3, 24, 12, 0.42),
+    0 1px 3px rgba(0, 0, 0, 0.22);
+  padding: 0 25px;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-shadow: 0 1px 2px rgba(2, 20, 10, 0.35);
+  will-change: transform, opacity;
+  animation: heroBtnEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.70s both;
+}
+
+.hero-btn-primary:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(135deg, #159B4F 0%, #108241 46%, #0A602D 100%);
+  border-color: rgba(134, 239, 172, 0.65);
+  border-top-color: rgba(187, 247, 208, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 24px rgba(3, 24, 12, 0.48),
+    0 2px 5px rgba(0, 0, 0, 0.2);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.hero-btn-primary:active {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(3, 24, 12, 0.35);
+  transition-duration: 0.08s;
+}
+
+.hero-btn-primary .hero-btn-arrow {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-btn-primary:hover .hero-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* 7. Secondary Button (Step 7: "Contact Us" subtle entrance after primary button) */
+.hero-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  will-change: transform, opacity;
+  animation: heroBtnEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.82s both;
+}
+
+.hero-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.hero-btn-secondary:active {
+  transform: translateY(1px) scale(0.985);
+  background: rgba(255, 255, 255, 0.12);
+  transition-duration: 0.1s;
+}
+
+.hero-btn-secondary:focus-visible,
+.hero-btn-primary:focus-visible {
+  outline: 2px solid var(--color-action-green);
+  outline-offset: 3px;
+}
+
+.hero-btn-secondary .hero-btn-icon {
+  flex-shrink: 0;
+  color: #D4E5D8;
+  transition: color 0.2s ease;
+}
+
+.hero-btn-secondary:hover .hero-btn-icon {
+  color: #FFFFFF;
+}
+
+/* Mobile Content & Button Refinements (<= 768px) */
+@media (max-width: 768px) {
+  .hero-content-wrap {
+    max-width: 100%;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(8, 36, 18, 0.72);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-size: clamp(0.67rem, 2.05vw, 0.74rem);
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    color: #E2F8E7;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-badge-rule {
+    display: none;
+  }
+
+  .hero-badge .dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 8.2vw, 2.55rem);
+    font-weight: 700;
+    line-height: 1.14;
+    margin-bottom: 12px;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  .hero-title-line {
+    display: block;
+  }
+
+  .hero-title-line1 {
+    color: #FFFFFF;
+  }
+
+  .hero-title-line2 {
+    display: inline-block;
+    margin-top: 3px;
+  }
+
+  .hero-telugu-banner {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-left: 3.5px solid #F59E0B;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: var(--font-telugu);
+    font-size: clamp(0.92rem, 3.4vw, 1.02rem);
+    font-weight: 500;
+    line-height: 1.5;
+    color: #FEF3C7;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hero-desc {
+    font-family: var(--font-body);
+    font-size: clamp(0.90rem, 2.9vw, 0.98rem);
+    line-height: 1.65;
+    color: #D6E8DC;
+    font-weight: 400;
+    margin-bottom: clamp(18px, 4.5vw, 22px);
+    max-width: 100%;
+    letter-spacing: -0.005em;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 2px;
+    margin-bottom: 0;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    box-sizing: border-box;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 768px) {
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: auto;
+    flex: 0 1 auto;
+    padding: 0 22px;
+  }
+}
+
+/* 6. Right Column Showcase Card */
+.hero-card-showcase {
+  background: radial-gradient(circle at 50% 0%, rgba(18, 56, 34, 0.92) 0%, rgba(6, 25, 14, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 4vw, 28px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(37, 211, 102, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  animation: heroSequencedFade 0.85s var(--ease-out-expo) 0.3s both;
+}
+
+.hero-circle-emblem {
+  max-width: 260px;
+  width: 100%;
+  border-radius: 50%;
+  border: 3px solid rgba(37, 211, 102, 0.35);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(37, 211, 102, 0.18);
+  margin: 0 auto clamp(14px, 3vw, 20px) auto;
+  display: block;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.hero-card-showcase:hover .hero-circle-emblem {
+  transform: scale(1.03) rotate(1deg);
+}
+
+.hero-spotlight-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.hero-spotlight-img-frame {
+  width: 76px;
+  height: 86px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero-spotlight-img-frame img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Sequenced CSS Entrance Animations for Hero (Items 1 - 7) */
+@keyframes heroBadgeFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroLineFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroHeadingFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroHighlightReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(0.92);
+    transform: translateY(6px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroBannerFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroDescFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroBtnEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fallback for other elements */
+@keyframes heroSequencedFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================================
+   Reference-Inspired Credentials & Metrics Section
+   "Our Legacy of Precision"
+   ======================================================== */
+.credentials-section {
+  position: relative;
+  background: linear-gradient(180deg, #030C07 0%, #061B10 50%, #030C07 100%);
+  color: #FFFFFF;
+  padding: clamp(72px, 8vw, 96px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  scroll-margin-top: 100px;
+}
+
+
+.credentials-ambient {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 50%, rgba(37, 211, 102, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 90% 50%, rgba(229, 168, 23, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Clean 2x2 grid on ALL mobile viewports (320px - 992px) */
+  gap: clamp(10px, 3vw, 16px);
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 993px) {
+  .credentials-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+.credential-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(16px, 3.5vw, 28px) clamp(10px, 2.5vw, 20px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-normal);
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.credential-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(37, 211, 102, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.credential-icon-orb {
+  position: relative;
+  width: clamp(42px, 8vw, 54px);
+  height: clamp(42px, 8vw, 54px);
+  border-radius: 50%;
+  background: #092617;
+  border: 1px solid #1E5033;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(10px, 2vw, 16px);
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.2);
+  transition: transform var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.credential-item:hover .credential-icon-orb {
+  transform: scale(1.06);
+  border-color: var(--color-action-green);
+  box-shadow: 0 0 24px rgba(37, 211, 102, 0.35);
+}
+
+.credential-number {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 4.8vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+.credential-label-top {
+  font-family: var(--font-heading);
+  font-size: clamp(0.64rem, 2vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-sage-300);
+}
+
+.credential-label-bottom {
+  font-family: var(--font-heading);
+  font-size: clamp(0.70rem, 2.2vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--color-action-green);
+  margin-bottom: 6px;
+}
+
+.credential-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 2vw, 0.84rem);
+  color: var(--color-sage-400);
+  line-height: 1.45;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html.intro-active .hero-content-wrap,
+  .hero-content-wrap.hero-waiting,
+  .hero-content-wrap.hero-revealed,
+  .hero-badge,
+  .hero-title,
+  .hero-title-line,
+  .hero-title-line1,
+  .hero-title-line2,
+  .hero-gradient-text,
+  .hero-telugu-banner,
+  .hero-desc,
+  .hero-actions,
+  .hero-btn-primary,
+  .hero-btn-secondary,
+  .hero-card-showcase,
+  .hero-cinematic-bg,
+  .credential-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
