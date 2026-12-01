@@ -62,7 +62,7 @@ export default function Seeds() {
               onClick={() => setParams(crop === c ? {} : { crop: slugify(c) }, { replace: true, preventScrollReset: true })} />
           ))}
         </div>
-        <p className="mt-6 text-right text-[14px] font-semibold text-ink/55" aria-live="polite"><span className="text-ink">{pad2(list.length)}</span> / {seeds.length}</p>
+        <p className="mt-6 text-right text-[14px] font-semibold text-ink/70" aria-live="polite"><span className="text-ink">{pad2(list.length)}</span> / {seeds.length}</p>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
           {list.map((s, i) => <Reveal key={s.id} delay={(i % 4) * 60} className="h-full"><SeedCard s={s} /></Reveal>)}
         </div>
@@ -94,7 +94,7 @@ function CropChip({ active, onClick, en, te, n }: { active: boolean; onClick: ()
       className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-all duration-300 ${active ? 'bg-leaf-700 text-white shadow-[0_8px_18px_-8px_rgba(12,26,18,.5)]' : 'bg-white text-ink/75 ring-1 ring-ink/10 hover:ring-ink/25'}`}>
       {te && <span className="pg-telugu">{te.split('/')[0].trim()}</span>}
       <span className={te ? (active ? 'text-white/75' : 'text-ink/50') : ''}>{en}</span>
-      <span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20' : 'bg-paper text-ink/55'}`}>{n}</span>
+      <span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20' : 'bg-paper text-ink/70'}`}>{n}</span>
     </button>
   )
 }

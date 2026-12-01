@@ -123,7 +123,7 @@ export default function Products() {
 
         <div className="mt-8 flex items-end justify-between gap-4">
           <h2 className="font-display text-[26px] font-extrabold tracking-[-0.02em] text-ink md:text-[34px]">{group ?? 'All products'}</h2>
-          <p className="shrink-0 text-[14px] font-semibold text-ink/55" aria-live="polite">
+          <p className="shrink-0 text-[14px] font-semibold text-ink/70" aria-live="polite">
             <span className="text-ink">{pad2(list.length)}</span> / {products.length}
           </p>
         </div>
@@ -166,7 +166,7 @@ function Chip({ active, onClick, label, count, tint = '#1f6d42' }: { active: boo
       className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-all duration-300 ${active ? 'text-white shadow-[0_8px_18px_-8px_rgba(12,26,18,.5)]' : 'bg-paper text-ink/75 ring-1 ring-ink/10 hover:ring-ink/25'}`}
       style={active ? { background: tint } : undefined}>
       {label}
-      <span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20 text-white' : 'bg-white text-ink/55 ring-1 ring-ink/5'}`}>{count}</span>
+      <span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20 text-white' : 'bg-white text-ink/70 ring-1 ring-ink/5'}`}>{count}</span>
     </button>
   )
 }

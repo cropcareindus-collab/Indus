@@ -40,7 +40,7 @@ export default function Gallery() {
             <Tab active={!cat} label="All" n={gallery.length} onClick={() => setParams({}, { replace: true, preventScrollReset: true })} />
             {CATS.map(c => <Tab key={c} active={cat === c} label={c} n={counts[c]} onClick={() => setParams(cat === c ? {} : { cat: slugify(c) }, { replace: true, preventScrollReset: true })} />)}
           </div>
-          <p className="ml-auto text-[14px] font-semibold text-ink/55" aria-live="polite"><span className="text-ink">{pad2(items.length)}</span> / {gallery.length}</p>
+          <p className="ml-auto text-[14px] font-semibold text-ink/70" aria-live="polite"><span className="text-ink">{pad2(items.length)}</span> / {gallery.length}</p>
         </div>
 
         <div className="pg-masonry mt-8">
@@ -77,7 +77,7 @@ function Tab({ active, label, n, onClick }: { active: boolean; label: string; n:
   return (
     <button type="button" onClick={onClick} aria-pressed={active}
       className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-all duration-300 ${active ? 'bg-leaf-700 text-white shadow-[0_8px_18px_-8px_rgba(12,26,18,.5)]' : 'bg-white text-ink/75 ring-1 ring-ink/10 hover:ring-ink/25'}`}>
-      {label}<span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20' : 'bg-paper text-ink/55'}`}>{n}</span>
+      {label}<span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20' : 'bg-paper text-ink/70'}`}>{n}</span>
     </button>
   )
 }
