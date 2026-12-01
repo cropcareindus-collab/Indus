@@ -23,3 +23,20 @@ export const NAV = [
 ] as const
 export const PHONE_TEL = 'tel:04024110478'
 export const CARE_TEL = 'tel:+918886069143'
+
+/** Fired when the intro's portal starts opening (the hero camera settles in sync). Also fired by markIntroDone. */
+let portal = false
+const psubs = new Set<() => void>()
+export const introPortal = () => portal || done
+export function markIntroPortal() {
+  if (portal) return
+  portal = true
+  psubs.forEach(f => f())
+  psubs.clear()
+}
+export function onIntroPortal(f: () => void) {
+  if (portal || done) { f(); return () => {} }
+  psubs.add(f)
+  const off = onIntroDone(f)
+  return () => { psubs.delete(f); off() }
+}

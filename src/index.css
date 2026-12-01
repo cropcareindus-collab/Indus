@@ -57,3 +57,25 @@ html.lenis, html.lenis body { height: auto; }
   .reveal { opacity: 1; transform: none; }
   .icc-marquee { animation: none; }
 }
+
+/* ---------- Hero v2: aerial field + soil plinth stage ---------- */
+.hx { --W: min(300px, 78vw); --H: 42svh; --sb: 62px; --contact: calc(var(--sb) + var(--W) * .263); }
+@media (min-width: 768px) { .hx { --W: min(40vw, 62svh); --H: 42svh; --sb: 4.5svh; } }
+.hx-stage { position: absolute; left: 50%; bottom: 0; width: var(--W); height: 100%; margin-left: calc(var(--W) / -2); }
+@media (min-width: 1024px) { .hx-stage { left: 73%; } }
+.hx-plinth { position: absolute; left: 0; width: 100%; bottom: calc(var(--sb) - var(--W) * .02); aspect-ratio: 3 / 2; pointer-events: none; }
+.hx-plinth img { width: 100%; height: 100%; object-fit: contain; }
+.hx-plinth-front { -webkit-mask-image: linear-gradient(180deg, transparent 55.2%, #000 57%); mask-image: linear-gradient(180deg, transparent 55.2%, #000 57%); }
+.hx-subject { position: absolute; left: 50%; bottom: var(--contact); height: var(--H); transform: translateX(-50%); width: calc(var(--W) * .9); display: flex; align-items: flex-end; justify-content: center; perspective: 900px; }
+.hx-ghost { position: absolute; inset-inline: 0; bottom: calc(var(--contact) + var(--H) + 6px); text-align: center; font-size: 16.4vw; line-height: .78; }
+@media (min-width: 768px) { .hx-ghost { font-size: 15vw; } }
+.hx-badge { position: absolute; left: calc(50% + var(--W) * .27); bottom: calc(var(--contact) + var(--H) * .58); }
+@media (max-width: 767px) { .hx-badge { display: none; } }
+.hx-label { position: absolute; left: calc(50% + var(--W) * .27); bottom: calc(var(--contact) + var(--H) * .22); }
+.hx-copy { position: absolute; left: 20px; right: 20px; top: 86px; }
+@media (min-width: 768px) { .hx-copy { left: max(5vw, calc((100vw - 1320px) / 2 + 32px)); right: auto; top: auto; width: min(46vw, 700px); bottom: calc(4.5svh + 52px + 4svh); } }
+@keyframes hx-kb { from { transform: scale(1.04) translate3d(0,0,0); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
+.hx-kb { animation: hx-kb 26s ease-in-out infinite alternate; transform-origin: 40% 50%; }
+@keyframes hx-dust { 0% { opacity: .85; transform: translateX(-50%) scale(.3); } 100% { opacity: 0; transform: translateX(-50%) scale(1.6) translateY(-14px); } }
+.hx-dust { animation: hx-dust .9s cubic-bezier(.2,.8,.2,1) forwards; }
+@media (prefers-reduced-motion: reduce) { .hx-kb { animation: none; } }
