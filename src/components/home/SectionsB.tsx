@@ -149,7 +149,7 @@ export function VideoMoment() {
   return (
     <section ref={ref} aria-labelledby="video-h" className="relative py-10 sm:py-16">
       <div ref={wipe} className="relative mx-3 overflow-hidden rounded-[32px] bg-leaf-950 sm:mx-6" style={{ clipPath: prefersReduced() ? undefined : 'circle(14% at 50% 50%)' }}>
-        <img src={opt('/images/gallery/indus-field-paddy-paidipalle-dense.jpg', 1600)} alt="" className="absolute inset-0 size-full object-cover opacity-35 blur-[2px]" loading="lazy" />
+        <img src={opt('/images/gallery/indus-field-paddy-paidipalle-dense.jpg', 1600)} srcSet={`${opt('/images/gallery/indus-field-paddy-paidipalle-dense.jpg', 800)} 800w, ${opt('/images/gallery/indus-field-paddy-paidipalle-dense.jpg', 1600)} 1600w`} sizes="100vw" alt="" className="absolute inset-0 size-full object-cover opacity-35 lg:blur-[2px]" loading="lazy" decoding="async" />
         <div className="absolute inset-0 bg-gradient-to-br from-leaf-950/90 via-leaf-950/60 to-soil-800/70" />
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-[1fr_auto]">
           <div className="text-white">
@@ -216,7 +216,7 @@ export function Network() {
           {dealers.slice(0, 5).map((g, k) => (
             <Reveal key={g.id} delay={k * 70} className={cn(k === 0 && 'col-span-2')}>
               <figure className="group overflow-hidden rounded-[24px] border border-black/[.06] bg-white p-1.5 shadow-[0_14px_30px_-20px_rgba(12,26,18,.4)]">
-                <Img src={opt(g.imageUrl, k === 0 ? 1600 : 800)} fallback={g.imageUrl} alt={g.altText || g.title} ratio={k === 0 ? '16/9' : '1/1'} className="rounded-[19px]" imgClassName="group-hover:scale-[1.04]" />
+                <Img src={opt(g.imageUrl, k === 0 ? 1600 : 800)} srcSet={k === 0 ? `${opt(g.imageUrl, 800)} 800w, ${opt(g.imageUrl, 1600)} 1600w` : undefined} sizes={k === 0 ? '(min-width: 1024px) 60vw, 100vw' : undefined} fallback={g.imageUrl} alt={g.altText || g.title} ratio={k === 0 ? '16/9' : '1/1'} className="rounded-[19px]" imgClassName="group-hover:scale-[1.04]" />
                 <figcaption className="px-2 pb-2 pt-2 text-[13px] font-semibold leading-snug text-ink/75"><span className="line-clamp-2">{g.title}</span></figcaption>
               </figure>
             </Reveal>

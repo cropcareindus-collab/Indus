@@ -42,6 +42,13 @@ html.lenis, html.lenis body { height: auto; }
 .reveal.is-in { opacity: 1; transform: none; }
 .reveal.is-now { opacity: 1; transform: none; transition: none; }
 .anim-off, .anim-off * { animation-play-state: paused !important; }
+/* hero pack swap + drag tilt (CSS, replaces the motion library on the first-paint path) */
+@keyframes hx-swap { from { opacity: 0; transform: translate3d(0,-7%,0); } }
+@keyframes icc-fadeup { from { opacity: 0; transform: translate3d(0,8px,0); } }
+.icc-fadeup { animation: icc-fadeup .35s cubic-bezier(.2,.8,.2,1) both; }
+.hx-swap { animation: hx-swap .45s cubic-bezier(.25,.8,.25,1) both; }
+.hx-tilt { transform: rotateY(calc(var(--rot, 0) * 1deg)); }
+.hx-tilt .hx-rim { opacity: calc(.55 + var(--rot, 0) * .03); }
 /* Phones / tablets: no live blur, drop-shadow or blur filters (they repaint every scroll frame on mid-range phones);
    translucent bars and cards get a solid-enough tint instead. */
 @media (max-width: 1023px) {
@@ -132,3 +139,5 @@ html.lenis, html.lenis body { height: auto; }
   .hx-badge { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .hx-drift > picture, .hx-drift > video { animation: none; } }
+
+@media (prefers-reduced-motion: reduce) { .hx-swap, .icc-fadeup { animation: none; } }

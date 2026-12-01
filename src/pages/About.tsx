@@ -8,9 +8,9 @@ import { StudioPack, useCutoutsState } from '../components/catalog/StudioPack'
 import { tiltHandlers } from '../components/catalog/ProductCard'
 
 const LEADERS = [
-  { name: 'K. Narendranath Dut', qual: 'M. Sc (Ag)', role: 'Managing Director', img: '/images/branding/indus/md-narendranath-dut.png',
+  { name: 'K. Narendranath Dut', qual: 'M. Sc (Ag)', role: 'Managing Director', img: '/images/branding/indus/md-narendranath-dut.webp',
     line: 'Leading technical formulation, scientific crop trial strategy, and corporate governance.' },
-  { name: 'K. Anoopkumar', qual: 'B. Sc (Ag), APMP, IIMC Kolkata', role: 'Director, Sales & Marketing', img: '/images/branding/indus/director-anoopkumar.png',
+  { name: 'K. Anoopkumar', qual: 'B. Sc (Ag), APMP, IIMC Kolkata', role: 'Director, Sales & Marketing', img: '/images/branding/indus/director-anoopkumar.webp',
     line: 'Spearheading pan-India distribution channels, dealer network empowerment, and market growth.' },
 ]
 

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
 import { products, seeds, groupOf } from '../../lib/data'
 import { SectionHeading, Img, Reveal, Button, ArrowIcon, cn } from '../ui'
 import { useVisible, useCount, useCutouts, prefersReduced, pad2 } from './hooks'
@@ -84,11 +83,9 @@ export function NeedPicker() {
           ))}
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-          <AnimatePresence mode="wait">
-            <motion.p key={need.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="text-[15px] text-ink/75">
+          <p key={need.key} className="icc-fadeup text-[15px] text-ink/75">
               <b className="font-display text-2xl text-ink">{list.length}</b> products in {need.groups.join(', ')}
-            </motion.p>
-          </AnimatePresence>
+          </p>
           <Button to={viewAll} variant="secondary" size="sm">View all {list.length} <ArrowIcon /></Button>
         </div>
       </div>

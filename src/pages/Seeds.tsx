@@ -42,7 +42,7 @@ export default function Seeds() {
             {fan.map((f, i) => (
               <div key={f.c} className="absolute w-[31%]" style={{ left: `${(i % 3) * 34.5}%`, top: i < 3 ? '0%' : '50%', transform: `translateY(${i % 2 ? 18 : 0}px)` }}>
                 <div className="pg-float relative overflow-hidden rounded-[22px] border-[3px] border-white/80 shadow-[0_24px_44px_-18px_rgba(0,0,0,.65)]" style={{ '--r': `${(i % 3 - 1) * 4}deg`, animationDelay: `${-i * 1.3}s` } as CSSProperties}>
-                  <img src={f.img} alt="" className="aspect-square w-full object-cover" />
+                  <img src={f.img} alt="" loading="lazy" decoding="async" className="aspect-square w-full object-cover" />
                   <span className="pg-telugu absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2 pb-1.5 pt-6 text-center text-[15px] font-bold text-white">{f.te}</span>
                 </div>
               </div>
@@ -85,7 +85,7 @@ export default function Seeds() {
 
       <section className="container-site pb-20">
         <Reveal className="relative overflow-hidden rounded-[32px] bg-leaf-900 text-white">
-          <img src="/media/v2/crops/chilli-1600.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" loading="lazy" />
+          <img src="/media/v2/crops/chilli-1600.webp" srcSet="/media/v2/crops/chilli-800.webp 800w, /media/v2/crops/chilli-1600.webp 1600w" sizes="100vw" decoding="async" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" loading="lazy" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,40,26,.95),rgba(6,40,26,.55))]" />
           <div className="relative grid gap-6 p-7 md:grid-cols-[1.4fr_1fr] md:items-center md:p-12">
             <div>

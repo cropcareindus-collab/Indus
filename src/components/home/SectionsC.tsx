@@ -7,8 +7,8 @@ import { opt, byCat } from './media'
 
 /* 10. Leadership */
 const LEADERS = [
-  { name: 'K. Narendranath Dut', role: 'Managing Director', img: '/images/branding/indus/md-narendranath-dut.png', te: 'మేనేజింగ్ డైరెక్టర్' },
-  { name: 'K. Anoopkumar', role: 'Director, Sales & Marketing', img: '/images/branding/indus/director-anoopkumar.png', te: 'డైరెక్టర్' },
+  { name: 'K. Narendranath Dut', role: 'Managing Director', img: '/images/branding/indus/md-narendranath-dut.webp', te: 'మేనేజింగ్ డైరెక్టర్' },
+  { name: 'K. Anoopkumar', role: 'Director, Sales & Marketing', img: '/images/branding/indus/director-anoopkumar.webp', te: 'డైరెక్టర్' },
 ]
 export function Leadership() {
   return (
@@ -20,7 +20,7 @@ export function Leadership() {
             <Reveal key={l.name} delay={k * 120}>
               <article className="group relative overflow-hidden rounded-[28px] border border-white/70 bg-white/70 p-3 shadow-[0_30px_70px_-34px_rgba(74,47,27,.55)] backdrop-blur">
                 <div className="relative overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,#e3f4ea,#fff4cc)]" style={{ aspectRatio: '10/11' }}>
-                  <img src={l.img} alt={`${l.name}, ${l.role}`} loading="lazy" width={400} height={440} className="absolute inset-0 size-full scale-[1.04] object-cover transition-transform duration-700 group-hover:scale-[1.08]" style={{ objectPosition: '50% 20%' }} />
+                  <img src={l.img} alt={`${l.name}, ${l.role}`} loading="lazy" decoding="async" width={400} height={440} className="absolute inset-0 size-full scale-[1.04] object-cover transition-transform duration-700 group-hover:scale-[1.08]" style={{ objectPosition: '50% 20%' }} />
                   <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent" />
                 </div>
                 <div className="flex flex-col items-start gap-2 px-2 pb-2 pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
@@ -72,7 +72,7 @@ export function FinalCTA() {
       <div ref={ref} className="relative overflow-hidden rounded-[36px] bg-leaf-950 text-white">
         <picture>
           <source media="(max-width: 560px)" srcSet="/media/ai/field-sunrise-m.webp" />
-          <img src="/media/ai/field-sunrise-1920.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+          <img src="/media/ai/field-sunrise-1920.webp" srcSet="/media/ai/field-sunrise-900.webp 900w, /media/ai/field-sunrise-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />
         </picture>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,26,.35),rgba(6,40,26,.85))] lg:bg-[linear-gradient(90deg,rgba(6,40,26,.9),rgba(6,40,26,.55)_55%,rgba(6,40,26,.2))]" />
         <div className="relative mx-auto grid grid-cols-1 max-w-[1200px] items-center gap-8 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-[1.2fr_.8fr]">

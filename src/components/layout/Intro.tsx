@@ -26,14 +26,18 @@ export default function Intro() {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!play) { markIntroDone(); return }
+    // the static HTML still (#icc-still, painted before React = the LCP) hands over once our own still is decoded
+    const dropStill = () => document.getElementById('icc-still')?.remove()
+    if (!play) { dropStill(); markIntroDone(); return }
     try { sessionStorage.setItem(KEY, '1') } catch { /* private mode */ }
     let killed = false
     let tl: { kill: () => void } | null = null
-    const finish = () => { if (killed) return; killed = true; tl?.kill(); markIntroPortal(); markIntroDone(); setGone(true) }
+    const finish = () => { dropStill(); if (killed) return; killed = true; tl?.kill(); markIntroPortal(); markIntroDone(); setGone(true) }
     const safety = window.setTimeout(finish, 2700)
     const el = root.current!
     const video = el.querySelector<HTMLVideoElement>('.i-video')!
+    const own = el.querySelector<HTMLImageElement>('.i-scene picture img')
+    ;(own?.decode ? own.decode() : Promise.resolve()).then(() => requestAnimationFrame(dropStill), dropStill)
     // the intro clip takes over when it can play within 350 ms; otherwise the still + CSS drop
     const hasVideo = new Promise<boolean>(res => {
       if (liteMedia()) { res(false); return } // phones / slow data: still + CSS drop, no 1 MB clip

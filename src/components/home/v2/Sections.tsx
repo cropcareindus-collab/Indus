@@ -36,7 +36,7 @@ export function SeedsV2() {
           return (
             <article key={v.key} data-card className="group w-[78vw] max-w-[340px] shrink-0 snap-start sm:w-[340px]">
               <div className="relative overflow-hidden rounded-[24px] shadow-[0_30px_60px_-30px_rgba(12,26,18,.55)]" style={{ aspectRatio: '1/1.08' }}>
-                <img src={`/media/v2/veg/${v.key}.webp`} alt={`${v.cat} grown in the field`} loading="lazy" width={480} height={480} draggable={false} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
+                <img src={`/media/v2/veg/${v.key}.webp`} alt={`${v.cat} grown in the field`} loading="lazy" decoding="async" width={480} height={480} draggable={false} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-extrabold tabular-nums text-ink backdrop-blur">{pad2(k + 1)}</span>
                 <span className="absolute right-4 top-4 rounded-full bg-harvest-500 px-3 py-1 text-xs font-extrabold text-ink">{list.length} {list.length === 1 ? 'variety' : 'varieties'}</span>

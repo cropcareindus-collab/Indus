@@ -36,7 +36,7 @@ export function CropSelector() {
         {CROPS.map((x, k) => (
           <picture key={x.key}>
             <source media="(max-width: 560px)" srcSet={`/media/v2/crops/${x.key}-m.webp`} />
-            <img src={`/media/v2/crops/${x.key}-1600.webp`} alt="" loading="lazy" decoding="async"
+            <img src={`/media/v2/crops/${x.key}-1600.webp`} srcSet={`/media/v2/crops/${x.key}-800.webp 800w, /media/v2/crops/${x.key}-1600.webp 1600w`} sizes="100vw" alt="" loading="lazy" decoding="async"
               className="absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
               style={{ opacity: k === i ? 1 : 0, transform: k === i ? 'scale(1)' : 'scale(1.05)' }} />
           </picture>

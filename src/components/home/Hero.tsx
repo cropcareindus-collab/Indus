@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, animate } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { products, waLink, groupOf } from '../../lib/data'
 import { Button, WhatsAppIcon, ArrowIcon, cn } from '../ui'
@@ -20,8 +19,6 @@ function subjectOf(r: Range) {
   return { name: p.name, sub: p.category, slug: p.slug, href: `/products/${p.slug}`, img: p.imageUrl ?? '' }
 }
 
-const EASE = [.25, .8, .25, 1] as const
-
 /** Stage photos + where the bare-soil patch is (ax/ay = fraction of the image; ph = pack height as a fraction of the
  *  image height, i.e. a real 1 kg pack at that distance). wx/wy = where the patch should land on wide screens. */
 const STAGE = {
@@ -37,6 +34,7 @@ export default function Hero() {
   const [playing, setPlaying] = useState(false)
   const { map: cut, ready } = useCutoutsState()
   const r = RANGES[i]
+  const first = useRef(i) // the first subject paints without a swap animation
   const subj = subjectOf(r)
   const cutSrc = cut[subj.slug]
   const root = useRef<HTMLElement>(null)
@@ -109,24 +107,29 @@ export default function Hero() {
   const pick = (n: number) => { setAuto(false); setI(n) }
 
   // drag / swipe on the pack: very subtle tilt (±8°), horizontal swipe changes the range
-  const rot = useMotionValue(0)
-  const rotS = useSpring(rot, { stiffness: 240, damping: 26 })
-  const rimO = useTransform(rotS, [-8, 0, 8], [.25, .55, .8])
+  // plain CSS (no motion library on the first-paint path): --rot drives rotateY and the rim light
+  const rotRef = useRef(0)
+  const tiltRef = useRef<HTMLDivElement>(null)
+  const setRot = (deg: number, release = false) => {
+    rotRef.current = deg; const el = tiltRef.current; if (!el) return
+    el.style.transition = release ? 'transform .55s cubic-bezier(.3,1.4,.5,1)' : 'none'
+    el.style.setProperty('--rot', String(deg))
+  }
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean } | null>(null)
   const onDown = (e: React.PointerEvent) => { drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false } }
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current; if (!d) return
     const dx = e.clientX - d.x, dy = e.clientY - d.y
     if (!d.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { d.moved = true; try { (e.currentTarget as HTMLElement).setPointerCapture(d.id) } catch { /* ignore */ } }
-    if (d.moved) rot.set(Math.max(-8, Math.min(8, dx / 12)))
+    if (d.moved) setRot(Math.max(-8, Math.min(8, dx / 12)))
   }
   const onUp = (e: React.PointerEvent) => {
     const d = drag.current; drag.current = null; if (!d) return
     const dx = e.clientX - d.x
     if (d.moved) { e.preventDefault(); if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1) }
-    animate(rot, 0, { type: 'spring', stiffness: 200, damping: 24 })
+    setRot(0, true)
   }
-  const clickGuard = (e: React.MouseEvent) => { if (Math.abs(rot.get()) > 1) e.preventDefault() }
+  const clickGuard = (e: React.MouseEvent) => { if (Math.abs(rotRef.current) > 1) e.preventDefault() }
 
   return (
     <section ref={root} aria-label="Indus Crop Care" className="hx relative isolate h-[100svh] overflow-hidden bg-[#2a1d10] text-white">
@@ -144,11 +147,8 @@ export default function Hero() {
           <div className="hx-pack touch-pan-y select-none" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
             {/* contact shadow: sun from the right/back, so it falls front-left */}
             <div aria-hidden className="hx-shadow" />
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={subj.slug} className="relative flex h-full w-full items-end justify-center"
-                initial={{ y: '-7%', opacity: 0 }} animate={{ y: 0, opacity: 1, transition: { duration: .45, ease: EASE } }}
-                exit={{ y: '-7%', opacity: 0, transition: { duration: .22, ease: [.5, 0, .75, 0] } }}>
-                <motion.div style={{ rotateY: rotS }} className="relative flex h-full w-full items-end justify-center [transform-style:preserve-3d]">
+            <div key={subj.slug} className={cn('relative flex h-full w-full items-end justify-center', i !== first.current && 'hx-swap')}>
+                <div ref={tiltRef} className="hx-tilt relative flex h-full w-full items-end justify-center [transform-style:preserve-3d]">
                   <Link to={subj.href} onClick={clickGuard} draggable={false} className="relative flex h-full max-w-full items-end justify-center rounded-[18px]" aria-label={`${subj.name}: ${subj.sub}`}>
                     {r.kind === 'seed' ? (
                       <span className="hx-seedcard relative block h-[78%] overflow-hidden rounded-[22px] border border-white/60 bg-white/20 p-1.5 shadow-[0_24px_40px_-24px_rgba(20,10,0,.8)]" style={{ aspectRatio: '4 / 5' }}>
@@ -163,15 +163,14 @@ export default function Hero() {
                           className={cn('hx-packimg h-full w-auto max-w-none object-contain object-bottom', !cutSrc && 'rounded-[18px]')} />
                         {cutSrc && <>
                           {/* warm rim light on the right edge + ground occlusion at the base, both clipped to the pack */}
-                          <motion.span aria-hidden className="hx-rim" style={{ opacity: rimO, WebkitMaskImage: `url(${cutSrc})`, maskImage: `url(${cutSrc})` }} />
+                          <span aria-hidden className="hx-rim" style={{ WebkitMaskImage: `url(${cutSrc})`, maskImage: `url(${cutSrc})` }} />
                           <span aria-hidden className="hx-ao" style={{ WebkitMaskImage: `url(${cutSrc})`, maskImage: `url(${cutSrc})` }} />
                         </>}
                       </span>
                     )}
                   </Link>
-                </motion.div>
-              </motion.div>
-            </AnimatePresence>
+                </div>
+              </div>
           </div>
         </div>
       </div>
@@ -180,10 +179,10 @@ export default function Hero() {
 
       {/* Copy */}
       <div ref={copyRef} className="hx-copy">
-        <motion.h1 initial={false} animate={cam ? { y: 0 } : { y: 22 }} transition={{ duration: 1.1, ease: [.2, .8, .2, 1] }}
+        <h1 style={{ transform: cam ? 'none' : 'translate3d(0,22px,0)', transition: 'transform 1.1s cubic-bezier(.2,.8,.2,1)' }}
           className="hx-h1 font-display font-extrabold leading-[.98] tracking-[-0.045em] [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">
           <span className="block">Advancing</span><span className="block">Crop Health.</span><span className="block">Growing <span className="text-harvest-500">Tomorrow.</span></span>
-        </motion.h1>
+        </h1>
         <p lang="te" className="hx-motto font-telugu font-semibold text-white/95 [text-shadow:0_1px_12px_rgba(0,0,0,.4)]">రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు</p>
         <div className="hx-ctas">
           <Button to="/products" variant="gold" size="lg" className="hx-cta">Explore products <ArrowIcon className="hx-cta-arrow size-4 shrink-0" /></Button>
@@ -203,7 +202,7 @@ export default function Hero() {
           {RANGES.map((x, n) => (
             <button key={x.key} role="tab" aria-selected={n === i} onClick={() => pick(n)}
               className={cn('hx-tab relative flex min-w-0 flex-1 flex-col items-center justify-center rounded-full leading-tight transition-colors', n === i ? 'text-ink' : 'text-white/90 hover:text-white')}>
-              {n === i && <motion.span layoutId="hero-pill" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+              <span aria-hidden className={cn('absolute inset-0 rounded-full bg-white transition-[opacity,transform] duration-300', n === i ? 'opacity-100 scale-100' : 'opacity-0 scale-90')} />
               <span className="relative text-[13px] font-bold sm:text-[14px]">{x.label}</span>
               <span lang="te" className={cn('relative font-telugu text-[11px] sm:text-[13px]', n === i ? 'text-leaf-700' : 'text-white/70')}>{x.te}</span>
             </button>
