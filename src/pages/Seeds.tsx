@@ -2,9 +2,9 @@ import { useMemo, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { seeds, waLink } from '../lib/data'
 import { useSeo, breadcrumbLd, SITE_URL } from '../lib/seo'
-import { PageHero, Pill, Reveal, WaIcon, SafeImg, SectionTitle, pad2 } from '../components/pages/kit'
-import SeedCard, { seedStr } from '../components/catalog/SeedCard'
-import { slugify } from '../components/catalog/catalog'
+import { PageHero, Pill, Reveal, WaIcon, SectionTitle, pad2 } from '../components/pages/kit'
+import SeedCard from '../components/catalog/SeedCard'
+import { slugify, vegOf } from '../components/catalog/catalog'
 
 export default function Seeds() {
   const [params, setParams] = useSearchParams()
@@ -27,22 +27,23 @@ export default function Seeds() {
     ],
   })
 
-  const fan = [seeds[0], seeds[5], seeds[10]].filter(Boolean)
+  const fan = ['Bitter Gourd', 'Chilli', 'Tomato', 'Okra', 'Cucumber', 'Marigold'].map(c => ({ c, te: crops.find(([k]) => k === c)?.[1].te.split('/')[0].trim() ?? '', img: vegOf(c) ?? '' }))
 
   return (
     <div className="bg-paper">
       <PageHero
-        image="/media/ai/seedling-1920.webp" imgPos="center 55%" ghost="SEEDS"
+        image="/media/v2/crops/okra-1600.webp" imgPos="center 45%" ghost="SEEDS"
         eyebrow={`INDAS agri seeds · ${seeds.length} F1 hybrids`}
         title="Seeds that start a" accent="good harvest."
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Seeds', path: '/seeds' }]}
-        sub={<><span className="pg-telugu block text-[20px] font-semibold text-harvest-100">రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు</span><span className="mt-1 block text-[14px] text-white/70">F1 hybrid bitter gourd, cucumber, okra, chilli, tomato and marigold.</span></>}
+        sub={<><span lang="te" className="pg-telugu block text-[20px] font-semibold text-harvest-100">రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు</span><span className="mt-1 block text-[15px] text-white/80">F1 hybrid bitter gourd, cucumber, okra, chilli, tomato and marigold.</span></>}
         aside={
-          <div className="relative mx-auto hidden h-[360px] w-full max-w-[440px] lg:block" aria-hidden>
-            {fan.map((s, i) => (
-              <div key={s.id} className="absolute top-1/2 w-[44%]" style={{ left: `${i * 28}%`, zIndex: i === 1 ? 3 : 1, transform: `translateY(calc(-50% + ${i === 1 ? -20 : 14}px))` }}>
-                <div className="pg-float overflow-hidden rounded-[22px] bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/30" style={{ '--r': `${(i - 1) * 8}deg`, animationDelay: `${-i * 2.3}s` } as CSSProperties}>
-                  <SafeImg src={seedStr(s, 'sheetImageUrl')} fallback={s.imageUrl} alt="" className="aspect-[3/4] w-full object-cover object-top" loading="eager" />
+          <div className="relative mx-auto hidden h-[360px] w-full max-w-[460px] lg:block" aria-hidden>
+            {fan.map((f, i) => (
+              <div key={f.c} className="absolute w-[31%]" style={{ left: `${(i % 3) * 34.5}%`, top: i < 3 ? '0%' : '50%', transform: `translateY(${i % 2 ? 18 : 0}px)` }}>
+                <div className="pg-float relative overflow-hidden rounded-[22px] border-[3px] border-white/80 shadow-[0_24px_44px_-18px_rgba(0,0,0,.65)]" style={{ '--r': `${(i % 3 - 1) * 4}deg`, animationDelay: `${-i * 1.3}s` } as CSSProperties}>
+                  <img src={f.img} alt="" className="aspect-square w-full object-cover" />
+                  <span className="pg-telugu absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2 pb-1.5 pt-6 text-center text-[15px] font-bold text-white">{f.te}</span>
                 </div>
               </div>
             ))}
@@ -55,7 +56,7 @@ export default function Seeds() {
 
       <section id="varieties" className="mx-auto max-w-[1320px] scroll-mt-24 px-4 py-14 sm:px-6 md:py-20 lg:px-10">
         <SectionTitle eyebrow="Choose your crop" title="Six crops," accent="17 hybrids." sub="Every variety with its Telugu name, harvest days and field details." />
-        <div className="pg-noscroll -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter by crop">
+        <div className="pg-noscroll pg-fade-x -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter by crop">
           <CropChip active={!crop} onClick={() => setParams({}, { replace: true, preventScrollReset: true })} en="All crops" n={seeds.length} />
           {crops.map(([c, v]) => (
             <CropChip key={c} active={crop === c} te={v.te} en={c} n={v.n}
@@ -63,14 +64,28 @@ export default function Seeds() {
           ))}
         </div>
         <p className="mt-6 text-right text-[14px] font-semibold text-ink/70" aria-live="polite"><span className="text-ink">{pad2(list.length)}</span> / {seeds.length}</p>
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-          {list.map((s, i) => <Reveal key={s.id} delay={(i % 4) * 60} className="h-full"><SeedCard s={s} /></Reveal>)}
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
+          {list.map((s, i) => <Reveal key={s.id} delay={(i % 3) * 60} className="h-full"><SeedCard s={s} /></Reveal>)}
+          {list.length % 3 !== 0 && list.length % 2 !== 0 && (
+            <Reveal delay={120} className={`h-full ${list.length % 3 === 1 ? 'md:col-span-2' : ''}`}>
+              <a href={waLink('Hello Indus Crop Care, which INDAS seed suits my field? Crop: , Season: , Village: ')} target="_blank" rel="noopener noreferrer"
+                className="pg-card pg-lift group relative flex h-full min-h-[240px] flex-col justify-end overflow-hidden bg-leaf-900 p-5 text-white sm:p-6">
+                <img src="/media/v2/crops/tomato-800.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />
+                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,26,.2),rgba(6,40,26,.92))]" />
+                <span className="relative">
+                  <span lang="te" className="pg-telugu block text-[22px] font-bold text-harvest-500 sm:text-[26px]">ఏ విత్తనం?</span>
+                  <span className="mt-1 block text-balance font-display text-[22px] font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-[28px]">Not sure which variety? Ask our team.</span>
+                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-harvest-500 px-4 text-[14px] font-semibold text-ink"><WaIcon /> WhatsApp</span>
+                </span>
+              </a>
+            </Reveal>
+          )}
         </div>
       </section>
 
       <section className="mx-auto max-w-[1320px] px-4 pb-20 sm:px-6 lg:px-10">
         <Reveal className="relative overflow-hidden rounded-[32px] bg-leaf-900 text-white">
-          <img src="/images/gallery/indus-field-chilli-foliage-trial.jpg" alt="Chilli crop stand in an Indus field trial, Adilabad" className="absolute inset-0 h-full w-full object-cover opacity-45" loading="lazy" />
+          <img src="/media/v2/crops/chilli-1600.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" loading="lazy" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,40,26,.95),rgba(6,40,26,.55))]" />
           <div className="relative grid gap-6 p-7 md:grid-cols-[1.4fr_1fr] md:items-center md:p-12">
             <div>
@@ -89,9 +104,11 @@ export default function Seeds() {
 }
 
 function CropChip({ active, onClick, en, te, n }: { active: boolean; onClick: () => void; en: string; te?: string; n: number }) {
+  const veg = te ? vegOf(en) : undefined
   return (
     <button type="button" onClick={onClick} aria-pressed={active}
       className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-all duration-300 ${active ? 'bg-leaf-700 text-white shadow-[0_8px_18px_-8px_rgba(12,26,18,.5)]' : 'bg-white text-ink/75 ring-1 ring-ink/10 hover:ring-ink/25'}`}>
+      {veg && <img src={veg} alt="" className="-ml-2.5 h-8 w-8 rounded-full object-cover ring-2 ring-white" />}
       {te && <span className="pg-telugu">{te.split('/')[0].trim()}</span>}
       <span className={te ? (active ? 'text-white/75' : 'text-ink/70') : ''}>{en}</span>
       <span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20' : 'bg-paper text-ink/70'}`}>{n}</span>

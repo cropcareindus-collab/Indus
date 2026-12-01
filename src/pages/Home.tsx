@@ -1,8 +1,11 @@
 import { useEffect } from 'react'
 import Hero from '../components/home/Hero'
-import { GroupMarquee, NeedPicker, Journey, SoilEdge, Numbers } from '../components/home/SectionsA'
-import { FieldProof, SeedsFan, VideoMoment, Network } from '../components/home/SectionsB'
+import { GroupMarquee } from '../components/home/SectionsA'
+import { FieldProof } from '../components/home/SectionsB'
 import { Leadership, Events, FinalCTA, DropletRail } from '../components/home/SectionsC'
+import { ScrollStory } from '../components/home/v2/ScrollStory'
+import { CropSelector } from '../components/home/v2/CropSelector'
+import { SeedsV2, NumbersV2, Distribution } from '../components/home/v2/Sections'
 
 export default function Home() {
   useEffect(() => {
@@ -14,14 +17,12 @@ export default function Home() {
       <Hero />
       <GroupMarquee />
       <DropletRail />
-      <NeedPicker />
-      <Journey />
-      <SoilEdge />
-      <Numbers />
+      <ScrollStory />
+      <CropSelector />
+      <SeedsV2 />
+      <NumbersV2 />
       <FieldProof />
-      <SeedsFan />
-      <VideoMoment />
-      <Network />
+      <Distribution />
       <Leadership />
       <Events />
       <FinalCTA />

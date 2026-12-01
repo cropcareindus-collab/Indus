@@ -48,7 +48,7 @@ export default function Contact() {
   return (
     <div className="bg-paper">
       <PageHero
-        image="/media/ai/chilli-harvest-1920.webp" imgPos="center 35%" ghost="HELLO"
+        image="/media/v2/crops/maize-1600.webp" imgPos="center 40%" ghost="HELLO"
         eyebrow="Customer care · WhatsApp +91 88860 69143"
         title="Talk to our" accent="crop experts."
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]}

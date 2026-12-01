@@ -47,7 +47,7 @@ export function FieldProof() {
               <button key={g.id} type="button" tabIndex={off === 0 ? 0 : -1} aria-hidden={off !== 0} onClick={() => { hold.current = Date.now(); go(1) }}
                 className="absolute inset-0 block overflow-hidden rounded-[28px] border-[6px] border-white bg-white text-left shadow-[0_30px_60px_-30px_rgba(12,26,18,.55)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
                 style={{ transform: `translate3d(${off * 18}px, ${off * -14}px, ${-off * 60}px) rotate(${off === 0 ? 0 : off % 2 ? 4 : -3}deg)`, opacity: visible ? 1 - off * .12 : 0, zIndex: n - off, pointerEvents: off === 0 ? 'auto' : 'none' }}>
-                {Math.abs(off) < 4 || off > n - 2 ? <Img src={opt(g.imageUrl, 800)} fallback={g.imageUrl} alt={g.altText || g.title} className="size-full" rounded={false} /> : null}
+                {Math.abs(off) < 4 || off > n - 2 ? <Img src={opt(g.imageUrl, 800)} fallback={g.imageUrl} alt={g.altText || g.title} className="size-full" imgClassName="h-[134%]!" position="50% 0%" rounded={false} /> : null}
                 <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-ink backdrop-blur">{pad2(k + 1)}</span>
               </button>
             )

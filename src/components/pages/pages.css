@@ -25,3 +25,55 @@
   .pg-kenburns, .pg-float { animation: none; }
   .pg-lift, .pg-zoom { transition: none; }
 }
+
+/* ---------- v2 r2: real e-commerce studio "infinity cove" for every pack (no plinth) ---------- */
+.sp { position: relative; container-type: inline-size; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; isolation: isolate;
+  background:
+    radial-gradient(60% 34% at 50% 77%, rgba(255,255,255,.9) 0%, transparent 70%),
+    linear-gradient(180deg, #fbfaf6 0%, #f8f6f0 58%, #efebe2 78%, #e9e4d9 100%); }
+.sp::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(12,26,18,.05); }
+/* pack box: fixed baseline (floor line at 22% from the bottom) and fixed visual height */
+.sp-box { position: absolute; left: 50%; bottom: 27.5cqw; height: 78cqw; width: 80cqw; transform: translateX(-50%); z-index: 3;
+  display: flex; align-items: flex-end; justify-content: center; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.sp-pack { max-height: 100%; max-width: 100%; height: 100%; width: 100%; object-fit: contain; object-position: center bottom; display: block; }
+/* rejected packshots: never upscaled, centred smaller, white backgrounds melt into the cove */
+.sp-frame { height: auto; width: auto; max-height: 72%; max-width: 70%; border-radius: 3cqw; mix-blend-mode: multiply; }
+.sp-refl { position: absolute; left: 0; top: 100%; height: 100%; width: 100%; transform: scaleY(-1); opacity: .07;
+  display: flex; align-items: flex-end; justify-content: center; pointer-events: none;
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 22%); mask-image: linear-gradient(0deg, #000 0%, transparent 22%); }
+.sp-shadow { position: absolute; left: 50%; bottom: 23.5cqw; width: 62cqw; height: 9cqw; transform: translateX(-50%); border-radius: 50%; z-index: 1;
+  background: radial-gradient(closest-side, rgba(40, 30, 18, .28), rgba(40, 30, 18, .1) 60%, transparent); filter: blur(2px); }
+.sp-ao { position: absolute; left: 50%; bottom: 26.6cqw; width: 46cqw; height: 2.4cqw; transform: translateX(-50%); border-radius: 50%; z-index: 2;
+  background: radial-gradient(closest-side, rgba(20, 14, 6, .5), transparent); filter: blur(1px); }
+@media (hover: hover) {
+  .pg-lift:hover .sp-box { transform: translateX(-50%) translateY(-1.2cqw); }
+}
+.sp-tilt { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .45s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) { .sp-tilt:hover { transform: perspective(1200px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); } }
+
+/* ---------- r2: real stage photo with the pack standing on its bare soil patch ---------- */
+.stg-wrap { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.stg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.stg-d { aspect-ratio: 16 / 9; width: max(100cqw, calc(100cqh * 16 / 9)); }
+.stg-m { aspect-ratio: 1080 / 1918; width: max(100cqw, calc(100cqh * 1080 / 1918)); }
+.stg > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stg-anchor { position: absolute; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; }
+.stg-d .stg-anchor { left: 73%; bottom: 20%; height: 40%; width: 34%; }
+.stg-m .stg-anchor { left: 50%; bottom: 21%; height: 32%; width: 60%; }
+
+/* outlined ghost word (v2) */
+.pg-ghost { font-family: var(--font-display); font-weight: 800; letter-spacing: -.045em; line-height: .8; white-space: nowrap; user-select: none; pointer-events: none;
+  color: rgba(255,255,255,.12); -webkit-text-stroke: 1.5px rgba(255,255,255,.45); }
+.pg-ghost-tint { color: color-mix(in srgb, var(--tint, #1f6d42) 7%, transparent); -webkit-text-stroke: 2px color-mix(in srgb, var(--tint, #1f6d42) 26%, transparent); }
+
+/* timeline line (about) */
+.pg-tl::before { content: ''; position: absolute; left: 23px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--color-harvest-500), rgba(255,255,255,.2)); }
+@media (min-width: 1024px) { .pg-tl::before { left: 0; right: 0; top: 23px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--color-harvest-500), rgba(255,255,255,.2)); } }
+@media (prefers-reduced-motion: reduce) { .sp-box, .sp-tilt { transition: none; } }
+/* hide "GPS Map Camera" stamps at the bottom of real phone photos in fixed-ratio frames */
+.pg-nostamp { height: 132% !important; object-position: top !important; }
+.sp-wide { aspect-ratio: 4 / 3.6; }
+.sp-wide .sp-box { height: 60cqw; bottom: 22cqw; }
+.sp-wide .sp-shadow { bottom: 18cqw; }
+.sp-wide .sp-ao { bottom: 21.1cqw; }
+@media (max-width: 767px) { .pg-fade-x { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%); } }

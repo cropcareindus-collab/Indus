@@ -45,3 +45,17 @@ export const cardPic = (p: Product) => {
   const b = /-card\.png$/.test(p.sheetImageUrl ?? '') ? optBase(p.sheetImageUrl) : null
   return b ? { src: `${b}.webp`, fallback: p.sheetImageUrl } : { src: p.sheetImageUrl, fallback: undefined }
 }
+
+/** Real-look vegetable photo per seed crop (v2 art direction). */
+const VEG: Record<string, string> = {
+  'bitter gourd': 'bitter-gourd', cucumber: 'cucumber', okra: 'okra', chilli: 'chilli', tomato: 'tomato', marigold: 'marigold',
+}
+export const vegOf = (crop: string) => {
+  const k = VEG[crop.trim().toLowerCase()]
+  return k ? `/media/v2/veg/${k}.webp` : undefined
+}
+/** Crop field scene (1600/800) for a seed crop, when one exists. */
+export const cropScene = (crop: string) => {
+  const k = ({ okra: 'okra', chilli: 'chilli', tomato: 'tomato' } as Record<string, string>)[crop.trim().toLowerCase()]
+  return k ? `/media/v2/crops/${k}-1600.webp` : '/media/v2/crops/okra-1600.webp'
+}

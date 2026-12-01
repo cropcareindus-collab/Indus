@@ -3,8 +3,8 @@ import { useParams, Link } from 'react-router-dom'
 import { seeds, waLink, loadSeedFull, type Seed } from '../lib/data'
 import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Eyebrow, Arrow, pad2 } from '../components/pages/kit'
-import SeedCard, { seedStr } from '../components/catalog/SeedCard'
-import { slugify } from '../components/catalog/catalog'
+import SeedCard, { seedStr, teluguName } from '../components/catalog/SeedCard'
+import { slugify, vegOf, cropScene } from '../components/catalog/catalog'
 import NotFound from './NotFound'
 
 type SeedSpec = { label: string; value: string; labelTelugu?: string; valueTelugu?: string }
@@ -22,8 +22,9 @@ function Detail({ slug }: { slug: string }) {
   useEffect(() => { let on = true; loadSeedFull(slug).then(f => { if (on && f) setFull(f) }).catch(() => {}); return () => { on = false } }, [slug])
   const s: Seed = full ?? base
   const sheet = seedStr(s, 'sheetImageUrl')
-  const shots = [s.imageUrl, sheet].filter((x): x is string => !!x)
-  const [shot, setShot] = useState(0)
+  const veg = vegOf(s.category)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const shots = [veg ?? s.imageUrl, sheet].filter((x): x is string => !!x)
   const [te, setTe] = useState(false)
   const specs = (Array.isArray(s.specifications) ? s.specifications : []) as SeedSpec[]
   const features = (Array.isArray(s.features) ? s.features : []) as string[]
@@ -52,48 +53,49 @@ function Detail({ slug }: { slug: string }) {
 
   return (
     <div className="bg-paper">
-      <section className="relative isolate overflow-hidden rounded-b-[36px] bg-[radial-gradient(120%_80%_at_85%_0%,#fff4cc_0%,#fbfaf6_55%)] md:rounded-b-[56px]">
-        <div aria-hidden className="pointer-events-none absolute -bottom-[0.16em] right-0 -z-10 select-none whitespace-nowrap font-display text-[24vw] font-extrabold leading-none tracking-[-0.06em] text-soil-600/[0.08] md:text-[17vw]">F1</div>
-        <div className="mx-auto max-w-[1320px] px-4 pb-14 pt-28 sm:px-6 md:pb-20 md:pt-36 lg:px-10">
-          <Crumbs items={crumbs} />
-          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
+      <section className="relative isolate overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:rounded-b-[56px]">
+        <div aria-hidden className="absolute inset-0 -z-20"><img src={cropScene(s.category)} srcSet={`${cropScene(s.category).replace('-1600', '-800')} 800w, ${cropScene(s.category)} 1600w`} sizes="100vw" alt="" className="pg-kenburns h-full w-full object-cover" /></div>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.7)_0%,rgba(8,30,18,.45)_40%,rgba(8,30,18,.9)_100%)] lg:bg-[linear-gradient(100deg,rgba(8,30,18,.35)_0%,rgba(8,30,18,.55)_45%,rgba(8,30,18,.88)_100%)]" />
+        <div aria-hidden className="pg-ghost absolute -bottom-[.08em] right-[2%] -z-10 text-right text-[34vw] md:text-[22vw]">F1</div>
+        <div className="mx-auto max-w-[1320px] px-4 pb-14 pt-24 sm:px-6 md:pb-20 md:pt-32 lg:px-10">
+          <Crumbs items={crumbs} light />
+          <div className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
             <div className="min-w-0">
-              <div className={`overflow-hidden rounded-[28px] bg-white shadow-[0_2px_4px_rgba(12,26,18,.05),0_30px_60px_-24px_rgba(12,26,18,.35)] ring-1 ring-ink/5 ${shot === 0 ? 'aspect-[6/5]' : 'aspect-[3/4]'}`}>
-                <SafeImg src={shots[shot]} fallback={sheet} alt={shot === 0 ? `${s.name} ${s.code} fruits` : `${s.name} ${s.code} INDAS seed sheet in Telugu`} loading="eager" className="h-full w-full object-cover object-top" />
-              </div>
-              {shots.length > 1 && (
-                <div className="mt-4 flex gap-3" role="group" aria-label="Seed images">
-                  {shots.map((src, i) => (
-                    <button key={src} type="button" onClick={() => setShot(i)} aria-pressed={shot === i} aria-label={i === 0 ? 'Fruit photo' : 'Seed sheet'}
-                      className={`h-20 w-20 overflow-hidden rounded-[14px] bg-white ring-2 transition ${shot === i ? 'ring-leaf-600' : 'ring-transparent opacity-70 hover:opacity-100'}`}>
-                      <SafeImg src={src} fallback={sheet} alt="" className="h-full w-full object-cover object-top" />
-                    </button>
-                  ))}
+              <div className="relative mx-auto max-w-[520px]">
+                <div className="overflow-hidden rounded-[32px] border-[5px] border-white/85 shadow-[0_40px_80px_-30px_rgba(0,0,0,.75)]">
+                  <SafeImg src={veg ?? s.imageUrl} fallback={s.imageUrl} alt={`${s.category} grown from INDAS ${s.code} seeds`} loading="eager" className="aspect-square w-full object-cover" />
                 </div>
-              )}
-            </div>
-            <div className="min-w-0 lg:pt-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-leaf-700 px-3 py-1.5 text-[12.5px] font-semibold text-white">INDAS F1 hybrid</span>
-                <Link to={`/seeds?crop=${slugify(s.category)}`} className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-semibold text-ink/75 ring-1 ring-ink/10 hover:ring-leaf-600">{s.category}</Link>
+                <span className="absolute -left-2 top-5 rounded-full bg-harvest-500 px-4 py-2 font-display text-[14px] font-extrabold text-ink shadow-lg sm:-left-4">INDAS F1 hybrid</span>
+                {sheet && (
+                  <button type="button" onClick={() => setSheetOpen(true)} className="absolute -bottom-6 right-3 flex items-center gap-3 rounded-[18px] bg-white p-2 pr-4 text-left text-ink shadow-[0_18px_40px_-16px_rgba(0,0,0,.55)] transition hover:-translate-y-0.5 sm:right-6">
+                    <span className="h-16 w-12 overflow-hidden rounded-[10px] bg-paper"><SafeImg src={sheet} alt="" className="h-full w-full object-cover object-top" /></span>
+                    <span><span className="block text-[13.5px] font-bold">Product sheet</span><span className="block text-[12px] text-ink/60">Telugu details · tap to open</span></span>
+                  </button>
+                )}
               </div>
-              <p className="pg-telugu mt-5 text-[26px] font-bold text-soil-700 md:text-[32px]">{s.categoryTelugu}</p>
-              <h1 className="mt-1 font-display text-[52px] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink sm:text-[68px] lg:text-[88px]">
+            </div>
+            <div className="min-w-0 pt-6 lg:pt-0">
+              <p lang="te" className="pg-telugu text-[44px] font-bold leading-[1.1] text-harvest-500 sm:text-[56px] lg:text-[72px]">{teluguName(s)}</p>
+              <h1 className="mt-2 font-display text-[50px] font-extrabold leading-[0.95] tracking-[-0.045em] sm:text-[64px] lg:text-[84px]">
                 {s.code}<span className="text-harvest-500">.</span>
               </h1>
-              <p className="mt-3 font-display text-[20px] font-bold text-leaf-700 md:text-[24px]">{s.name}</p>
-              {s.shortDescription && <p className="mt-4 max-w-[560px] text-[16.5px] leading-relaxed text-ink/70">{s.shortDescription}</p>}
-              <dl className="mt-7 grid grid-cols-2 gap-3">
-                {facts.map(([k, v]) => (
-                  <div key={k} className="pg-card px-4 py-3.5">
-                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">{k}</dt>
-                    <dd className="mt-1 text-[15px] font-bold leading-snug text-ink">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+              <p className="mt-3 flex flex-wrap items-center gap-2 font-display text-[19px] font-bold text-white/90 md:text-[22px]">
+                {s.name}
+                <Link to={`/seeds?crop=${slugify(s.category)}`} className="rounded-full bg-white/12 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20">All {s.category.toLowerCase()}</Link>
+              </p>
+              {s.shortDescription && <p className="mt-4 max-w-[560px] text-[16.5px] leading-relaxed text-white/85">{s.shortDescription}</p>}
+              {!!facts.length && (
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label="Key facts">
+                  {facts.map(([k, v]) => (
+                    <li key={k} className="inline-flex items-center gap-2 rounded-full bg-white/12 py-2 pl-3.5 pr-4 text-[13.5px] ring-1 ring-white/25 backdrop-blur-md">
+                      <span className="font-semibold text-white/75">{k}</span><span className="font-bold text-white">{v}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="mt-7 flex flex-wrap gap-3">
-                <Pill href={waLink(enquiry)} external><WaIcon /> Enquire on WhatsApp</Pill>
-                <Pill href="tel:+918886069143" variant="outline">Call +91 88860 69143</Pill>
+                <Pill href={waLink(enquiry)} external variant="gold"><WaIcon /> Enquire on WhatsApp</Pill>
+                <Pill href="tel:+918886069143" variant="ghost">Call +91 88860 69143</Pill>
               </div>
             </div>
           </div>
@@ -165,6 +167,14 @@ function Detail({ slug }: { slug: string }) {
           {idx < seeds.length - 1 ? <Link className="rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx + 1].slug}`}>{seeds[idx + 1].code} →</Link> : <span />}
         </div>
       </section>
+      {sheetOpen && sheet && (
+        <div role="dialog" aria-modal="true" aria-label={`${s.code} product sheet`} className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/92 p-4 backdrop-blur-sm" onClick={() => setSheetOpen(false)}>
+          <button type="button" autoFocus onClick={() => setSheetOpen(false)} className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-white text-ink shadow-lg" aria-label="Close product sheet">
+            <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden><path d="M5 5l10 10M15 5 5 15" strokeLinecap="round" /></svg>
+          </button>
+          <img src={sheet} alt={`${s.name} ${s.code} INDAS product sheet in Telugu`} className="block max-h-[88svh] w-auto max-w-full rounded-[20px] object-contain" onClick={e => e.stopPropagation()} />
+        </div>
+      )}
     </div>
   )
 }

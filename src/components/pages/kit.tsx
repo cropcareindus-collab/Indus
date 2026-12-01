@@ -76,32 +76,51 @@ export const Leaf = ({ className = '', style }: { className?: string; style?: CS
   </svg>
 )
 
-/** Cinematic inner-page hero: graded real photo, slow Ken Burns, giant ghost word, floating leaves, big type with one accent word. */
-export function PageHero({ image, ghost, eyebrow, title, accent, sub, crumbs, children, aside, imgPos = 'center' }: {
-  image: string; ghost: string; eyebrow: string; title: string; accent: string; sub?: ReactNode; crumbs: Crumb[]; children?: ReactNode; aside?: ReactNode; imgPos?: string
+/** v2 cinematic inner-page hero: full-bleed real-look scene (optional drone video), warm golden grade,
+ * outlined ghost word fully visible, big Manrope headline with a gold accent. */
+export function PageHero({ image, ghost, eyebrow, title, accent, sub, crumbs, children, aside, imgPos = 'center', video, bg }: {
+  image: string; ghost: string; eyebrow: string; title: string; accent: string; sub?: ReactNode; crumbs: Crumb[]; children?: ReactNode; aside?: ReactNode; imgPos?: string; video?: string; bg?: ReactNode
 }) {
+  const vid = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  useEffect(() => {
+    const v = vid.current
+    if (!video || !v || matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 767px)').matches) return
+    const t = setTimeout(() => { v.src = video; v.play().catch(() => { /* still image stays */ }) }, 600)
+    return () => clearTimeout(t)
+  }, [video])
+  const set = image.endsWith('-1920.webp') ? `${image.replace('-1920.webp', '-900.webp')} 900w, ${image} 1920w`
+    : image.endsWith('-1600.webp') ? `${image.replace('-1600.webp', '-800.webp')} 800w, ${image} 1600w` : undefined
   return (
-    <section className="relative isolate overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:rounded-b-[56px]">
-      <div className="absolute inset-0 -z-20 overflow-hidden">
-        <img src={image} alt="" className="pg-kenburns h-full w-full object-cover" style={{ objectPosition: imgPos }} fetchPriority="high"
-          {...(image.endsWith('-1920.webp') ? { srcSet: `${image.replace('-1920.webp', '-900.webp')} 900w, ${image} 1920w`, sizes: '100vw' } : {})} />
-      </div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(6,40,26,.94)_0%,rgba(6,40,26,.78)_42%,rgba(6,40,26,.35)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-leaf-950/80 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-[0.18em] left-0 -z-10 select-none whitespace-nowrap font-display text-[22vw] font-extrabold leading-none tracking-[-0.06em] text-white/[0.06] md:text-[15vw]">
-        {ghost}
-      </div>
-      <Leaf className="pg-float pointer-events-none absolute right-[6%] top-[22%] -z-10 hidden h-16 w-16 text-leaf-500/50 blur-[1px] md:block" style={{ '--r': '-18deg' } as CSSProperties} />
-      <Leaf className="pg-float pointer-events-none absolute right-[30%] bottom-[16%] -z-10 hidden h-8 w-8 text-harvest-500/60 md:block" style={{ '--r': '40deg', animationDelay: '-3s' } as CSSProperties} />
-      <div className="mx-auto grid max-w-[1320px] items-end gap-10 px-4 pb-14 pt-28 sm:px-6 md:pb-20 md:pt-40 lg:grid-cols-[1.25fr_1fr] lg:px-10">
+    <section className="relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:min-h-[700px] md:rounded-b-[56px] lg:h-[92svh] lg:max-h-[960px]">
+      {bg ? <div className="absolute inset-0 -z-20">{bg}</div> : <div className="absolute inset-0 -z-20 overflow-hidden">
+        <div className={playing ? 'absolute inset-0' : 'pg-kenburns absolute inset-0'}>
+          <img src={image} alt="" className="h-full w-full object-cover" style={{ objectPosition: imgPos }} fetchPriority="high" {...(set ? { srcSet: set, sizes: '100vw' } : {})} />
+          {video && <video ref={vid} muted playsInline loop preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`} style={{ objectPosition: imgPos }} />}
+        </div>
+      </div>}
+      {bg ? <>
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.6)_0%,rgba(8,30,18,.1)_24%,transparent_40%)]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_25%,rgba(8,30,18,.88)_100%)] md:hidden" />
+        <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[radial-gradient(62%_85%_at_6%_82%,rgba(6,26,16,.82)_0%,rgba(6,26,16,.45)_48%,transparent_76%)] md:block" />
+      </> : <>
+      {/* warm golden-hour grade + text-safe darkening only where text sits */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,170,60,.22),transparent_45%)] mix-blend-soft-light" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.62)_0%,rgba(8,30,18,.12)_26%,rgba(8,30,18,.18)_48%,rgba(8,30,18,.86)_100%)]" />
+        <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[radial-gradient(70%_75%_at_10%_85%,rgba(6,26,16,.72)_0%,rgba(6,26,16,.3)_50%,transparent_78%)] md:block" />
+      </>}
+      <div aria-hidden className="pg-ghost absolute inset-x-0 top-[84px] -z-10 text-center text-[18vw] md:top-[15%] md:text-[15.5vw]">{ghost}</div>
+      <Leaf className="pg-float pointer-events-none absolute right-[5%] top-[30%] -z-10 hidden h-12 w-12 text-leaf-500/60 blur-[1px] md:block" style={{ '--r': '-18deg' } as CSSProperties} />
+      <div className="mx-auto grid w-full max-w-[1320px] items-end gap-8 px-4 pb-12 pt-36 sm:px-6 md:pb-16 md:pt-32 lg:grid-cols-[1.3fr_1fr] lg:gap-10 lg:px-10">
         <div className="min-w-0">
           <Crumbs items={crumbs} light />
-          <div className="mt-6"><Eyebrow light>{eyebrow}</Eyebrow></div>
-          <h1 className="mt-5 font-display text-[44px] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-[56px] lg:text-[80px]">
+          <div className="mt-5"><Eyebrow light>{eyebrow}</Eyebrow></div>
+          <h1 className="mt-5 text-balance font-display text-[clamp(2.6rem,6.4vw,6rem)] font-extrabold leading-[.96] tracking-[-0.045em] [text-shadow:0_2px_30px_rgba(0,0,0,.35)]">
             {title} <span className="text-harvest-500">{accent}</span>
           </h1>
-          {sub && <div className="mt-5 max-w-[560px] text-[17px] leading-relaxed text-white/85 md:text-[19px]">{sub}</div>}
-          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+          {sub && <div className="mt-5 max-w-[580px] text-[17px] leading-relaxed text-white/90 md:text-[19px]">{sub}</div>}
+          {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
         </div>
         {aside && <div className="min-w-0">{aside}</div>}
       </div>

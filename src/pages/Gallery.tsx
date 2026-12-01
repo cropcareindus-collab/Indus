@@ -4,6 +4,16 @@ import { gallery, waLink } from '../lib/data'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, pad2 } from '../components/pages/kit'
 import { slugify } from '../components/catalog/catalog'
+import dims from '../components/pages/galleryDims.json'
+
+/** Phone photos carry a "GPS Map Camera" stamp at the bottom: show them cropped above it (events are clean). */
+const CROP = 0.25
+const frame = (id: string, category: string) => {
+  const d = (dims as Record<string, number[]>)[id]
+  const c = category === 'Corporate Events' ? 0 : CROP
+  return d ? { aspectRatio: `${d[0]} / ${Math.round(d[1] * (1 - c))}`, c } : { aspectRatio: '4 / 3', c }
+}
+const opt = (id: string, w: 800 | 1600) => `/media/opt/gallery/${id}-${w}.webp`
 
 const CATS = ['Field Trials & Crop Health', 'Farmer Interactions', 'Farmer Seminars', 'Distribution Network', 'Corporate Events']
 
@@ -25,7 +35,7 @@ export default function Gallery() {
   return (
     <div className="bg-paper">
       <PageHero
-        image="/images/gallery/indus-field-paddy-paidipalle.jpg" imgPos="center 50%" ghost="FIELD"
+        image="/media/v2/gallery-hero-1600.webp" imgPos="center 40%" ghost="FIELD"
         eyebrow={`${gallery.length} real photos · 5 stories`}
         title="From the field," accent="not a studio."
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Gallery', path: '/gallery' }]}
@@ -36,7 +46,7 @@ export default function Gallery() {
 
       <section id="photos" className="mx-auto max-w-[1440px] scroll-mt-24 px-4 py-12 sm:px-6 md:py-16 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="pg-noscroll -mx-4 flex min-w-0 flex-1 basis-full gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:basis-auto md:flex-wrap md:px-0" role="group" aria-label="Filter photos">
+          <div className="pg-noscroll pg-fade-x -mx-4 flex min-w-0 flex-1 basis-full gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:basis-auto md:flex-wrap md:px-0" role="group" aria-label="Filter photos">
             <Tab active={!cat} label="All" n={gallery.length} onClick={() => setParams({}, { replace: true, preventScrollReset: true })} />
             {CATS.map(c => <Tab key={c} active={cat === c} label={c} n={counts[c]} onClick={() => setParams(cat === c ? {} : { cat: slugify(c) }, { replace: true, preventScrollReset: true })} />)}
           </div>
@@ -47,8 +57,10 @@ export default function Gallery() {
           {items.map((g, i) => (
             <Reveal key={g.id} delay={(i % 4) * 60} className="mb-2.5 break-inside-avoid sm:mb-4 md:mb-5">
               <button type="button" onClick={() => setOpen(i)} className="pg-card pg-lift group block w-full overflow-hidden p-1.5 text-left sm:p-2" aria-label={`Open photo: ${g.title}`}>
-                <div className="overflow-hidden rounded-[16px] sm:rounded-[18px]">
-                  <img src={g.imageUrl} alt={g.altText ?? g.title} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" className="pg-zoom block h-auto w-full" />
+                <div className="relative overflow-hidden rounded-[16px] sm:rounded-[18px]" style={{ aspectRatio: frame(g.id, g.category).aspectRatio }}>
+                  <img src={opt(g.id, 800)} srcSet={`${opt(g.id, 800)} 800w, ${opt(g.id, 1600)} 1600w`} sizes="(min-width: 960px) 30vw, 50vw" alt={g.altText ?? g.title} loading={i < 6 ? 'eager' : 'lazy'} decoding="async"
+                    onError={e => { const t = e.currentTarget; t.removeAttribute('srcset'); if (t.src !== g.imageUrl) t.src = g.imageUrl }}
+                    className="pg-zoom absolute inset-x-0 top-0 block h-auto w-full" />
                 </div>
                 <div className="px-1.5 pb-1.5 pt-2.5 sm:px-2 sm:pb-2 sm:pt-3">
                   <p className="hidden text-[11.5px] font-bold uppercase tracking-[0.12em] text-leaf-700 sm:block">{g.category}</p>
@@ -105,7 +117,7 @@ function Lightbox({ items, index, setIndex }: { items: typeof gallery; index: nu
     return () => window.removeEventListener('keydown', k)
   }, [close, go])
   useEffect(() => { // preload neighbours
-    [1, -1].forEach(d => { const n = items[(index + d + items.length) % items.length]; if (n) { const im = new Image(); im.src = n.imageUrl } })
+    [1, -1].forEach(d => { const n = items[(index + d + items.length) % items.length]; if (n) { const im = new Image(); im.src = opt(n.id, 1600) } })
   }, [index, items])
 
   return (
@@ -125,7 +137,10 @@ function Lightbox({ items, index, setIndex }: { items: typeof gallery; index: nu
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-3 sm:px-20" onClick={e => { if (e.target === e.currentTarget) close() }}>
-        <img key={g.id} src={g.imageUrl} alt={g.altText ?? g.title} className="max-h-full max-w-full rounded-[20px] object-contain shadow-2xl" style={{ animation: 'pg-lb .35s cubic-bezier(.2,.7,.2,1)' }} />
+        <div key={g.id} className="relative max-h-full max-w-full overflow-hidden rounded-[20px] shadow-2xl" style={{ aspectRatio: frame(g.id, g.category).aspectRatio, height: '100%', animation: 'pg-lb .35s cubic-bezier(.2,.7,.2,1)' }}>
+          <img src={opt(g.id, 1600)} alt={g.altText ?? g.title} onError={e => { const t = e.currentTarget; if (t.src !== g.imageUrl) t.src = g.imageUrl }}
+            className="absolute inset-0 h-full w-full object-cover object-top" style={{ height: `${100 / (1 - frame(g.id, g.category).c)}%` }} />
+        </div>
         <style>{`@keyframes pg-lb{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){img{animation:none!important}}`}</style>
         {[-1, 1].map(d => (
           <button key={d} type="button" onClick={() => go(d)} aria-label={d < 0 ? 'Previous photo' : 'Next photo'}

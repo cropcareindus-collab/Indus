@@ -1,10 +1,11 @@
-import { useMemo, useState, useEffect, type CSSProperties } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { products, groupOf, waLink } from '../lib/data'
 import { useSeo, breadcrumbLd } from '../lib/seo'
-import { PageHero, Pill, Reveal, WaIcon, SafeImg, pad2 } from '../components/pages/kit'
+import { PageHero, Pill, Reveal, WaIcon, pad2 } from '../components/pages/kit'
+import { StageScene, StagePack, useCutoutsState } from '../components/catalog/StudioPack'
 import ProductCard from '../components/catalog/ProductCard'
-import { GROUP_ORDER, GROUP_META, groupCounts, groupFromSlug, slugify, productPic } from '../components/catalog/catalog'
+import { GROUP_ORDER, GROUP_META, groupCounts, groupFromSlug, slugify } from '../components/catalog/catalog'
 
 type Sort = 'catalogue' | 'az' | 'za' | 'code'
 const SORTS: { v: Sort; label: string }[] = [
@@ -58,42 +59,27 @@ export default function Products() {
     jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]),
   })
 
-  const fan = useMemo(() => {
-    const pool = group ? products.filter(p => groupOf(p.category) === group) : products.filter(p => p.isFeatured)
-    return (pool.length >= 3 ? pool : products).slice(0, 3)
-  }, [group])
+  const { map: cut } = useCutoutsState()
+  const hero = useMemo(() => {
+    const has = (x: typeof products[number]) => !!cut[x.slug]
+    const pool = group ? products.filter(p => groupOf(p.category) === group && has(p)) : products.filter(p => p.isFeatured && has(p))
+    const p = pool[0] ?? products.find(has)
+    return p ? { p, cut: cut[p.slug] } : null
+  }, [group, cut])
 
   return (
     <div className="bg-paper">
       <PageHero
-        image="/media/ai/leaf-droplet-1920.webp" imgPos="center 50%"
+        image="/media/v2/stage-desktop.webp"
+        bg={<StageScene pack={hero ? <StagePack key={hero.p.slug} src={hero.cut} alt={`${hero.p.name} pack`} /> : undefined} />}
         ghost={group ? GROUP_META[group]?.word ?? 'PROTECT' : 'PROTECT'}
         eyebrow={`${products.length} products · 8 groups`}
         title={group ? 'Our' : 'Every crop need,'} accent={group ? group + '.' : 'one catalogue.'}
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]}
         sub={<>Crop protection and plant nutrition from Indus Crop Care, made under ISO 9001:2015 quality standards.</>}
-        aside={
-          <div className="relative mx-auto hidden h-[340px] w-full max-w-[440px] lg:block" aria-hidden>
-            {fan.map((p, i) => (
-              <div key={p.id} className="absolute top-1/2 w-[46%]" style={{ left: `${i * 27}%`, zIndex: i === 1 ? 3 : 1, transform: `translateY(calc(-50% + ${i === 1 ? -24 : 10}px))` }}>
-                <div className="pg-float overflow-hidden rounded-[22px] bg-[#b4b6b5] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/20"
-                  style={{ '--r': `${(i - 1) * 7}deg`, animationDelay: `${-i * 2}s` } as CSSProperties}>
-                  <SafeImg {...productPic(p, '200px')} alt="" className="aspect-[3/4] w-full object-cover" loading="eager" />
-                </div>
-              </div>
-            ))}
-          </div>
-        }
       >
         <Pill href="#catalogue" variant="gold">Browse catalogue</Pill>
         <Pill href={waLink('Hello Indus Crop Care, I want product details.')} external variant="ghost"><WaIcon /> Ask on WhatsApp</Pill>
-        <div className="mt-2 flex w-full gap-3 lg:hidden" aria-hidden>
-          {fan.map((p, i) => (
-            <div key={p.id} className="pg-float w-[30%] max-w-[130px] overflow-hidden rounded-[18px] bg-[#b4b6b5] shadow-[0_18px_36px_-16px_rgba(0,0,0,.6)] ring-1 ring-white/20" style={{ '--r': `${(i - 1) * 4}deg`, animationDelay: `${-i * 2}s` } as CSSProperties}>
-              <SafeImg {...productPic(p, '200px')} alt="" className="aspect-[3/4] w-full object-cover" loading="eager" />
-            </div>
-          ))}
-        </div>
       </PageHero>
 
       <section id="catalogue" className="mx-auto max-w-[1320px] scroll-mt-24 px-4 py-12 sm:px-6 md:py-16 lg:px-10">
@@ -102,7 +88,7 @@ export default function Products() {
             <label className="relative min-w-0 flex-1">
               <span className="sr-only">Search products</span>
               <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/70" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" strokeLinecap="round" /></svg>
-              <input value={q} onChange={e => setQ(e.target.value)} type="search" placeholder="Search by name, code or formulation"
+              <input value={q} onChange={e => setQ(e.target.value)} type="search" placeholder="Name, code or formulation"
                 className="h-12 w-full rounded-full bg-paper pl-12 pr-4 text-[15px] text-ink ring-1 ring-ink/10 placeholder:text-ink/70 focus:outline-none focus:ring-2 focus:ring-leaf-500" />
             </label>
             <label className="flex items-center gap-2 text-[14px] font-medium text-ink/70">
@@ -113,7 +99,7 @@ export default function Products() {
               </select>
             </label>
           </div>
-          <div className="pg-noscroll -mx-3 mt-3 flex gap-2 overflow-x-auto px-3 pb-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter by product group">
+          <div className="pg-noscroll pg-fade-x -mx-3 mt-3 flex gap-2 overflow-x-auto px-3 pb-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter by product group">
             <Chip active={!group} onClick={() => setParam('group', null)} label="All" count={products.length} />
             {GROUP_ORDER.map(g => (
               <Chip key={g} active={group === g} onClick={() => setParam('group', group === g ? null : slugify(g))} label={g} count={counts[g] ?? 0} tint={GROUP_META[g].tint} />

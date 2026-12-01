@@ -3,8 +3,9 @@ import { useParams, Link } from 'react-router-dom'
 import { products, groupOf, waLink, loadProductFull, type Product } from '../lib/data'
 import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Arrow, Eyebrow, pad2 } from '../components/pages/kit'
+import { useCutoutsState, StageScene, StagePack, StudioPack } from '../components/catalog/StudioPack'
 import ProductCard from '../components/catalog/ProductCard'
-import { GROUP_META, slugify, productImg, productPic, cardPic } from '../components/catalog/catalog'
+import { slugify, productImg, productPic, cardPic } from '../components/catalog/catalog'
 import NotFound from './NotFound'
 
 export default function ProductDetail() {
@@ -20,11 +21,11 @@ function Detail({ slug }: { slug: string }) {
   useEffect(() => { let on = true; loadProductFull(slug).then(f => { if (on && f) setFull(f) }).catch(() => {}); return () => { on = false } }, [slug])
   const p: Product = full ?? base
   const g = groupOf(p.category)
-  const meta = GROUP_META[g]
   const shots = [productImg(p), p.sheetImageUrl].filter((s, i, a): s is string => !!s && a.indexOf(s) === i)
   const [shot, setShot] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
-  const [lens, setLens] = useState<{ x: number; y: number } | null>(null)
+  const { map: cutMap, ready } = useCutoutsState()
+  const cut = cutMap[p.slug]
   const related = useMemo(() => products.filter(x => x.id !== p.id && groupOf(x.category) === g).slice(0, 8), [p.id, g])
   const idx = products.findIndex(x => x.id === p.id)
   const enquiry = `Enquiry: ${p.name} (${p.code})`
@@ -60,68 +61,67 @@ function Detail({ slug }: { slug: string }) {
 
   const specs = (p.specifications ?? []).filter(s => s.value && !/catalogue reference/i.test(s.label))
 
-  return (
-    <div className="bg-paper">
-      <section className="relative isolate overflow-hidden rounded-b-[36px] bg-[radial-gradient(120%_80%_at_80%_0%,#e3f4ea_0%,#fbfaf6_60%)] md:rounded-b-[56px]">
-        <div aria-hidden className="pointer-events-none absolute -bottom-[0.16em] right-0 -z-10 select-none whitespace-nowrap font-display text-[24vw] font-extrabold leading-none tracking-[-0.06em] md:text-[17vw]" style={{ color: meta.tint, opacity: 0.07 }}>
-          {meta.word}
-        </div>
-        <div className="mx-auto max-w-[1320px] px-4 pb-14 pt-28 sm:px-6 md:pb-20 md:pt-36 lg:px-10">
-          <Crumbs items={crumbs} />
-          <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
-            <div className="min-w-0">
-              <button type="button" onClick={() => setZoomOpen(true)} aria-label={`Zoom ${p.name} pack image`}
-                onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); setLens({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }) }}
-                onMouseLeave={() => setLens(null)}
-                className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[28px] bg-[#b4b6b5] shadow-[0_2px_4px_rgba(12,26,18,.05),0_30px_60px_-24px_rgba(12,26,18,.35)] ring-1 ring-ink/5">
-                <SafeImg {...(shot === 0 ? productPic(p, '(min-width: 1024px) 600px, 92vw') : cardPic(p))} alt={`${p.name} ${p.formulation ?? ''} pack shot`} loading="eager"
-                  className="h-full w-full object-cover transition-transform duration-300 ease-out"
-                  style={lens ? { transform: 'scale(1.9)', transformOrigin: `${lens.x}% ${lens.y}%` } : undefined} />
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-semibold text-ink shadow backdrop-blur">
-                  <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4M9 6v6M6 9h6" strokeLinecap="round" /></svg>
-                  Tap to zoom
-                </span>
-              </button>
-              {shots.length > 1 && (
-                <div className="mt-4 flex gap-3" role="group" aria-label="Product images">
-                  {shots.map((s, i) => (
-                    <button key={s} type="button" onClick={() => setShot(i)} aria-pressed={shot === i} aria-label={i === 0 ? 'Pack shot' : 'Product card'}
-                      className={`h-20 w-16 overflow-hidden rounded-[14px] bg-[#b4b6b5] ring-2 transition ${shot === i ? 'ring-leaf-600' : 'ring-transparent opacity-70 hover:opacity-100'}`}>
-                      <SafeImg {...(i === 0 ? productPic(p, '64px') : cardPic(p))} alt="" className="h-full w-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+  const SKIP = /^(product name|primary category|application sector|manufacturer|technical composition|brand)$/i
+  const chips = specs.filter(sp => !SKIP.test(sp.label.trim()) && sp.value.length <= 42).slice(0, 5)
+  const openZoom = (i: number) => { setShot(i); setZoomOpen(true) }
 
-            <div className="min-w-0 lg:pt-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <Link to={`/products?group=${slugify(g)}`} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-white" style={{ background: meta.tint }}>{g}</Link>
-                <span className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-bold tracking-wide text-ink/75 ring-1 ring-ink/10">{p.code}</span>
-                {p.category !== g && <span className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-medium text-ink/60 ring-1 ring-ink/10">{p.category}</span>}
+  const info = (
+    <>
+      <div className="flex flex-wrap items-center gap-2">
+        <Link to={`/products?group=${slugify(g)}`} className="inline-flex min-h-9 items-center rounded-full bg-harvest-500 px-3.5 text-[12.5px] font-bold text-ink">{g}</Link>
+        <span className="inline-flex min-h-9 items-center rounded-full bg-white/12 px-3.5 text-[12.5px] font-bold tracking-wide text-white ring-1 ring-white/25 backdrop-blur">{p.code}</span>
+      </div>
+      <h1 className="mt-4 break-words font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.045em] [text-shadow:0_2px_24px_rgba(0,0,0,.35)] sm:text-[60px] lg:text-[76px]">
+        {p.name}<span className="text-harvest-500">.</span>
+      </h1>
+      {p.formulation && <p className="mt-3 text-balance font-display text-[24px] font-extrabold leading-[1.08] tracking-[-0.02em] text-harvest-100 md:text-[32px]">{p.formulation}</p>}
+      {p.shortDescription && <p className="mt-3 line-clamp-3 max-w-[540px] text-[16px] leading-relaxed text-white/85">{p.shortDescription}</p>}
+      {!!chips.length && (
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Key specifications">
+          {chips.map(c => (
+            <li key={c.label} className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/12 py-2 pl-3 pr-3.5 text-[13px] ring-1 ring-white/25 backdrop-blur-md">
+              <span className="shrink-0 font-semibold text-white/70">{c.label}</span><span className="truncate font-bold text-white">{c.value}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <Pill href={waLink(enquiry)} external variant="gold"><WaIcon /> Enquire on WhatsApp</Pill>
+        <Pill href="tel:+918886069143" variant="ghost">Call +91 88860 69143</Pill>
+        {shots.length > 1 && (
+          <button type="button" onClick={() => openZoom(1)} className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-white/12 py-1.5 pl-1.5 pr-4 text-[14px] font-semibold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20">
+            <span className="h-9 w-9 overflow-hidden rounded-full bg-white"><SafeImg {...cardPic(p)} alt="" className="h-full w-full object-cover" /></span>
+            Product sheet
+          </button>
+        )}
+      </div>
+    </>
+  )
+
+  return (
+    <div className="bg-paper pb-24 lg:pb-0">
+      <section className="relative isolate overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:rounded-b-[56px]">
+        <div className="relative h-[74svh] min-h-[540px] md:h-[92svh] md:min-h-[680px] md:max-h-[960px]">
+          <div className="absolute inset-0 -z-20">
+            <StageScene mobilePack pack={ready && cut ? <StagePack key={p.slug} src={cut} alt={`${p.name} ${p.formulation ?? ''} pack`} drag /> : undefined} />
+          </div>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.62)_0%,rgba(8,30,18,.12)_22%,transparent_36%)]" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[22%] bg-[linear-gradient(180deg,transparent,rgba(6,40,26,.9))] md:hidden" />
+          <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[radial-gradient(60%_90%_at_4%_70%,rgba(6,26,16,.86)_0%,rgba(6,26,16,.5)_48%,transparent_76%)] md:block" />
+          <div className="relative mx-auto flex h-full max-w-[1320px] flex-col px-4 pt-24 sm:px-6 md:pt-32 lg:px-10">
+            <Crumbs items={crumbs} light />
+            <div className="mt-auto hidden max-w-[600px] pb-14 md:block">{info}</div>
+            {ready && !cut && (
+              <div className="pointer-events-none absolute bottom-[12%] left-1/2 w-[min(62vw,240px)] -translate-x-1/2 md:bottom-auto md:left-auto md:right-[9%] md:top-1/2 md:w-[300px] md:translate-x-0 md:-translate-y-1/2">
+                <StudioPack p={p} eager className="shadow-[0_30px_60px_-24px_rgba(0,0,0,.65)] ring-1 ring-white/40" />
               </div>
-              <h1 className="mt-5 break-words font-display text-[48px] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink sm:text-[64px] lg:text-[84px]">
-                {p.name}<span style={{ color: meta.tint }}>.</span>
-              </h1>
-              {p.formulation && (
-                <p className="mt-4 font-display text-[20px] font-bold tracking-[-0.01em] text-leaf-700 md:text-[24px]">{p.formulation}</p>
-              )}
-              {p.shortDescription && <p className="mt-4 max-w-[560px] text-[16.5px] leading-relaxed text-ink/70">{p.shortDescription}</p>}
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Pill href={waLink(enquiry)} external><WaIcon /> Enquire on WhatsApp</Pill>
-                <Pill href="tel:+918886069143" variant="outline">Call +91 88860 69143</Pill>
-              </div>
-              <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {[['Product code', p.code], ['Group', g], ['Made by', 'Indus Crop Care']].map(([k, v]) => (
-                  <div key={k} className="pg-card px-4 py-3.5">
-                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">{k}</dt>
-                    <dd className="mt-1 text-[15px] font-bold leading-snug text-ink">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            )}
+            {cut && <span aria-hidden className="mb-4 ml-auto mt-auto inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[12px] font-semibold text-white/90 backdrop-blur md:mb-8 md:mt-0">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg> Drag the pack to turn it
+            </span>}
           </div>
         </div>
+        <div className="px-4 pb-12 pt-2 sm:px-6 md:hidden">{info}</div>
       </section>
 
       <section className="mx-auto grid max-w-[1320px] gap-6 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:gap-8 lg:px-10">
@@ -188,6 +188,19 @@ function Detail({ slug }: { slug: string }) {
         </section>
       )}
 
+      <div className="fixed inset-x-0 bottom-0 z-[45] border-t border-ink/[.06] bg-white px-3 pt-2.5 shadow-[0_-12px_30px_-18px_rgba(12,26,18,.45)] lg:hidden" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+        <div className="mx-auto flex max-w-[640px] items-center gap-3">
+          <span className="grid h-12 w-10 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-leaf-50">
+            {cut ? <img src={cut} alt="" className="h-11 w-auto object-contain" /> : <SafeImg {...productPic(p, '40px')} alt="" className="h-full w-full object-cover" />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-display text-[15px] font-extrabold text-ink">{p.name}</span>
+            <span className="block truncate text-[12px] text-ink/60">{p.code}{p.formulation ? ` · ${p.formulation}` : ''}</span>
+          </span>
+          <a href={waLink(enquiry)} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#137a3c] px-4 text-[14.5px] font-semibold text-white"><WaIcon /> Enquire</a>
+        </div>
+      </div>
+
       {zoomOpen && (
         <div role="dialog" aria-modal="true" aria-label={`${p.name} zoomed image`} className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/92 p-4 backdrop-blur-sm" onClick={() => setZoomOpen(false)}>
           <button ref={closeBtn} type="button" onClick={() => setZoomOpen(false)} className="absolute right-4 top-4 grid h-12 w-12 place-items-center rounded-full bg-white text-ink shadow-lg" aria-label="Close zoom">
@@ -201,3 +214,4 @@ function Detail({ slug }: { slug: string }) {
     </div>
   )
 }
+

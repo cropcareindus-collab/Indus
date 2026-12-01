@@ -11,18 +11,18 @@ const LEADERS = [
 ]
 export function Leadership() {
   return (
-    <section aria-labelledby="lead-h" className="relative bg-soil-100/60 py-20 sm:py-28">
+    <section aria-labelledby="lead-h" className="relative overflow-hidden bg-[radial-gradient(90%_70%_at_50%_0%,#fff4cc_0%,#f3ebe3_45%,#f2faf5_100%)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHeading align="center" eyebrow="Leadership" telugu="నాయకత్వం" title={<span id="lead-h">The people behind</span>} accent="Indus." />
         <div className="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">
           {LEADERS.map((l, k) => (
             <Reveal key={l.name} delay={k * 120}>
-              <article className="group relative overflow-hidden rounded-[28px] border border-black/[.06] bg-white p-3 shadow-[0_20px_50px_-30px_rgba(74,47,27,.5)]">
-                <div className="relative overflow-hidden rounded-[22px] bg-leaf-50" style={{ aspectRatio: '10/11' }}>
+              <article className="group relative overflow-hidden rounded-[28px] border border-white/70 bg-white/70 p-3 shadow-[0_30px_70px_-34px_rgba(74,47,27,.55)] backdrop-blur">
+                <div className="relative overflow-hidden rounded-[22px] bg-[linear-gradient(160deg,#e3f4ea,#fff4cc)]" style={{ aspectRatio: '10/11' }}>
                   <img src={l.img} alt={`${l.name}, ${l.role}`} loading="lazy" width={400} height={440} className="absolute inset-0 size-full scale-[1.04] object-cover transition-transform duration-700 group-hover:scale-[1.08]" style={{ objectPosition: '50% 20%' }} />
                   <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent" />
                 </div>
-                <div className="flex items-end justify-between gap-3 px-2 pb-2 pt-4">
+                <div className="flex flex-wrap items-end justify-between gap-3 px-2 pb-2 pt-4">
                   <div>
                     <h3 className="font-display text-xl font-extrabold tracking-[-0.02em]">{l.name}</h3>
                     <p className="text-[15px] text-ink/65">{l.role}</p>
@@ -84,7 +84,7 @@ export function FinalCTA() {
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-8 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-[1.2fr_.8fr]">
           <div>
             <SectionHeading tone="light" eyebrow="Crop advice" telugu="మా నిపుణులతో మాట్లాడండి" title={<span id="cta-h">Talk to our crop</span>} accent="experts." lead="Tell us your crop and problem. Our team replies on WhatsApp or by phone." />
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 [&>a]:max-w-full [&>a]:whitespace-normal [&>a]:text-center">
               <Button href={waLink('Hello Indus Crop Care, I need advice for my crop. Crop: , Problem: , Village/District: ')} variant="whatsapp" size="lg" icon={<WhatsAppIcon />}>WhatsApp +91 88860 69143</Button>
               <Button href="tel:04024110478" variant="light" size="lg" icon={<PhoneIcon />}>Call 040-24110478</Button>
             </div>

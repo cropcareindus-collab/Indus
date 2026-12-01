@@ -32,7 +32,7 @@ export default function Floating() {
   return (
     <>
       <button type="button" onClick={toTop} aria-label="Back to top"
-        className={cn('fixed right-4 z-40 grid size-14 place-items-center rounded-full bg-white text-leaf-800 shadow-[0_12px_30px_-12px_rgba(12,26,18,.45)] transition-[opacity,transform] duration-500 bottom-[92px] lg:bottom-6 lg:right-6',
+        className={cn('fixed right-4 z-40 hidden size-14 place-items-center lg:grid rounded-full bg-white text-leaf-800 shadow-[0_12px_30px_-12px_rgba(12,26,18,.45)] transition-[opacity,transform] duration-500 bottom-[92px] lg:bottom-6 lg:right-6',
           pastHero ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0')}>
         <svg viewBox="0 0 50 50" className="absolute inset-0 size-full -rotate-90" aria-hidden>
           <circle cx="25" cy="25" r="22" fill="none" stroke="rgba(31,109,66,.15)" strokeWidth="3" />
@@ -44,6 +44,7 @@ export default function Floating() {
         pastHero ? 'opacity-100' : 'pointer-events-none translate-y-6 opacity-0')}>
         <a href={waLink('Hello Indus Crop Care, I need advice for my crop.')} target="_blank" rel="noopener noreferrer" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#137a3c] text-[15px] font-semibold text-white"><WhatsAppIcon className="size-5" />WhatsApp</a>
         <a href={CARE_TEL} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-semibold text-white"><PhoneIcon className="size-5" />Call</a>
+        <button type="button" onClick={toTop} aria-label="Back to top" className="grid size-12 shrink-0 place-items-center rounded-full bg-leaf-50 text-leaf-800"><Icon name="up" className="size-5" /></button>
       </div>
     </>
   )
