@@ -1,0 +1,522 @@
+{
+ "indus-abola": {
+  "w": 662,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-anucart-gr": {
+  "w": 606,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-anucart-sp": {
+  "w": 604,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-buildox": {
+  "w": 321,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-chlordin": {
+  "w": 368,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-croma": {
+  "w": 662,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-cultiwar": {
+  "w": 323,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-ematin": {
+  "w": 534,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-fludon": {
+  "w": 431,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-indigo": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-indimite": {
+  "w": 320,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-indox": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-505": {
+  "w": 377,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-369": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-intron": {
+  "w": 331,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-luxor": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-makuta": {
+  "w": 622,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-nayara": {
+  "w": 459,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-neopolice": {
+  "w": 650,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-nexazen": {
+  "w": 237,
+  "h": 462,
+  "lowres": false
+ },
+ "indus-raafel-sc": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-raftar": {
+  "w": 608,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-sparx": {
+  "w": 650,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-sterling": {
+  "w": 321,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-trader": {
+  "w": 459,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-lamba": {
+  "w": 229,
+  "h": 528,
+  "lowres": true
+ },
+ "indus-powermax": {
+  "w": 215,
+  "h": 528,
+  "lowres": true
+ },
+ "indus-indon-3g": {
+  "w": 377,
+  "h": 527,
+  "lowres": true
+ },
+ "indus-barazz": {
+  "w": 199,
+  "h": 528,
+  "lowres": true
+ },
+ "indus-advant": {
+  "w": 182,
+  "h": 504,
+  "lowres": true
+ },
+ "indus-dunlop": {
+  "w": 649,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-elixir": {
+  "w": 649,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-erode": {
+  "w": 621,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-hitmax": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-indisuper": {
+  "w": 322,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-plus": {
+  "w": 337,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-xtra": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-jasmine": {
+  "w": 666,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-lombarad": {
+  "w": 1018,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-neo-gold": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-paraqueen": {
+  "w": 162,
+  "h": 528,
+  "lowres": false
+ },
+ "indus-persist": {
+  "w": 649,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-power-plus": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-pre-guard": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-ultrafast": {
+  "w": 337,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-vivanta": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-penoxx": {
+  "w": 168,
+  "h": 463,
+  "lowres": true
+ },
+ "indus-agrisol": {
+  "w": 608,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-cyzole": {
+  "w": 662,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-falcon": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-one": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-mankeb": {
+  "w": 650,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-meluha": {
+  "w": 329,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-ryder": {
+  "w": 616,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-sensor": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-shogun": {
+  "w": 365,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-stopex": {
+  "w": 606,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-tesla": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-hexadus": {
+  "w": 197,
+  "h": 523,
+  "lowres": true
+ },
+ "indus-gabbarking": {
+  "w": 330,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-coryze": {
+  "w": 208,
+  "h": 270,
+  "lowres": true
+ },
+ "indus-gold": {
+  "w": 227,
+  "h": 313,
+  "lowres": true
+ },
+ "indus-foster": {
+  "w": 96,
+  "h": 264,
+  "lowres": true
+ },
+ "indus-hi-zink-gr-33": {
+  "w": 564,
+  "h": 542,
+  "lowres": false
+ },
+ "indus-boron-14.5": {
+  "w": 205,
+  "h": 263,
+  "lowres": true
+ },
+ "indus-promaxx": {
+  "w": 178,
+  "h": 241,
+  "lowres": true
+ },
+ "indus-caliber": {
+  "w": 94,
+  "h": 254,
+  "lowres": true
+ },
+ "indus-00-00-50": {
+  "w": 383,
+  "h": 529,
+  "lowres": true
+ },
+ "indus-00-52-34": {
+  "w": 340,
+  "h": 464,
+  "lowres": true
+ },
+ "indus-o-fera": {
+  "w": 101,
+  "h": 277,
+  "lowres": true
+ },
+ "indus-psb": {
+  "w": 103,
+  "h": 278,
+  "lowres": true
+ },
+ "indus-kmb": {
+  "w": 197,
+  "h": 518,
+  "lowres": true
+ },
+ "indus-znsb": {
+  "w": 110,
+  "h": 301,
+  "lowres": true
+ },
+ "indus-fertik": {
+  "w": 186,
+  "h": 421,
+  "lowres": true
+ },
+ "indus-grozyme-granules": {
+  "w": 623,
+  "h": 644,
+  "lowres": false
+ },
+ "indus-growzyme": {
+  "w": 623,
+  "h": 644,
+  "lowres": false
+ },
+ "indus-expro": {
+  "w": 212,
+  "h": 496,
+  "lowres": true
+ },
+ "indus-hi-humic": {
+  "w": 176,
+  "h": 256,
+  "lowres": true
+ },
+ "indus-growth-guru": {
+  "w": 224,
+  "h": 503,
+  "lowres": true
+ },
+ "indus-grozyme-gold": {
+  "w": 623,
+  "h": 644,
+  "lowres": false
+ },
+ "indus-bactin": {
+  "w": 337,
+  "h": 491,
+  "lowres": true
+ },
+ "indus-activ8": {
+  "w": 112,
+  "h": 305,
+  "lowres": true
+ },
+ "indus-dharthi": {
+  "w": 337,
+  "h": 424,
+  "lowres": true
+ },
+ "indus-profit": {
+  "w": 214,
+  "h": 511,
+  "lowres": true
+ },
+ "indus-tsunami": {
+  "w": 188,
+  "h": 508,
+  "lowres": true
+ },
+ "indus-dharthi-combo-paddy": {
+  "w": 645,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-dharthi-combo-cotton": {
+  "w": 642,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-dharthi-combo-chilli": {
+  "w": 688,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-dharthi-combo-turmeric": {
+  "w": 641,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-strong-diclosulam-84-wdg": {
+  "w": 693,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-weedstar-2-4-d-amine-salt-58-sl": {
+  "w": 317,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-pendi-queen-pendimethalin-30-ec": {
+  "w": 306,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-power-bensulfuron-methyl-0-6-pretilachlor-6-gr": {
+  "w": 580,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-preguard-ultra-pretilachlor-37-ew": {
+  "w": 312,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-super-neem-pro-10000-ppm-neem-oil": {
+  "w": 455,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-super-neem-3000-ppm-neem-oil": {
+  "w": 430,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-ematin-plus-emamectin-benzoate-1-9-sc": {
+  "w": 324,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-icc-525-pyriproxyfen-5-diafenthiuron-25-se": {
+  "w": 339,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-thydus-thiamethoxam-25-wg": {
+  "w": 511,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-thydus-plus-thiamethoxam-70-ws": {
+  "w": 395,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-imidus-imidacloprid-17-8-sl": {
+  "w": 322,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-imidus-super-imidacloprid-30-5-sc": {
+  "w": 307,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-stop-azoxystrobin-difenoconazole-sc": {
+  "w": 312,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-auxyboom-concentrated-nutrient-booster": {
+  "w": 622,
+  "h": 632,
+  "lowres": false
+ }
+}

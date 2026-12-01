@@ -1,1 +1,190 @@
-export default function About() { return <main className="min-h-screen p-10"><h1>About</h1></main> }
+import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { products, seeds, gallery, site, groupOf, waLink } from '../lib/data'
+import { useSeo, breadcrumbLd } from '../lib/seo'
+import { PageHero, Pill, Reveal, WaIcon, SafeImg, SectionTitle, Arrow, Eyebrow } from '../components/pages/kit'
+import { GROUP_ORDER, groupCounts, slugify, productImg } from '../components/catalog/catalog'
+
+const LEADERS = [
+  { name: 'K. Narendranath Dut', qual: 'M. Sc (Ag)', role: 'Managing Director', img: '/images/branding/indus/md-narendranath-dut.png',
+    line: 'Leading technical formulation, scientific crop trial strategy, and corporate governance.' },
+  { name: 'K. Anoopkumar', qual: 'B. Sc (Ag), APMP, IIMC Kolkata', role: 'Director, Sales & Marketing', img: '/images/branding/indus/director-anoopkumar.png',
+    line: 'Spearheading pan-India distribution channels, dealer network empowerment, and market growth.' },
+]
+
+export default function About() {
+  const counts = useMemo(groupCounts, [])
+  const states: string[] = (site.operationalStates ?? []).filter((s: string) => s !== 'Across India')
+  const teaser = ['indus-field-agronomist-leaf-exam', 'indus-seminar-mega-canopy', 'indus-dealer-warehouse-stock', 'indus-farmer-crop-chilli-smile', 'indus-conf-lamp-lighting', 'indus-field-paddy-paidipalle']
+    .map(id => gallery.find(g => g.id === id)).filter((g): g is NonNullable<typeof g> => !!g)
+  const stats = [
+    { n: '2009', l: 'Founded' }, { n: String(products.length), l: 'Products' }, { n: String(seeds.length), l: 'F1 hybrid seeds' },
+    { n: String(states.length), l: 'States served' }, { n: 'ISO', l: '9001:2015 certified' },
+  ]
+
+  useSeo({
+    title: 'About Indus Crop Care: Agri-Inputs Since 2009',
+    description: 'Indus Crop Care Pvt. Ltd., Telangana: an ISO 9001:2015 certified agri-input company since 2009, making crop protection, plant nutrition, bio products and INDAS F1 hybrid seeds.',
+    path: '/about',
+    image: '/images/gallery/indus-conf-team-grand-assembly.jpg',
+    jsonLd: breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
+  })
+
+  return (
+    <div className="bg-paper">
+      <PageHero
+        image="/media/ai/field-sunrise-1920.webp" imgPos="center 50%" ghost="SINCE 2009"
+        eyebrow={site.hero?.badgeText ?? 'Over 15 Years of Agri-Input Leadership & Innovation'}
+        title="Science for" accent="sustainability."
+        crumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
+        sub={<><span className="pg-telugu block text-[20px] font-semibold text-harvest-100">{site.teluguTagline}</span><span className="mt-1 block text-[14px] text-white/70">A promise of trust to every farmer</span></>}
+      >
+        <Pill to="/products" variant="gold">Explore products</Pill>
+        <Pill href={waLink('Hello Indus Crop Care, I would like to know more about your company.')} external variant="ghost"><WaIcon /> Talk to us</Pill>
+      </PageHero>
+
+      {/* Story */}
+      <section className="mx-auto grid max-w-[1320px] items-center gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2 lg:gap-16 lg:px-10">
+        <Reveal>
+          <Eyebrow>Our story</Eyebrow>
+          <p className="mt-5 font-display text-[88px] font-extrabold leading-none tracking-[-0.05em] text-leaf-700 md:text-[128px]">2009<span className="text-harvest-500">.</span></p>
+          <p className="mt-5 text-[18px] leading-relaxed text-ink/75">{site.hero?.description}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink/60">Part of the {site.parentCompany ?? 'Indus Crop Care Group'}, with a corporate office near the ORR–Vijayawada Highway, Hyderabad, and a registered office at Bhoodhan Pochampally, Telangana.</p>
+        </Reveal>
+        <Reveal delay={120} className="relative">
+          <div className="grid grid-cols-5 gap-3 md:gap-4">
+            <SafeImg src="/images/gallery/indus-field-agronomist-leaf-exam.jpg" alt="Indus agronomist inspecting a crop leaf in the field" className="col-span-3 aspect-[3/4] w-full rounded-[26px] object-cover shadow-[0_24px_50px_-24px_rgba(12,26,18,.45)]" />
+            <div className="col-span-2 flex flex-col gap-3 md:gap-4">
+              <SafeImg src="/images/gallery/indus-dealer-shelf-showcase.jpg" alt="Indus formulations on a dealer shelf" className="aspect-square w-full rounded-[22px] object-cover" />
+              <SafeImg src="/images/gallery/indus-seminar-village-canopy.jpg" alt="Indus farmer awareness seminar in a village" className="aspect-square w-full rounded-[22px] object-cover" />
+            </div>
+          </div>
+          <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-full bg-white py-2 pl-2 pr-5 shadow-[0_18px_40px_-16px_rgba(12,26,18,.4)] ring-1 ring-ink/5 md:left-8">
+            <img src="/images/branding/indus/indus-emblem-transparent.png" alt="" className="h-11 w-11 object-contain" />
+            <span className="text-[14px] font-bold text-ink">{site.isoCertification ?? 'ISO 9001:2015 Certified Company'}</span>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Real numbers */}
+      <section className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+        <Reveal className="grid grid-cols-2 gap-3 rounded-[32px] bg-leaf-900 p-4 text-white sm:grid-cols-3 md:p-6 lg:grid-cols-5">
+          {stats.map((s, i) => (
+            <div key={s.l} className={`rounded-[22px] bg-white/[0.06] px-5 py-6 ring-1 ring-white/10 ${i === stats.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}>
+              <p className="font-display text-[40px] font-extrabold leading-none tracking-[-0.04em] md:text-[52px]">{s.n}</p>
+              <p className="mt-2 text-[14px] font-semibold text-white/70">{s.l}</p>
+            </div>
+          ))}
+        </Reveal>
+      </section>
+
+      {/* What we make */}
+      <section className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 md:py-24 lg:px-10">
+        <SectionTitle eyebrow="What we make" title="Protect and nourish," accent="crop to crop." sub="Eight product groups plus INDAS hybrid seeds." />
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+          {GROUP_ORDER.map((g, i) => {
+            const p = products.find(x => groupOf(x.category) === g)
+            return (
+              <Reveal key={g} delay={(i % 5) * 60} className="h-full">
+                <Link to={`/products?group=${slugify(g)}`} className="pg-card pg-lift group flex h-full flex-col overflow-hidden p-2.5">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#b4b6b5]">
+                    {p && <SafeImg src={productImg(p)} alt="" className="pg-zoom h-full w-full object-cover object-[center_42%]" />}
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                    <span className="absolute bottom-3 left-4 font-display text-[34px] font-extrabold leading-none text-white">{counts[g]}</span>
+                  </div>
+                  <p className="px-2 pb-1.5 pt-3 font-display text-[16px] font-extrabold leading-tight text-ink">{g}</p>
+                </Link>
+              </Reveal>
+            )
+          })}
+          <Reveal delay={180} className="h-full">
+            <Link to="/seeds" className="pg-card pg-lift group flex h-full flex-col overflow-hidden p-2.5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-harvest-100">
+                <SafeImg src={seeds[5]?.imageUrl} alt="" className="pg-zoom h-full w-full object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-4 font-display text-[34px] font-extrabold leading-none text-white">{seeds.length}</span>
+              </div>
+              <p className="px-2 pb-1.5 pt-3 font-display text-[16px] font-extrabold leading-tight text-ink">INDAS F1 Seeds</p>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <section className="relative overflow-hidden rounded-[36px] bg-[radial-gradient(110%_90%_at_10%_0%,#e3f4ea_0%,#f3ebe3_100%)] py-16 md:mx-4 md:rounded-[48px] md:py-24">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+          <SectionTitle eyebrow="Leadership" title="The people behind" accent="Indus." />
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {LEADERS.map((l, i) => (
+              <Reveal key={l.name} delay={i * 120} className="pg-card flex flex-col gap-5 p-5 sm:flex-row sm:items-center md:p-7">
+                <img src={l.img} alt={`${l.name}, ${l.role}, Indus Crop Care`} className="h-[220px] w-[200px] shrink-0 rounded-[22px] object-cover object-[center_15%] ring-2 ring-harvest-500/50" loading="lazy" />
+                <div className="min-w-0">
+                  <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-leaf-700">{l.role}</p>
+                  <h3 className="mt-2 font-display text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-ink md:text-[32px]">{l.name}</h3>
+                  <p className="mt-1 text-[14px] font-semibold text-soil-700">{l.qual}</p>
+                  <p className="mt-4 text-[15.5px] leading-relaxed text-ink/70">{l.line}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Where we work */}
+      <section className="mx-auto grid max-w-[1320px] gap-6 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:px-10">
+        <Reveal>
+          <SectionTitle eyebrow="Where we work" title="Five states," accent="one promise." sub="Serving farmers and dealers across South and Central India." />
+          <ul className="mt-8 flex flex-wrap gap-2.5">
+            {states.map(s => (
+              <li key={s} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[15px] font-semibold text-ink shadow-[0_6px_16px_-10px_rgba(12,26,18,.35)] ring-1 ring-ink/5">
+                <span className="h-2 w-2 rounded-full bg-leaf-500" aria-hidden />{s}
+              </li>
+            ))}
+            <li className="inline-flex items-center rounded-full bg-leaf-100 px-4 py-2.5 text-[15px] font-semibold text-leaf-800">+ Across India</li>
+          </ul>
+          <div className="pg-card mt-8 overflow-hidden p-4">
+            <p className="px-1 pb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">Registrations & memberships</p>
+            <div className="overflow-hidden rounded-[16px] bg-white">
+              <img src="/images/branding/indus/certifications-bar.png" alt="FCO registered, CIB registered, ISO 9001:2015 certified company, and industry association marks" className="-mt-[2.6%] w-full" loading="lazy" />
+            </div>
+          </div>
+        </Reveal>
+        <div className="grid gap-4">
+          {[
+            { t: 'Corporate office', a: site.corporateOfficeAddress, img: '/images/gallery/indus-conf-hall-delegates.jpg' },
+            { t: 'Registered office', a: site.registeredOfficeAddress, img: '/images/gallery/indus-dealer-warehouse-stock.jpg' },
+          ].map((o, i) => (
+            <Reveal key={o.t} delay={i * 120} className="pg-card flex gap-4 p-3">
+              <SafeImg src={o.img} alt="" className="h-28 w-28 shrink-0 rounded-[18px] object-cover sm:h-32 sm:w-40" />
+              <div className="min-w-0 py-1 pr-2">
+                <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-leaf-700">{o.t}</p>
+                <p className="mt-1.5 text-[14.5px] leading-snug text-ink/75">{o.a}</p>
+              </div>
+            </Reveal>
+          ))}
+          <Reveal delay={240} className="flex flex-wrap gap-3 pt-2">
+            <Pill to="/contact">Visit or call us <Arrow /></Pill>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Gallery teaser */}
+      <section className="mx-auto max-w-[1320px] px-4 pb-20 sm:px-6 md:pb-28 lg:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionTitle eyebrow="In the field" title="Real fields," accent="real farmers." />
+          <Pill to="/gallery" variant="outline">Open gallery <Arrow /></Pill>
+        </div>
+        <div className="mt-10 grid auto-rows-[150px] grid-cols-2 gap-3 md:auto-rows-[200px] md:grid-cols-4 md:gap-4">
+          {teaser.map((g, i) => (
+            <Reveal key={g.id} delay={(i % 4) * 70} className={`${i === 0 ? 'row-span-2' : ''} ${i === 3 ? 'md:col-span-2' : ''} h-full`}>
+              <Link to="/gallery" className="group relative block h-full overflow-hidden rounded-[22px]">
+                <SafeImg src={g.imageUrl} alt={g.altText ?? g.title} className="pg-zoom h-full w-full object-cover" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10 text-[13px] font-semibold leading-snug text-white">{g.title}</span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </div>
+  )
+}

@@ -23,7 +23,37 @@
   --font-telugu: "Noto Sans Telugu", "Inter", sans-serif;
 }
 
-html { scroll-behavior: auto; }
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--color-leaf-500); outline-offset: 3px; border-radius: 12px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+::selection { background: var(--color-harvest-100); color: var(--color-ink); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Reveal primitive */
+.reveal { opacity: 0; transform: translate3d(0, var(--rv-y, 28px), 0); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Marquee (auto-scroll, pause on hover/focus) */
+@keyframes icc-marquee { to { transform: translate3d(-50%, 0, 0); } }
+.icc-marquee { animation: icc-marquee var(--mq-dur, 40s) linear infinite; }
+.icc-marquee-wrap:hover .icc-marquee, .icc-marquee-wrap:focus-within .icc-marquee, .icc-marquee-wrap[data-paused="true"] .icc-marquee { animation-play-state: paused; }
+
+@keyframes icc-spin { to { transform: rotate(360deg); } }
+.icc-spin { animation: icc-spin 22s linear infinite; }
+@keyframes icc-float { 0%,100% { transform: translate3d(0,0,0) rotate(var(--r,0deg)); } 50% { transform: translate3d(0,-14px,0) rotate(calc(var(--r,0deg) + 6deg)); } }
+.icc-float { animation: icc-float var(--fd, 7s) ease-in-out infinite; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.content-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .icc-marquee { animation: none; }
+}
