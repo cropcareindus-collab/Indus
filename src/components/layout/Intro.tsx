@@ -54,10 +54,11 @@ export default function Intro() {
       const setR = () => {
         const g = `radial-gradient(circle at ${px}px ${py}px, transparent ${P.r}px, #000 ${P.r + 1.5}px)`
         mask.style.webkitMaskImage = g; mask.style.maskImage = g
-        ring.style.width = ring.style.height = `${P.r * 2}px`
+        gsap.set(ring, { scale: Math.max(.001, P.r / maxR) })
       }
       const emSize = em.getBoundingClientRect().width
-      gsap.set(ring, { left: px, top: py, xPercent: -50, yPercent: -50 })
+      ring.style.width = ring.style.height = `${maxR * 2}px`
+      gsap.set(ring, { left: px, top: py, xPercent: -50, yPercent: -50, scale: .001 })
       gsap.set(em, { left: px, top: py - 10, xPercent: -50, yPercent: -50, scale: .4, opacity: 0 })
       const t = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: finish })
       t.to(scene, { scale: 1.07, duration: 1.2, ease: 'none', transformOrigin: `${IMPACT.x * 100}% ${IMPACT.y * 100}%` }, 0)
@@ -73,7 +74,7 @@ export default function Intro() {
       } else {
         t.set(q('.i-patch'), { opacity: 1 }, .16)
           .set(q('.i-drop'), { opacity: 1 }, .16)
-          .to(q('.i-drop'), { top: `${IMPACT.y * 100 - 9.6}%`, scaleY: 1.15, duration: .42, ease: 'power2.in' }, .2)
+          .to(q('.i-drop'), { y: () => { const d = q('.i-drop')[0] as HTMLElement; const h = (d.parentElement as HTMLElement).getBoundingClientRect().height; return (IMPACT.y * 100 - 9.6 - 34.5) / 100 * h }, scaleY: 1.15, duration: .42, ease: 'power2.in' }, .2)
           .to(q('.i-drop'), { scaleX: 2, scaleY: .25, opacity: 0, duration: .12, transformOrigin: '50% 100%' }, .62)
           .fromTo(q('.i-ripple'), { scale: .15, opacity: .95 }, { scale: 3.2, opacity: 0, duration: .75, stagger: .09, ease: 'power2.out' }, .62)
           .fromTo(q('.i-spark'), { y: 0, x: 0, opacity: 1, scale: 1 }, { y: (k: number) => -30 - (k % 3) * 16, x: (k: number) => (k - 2.5) * 22, opacity: 0, scale: .4, duration: .5, ease: 'power2.out' }, .62)
@@ -88,7 +89,7 @@ export default function Intro() {
       if (logo) {
         const lr = logo.getBoundingClientRect()
         const s = Math.max(.12, lr.height / emSize)
-        t.to(em, { left: lr.left + lr.height / 2, top: lr.top + lr.height / 2, scale: s, duration: .6, ease: 'power3.inOut' }, portalAt + .08)
+        t.to(em, { x: lr.left + lr.height / 2 - px, y: lr.top + lr.height / 2 - (py - 10), scale: s, duration: .6, ease: 'power3.inOut' }, portalAt + .08)
           .to(em, { opacity: 0, duration: .18 }, '>-.05')
       } else t.to(em, { opacity: 0, duration: .3 }, portalAt + .3)
       tl = t
