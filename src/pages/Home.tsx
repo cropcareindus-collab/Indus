@@ -41,7 +41,7 @@ function Near({ c: C, h, k }: { c: ComponentType; h: string; k: number }) {
     // before any interaction, nearby sections mount in idle time so they never compete with the hero's first render
     const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o: object) => number }).requestIdleCallback
     const soon = () => { if (armed || !ric) setOn(true); else ric(() => setOn(true), { timeout: 1500 }) }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) soon() }, { rootMargin: '100% 0px 100% 0px' })
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) soon() }, { rootMargin: '50% 0px 50% 0px' })
     io.observe(el)
     const onArm = () => { t = window.setTimeout(() => setOn(true), 40 * k) }
     if (armed) onArm(); else armListeners.add(onArm)
@@ -57,7 +57,7 @@ export default function Home() {
     ;['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, arm, { passive: true }))
     // no interaction yet: the rest of the page still builds itself quietly once the first screen has settled
     const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o: object) => number }).requestIdleCallback
-    const t = window.setTimeout(() => (ric ? ric(arm, { timeout: 2000 }) : arm()), 3500)
+    const t = window.setTimeout(() => (ric ? ric(arm, { timeout: 2000 }) : arm()), 5000)
     return () => clearTimeout(t)
   }, [])
   // copy for "/" comes from seo-meta.mjs PAGES (same as the prerendered HTML)
