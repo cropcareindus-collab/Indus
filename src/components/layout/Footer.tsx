@@ -27,7 +27,7 @@ export default function Footer() {
             <img src="/images/branding/indus/indus-logo.png" alt="Indus Crop Care" className="h-12 w-auto rounded-xl bg-white px-2 py-1" loading="lazy" />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75">Indus Crop Care Pvt. Ltd., part of Indus Crop Care Group. Agri-inputs since 2009. ISO 9001:2015 certified company.</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href={waLink('Hello Indus Crop Care')} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-[#168a45] px-5 text-sm font-semibold"><WhatsAppIcon className="size-[18px]" />WhatsApp</a>
+              <a href={waLink('Hello Indus Crop Care')} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-[#137a3c] px-5 text-sm font-semibold"><WhatsAppIcon className="size-[18px]" />WhatsApp</a>
               <a href="tel:04024110478" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold hover:bg-white/10"><PhoneIcon className="size-[18px]" />Call</a>
             </div>
           </div>

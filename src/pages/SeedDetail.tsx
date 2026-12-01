@@ -86,7 +86,7 @@ function Detail({ slug }: { slug: string }) {
               <dl className="mt-7 grid grid-cols-2 gap-3">
                 {facts.map(([k, v]) => (
                   <div key={k} className="pg-card px-4 py-3.5">
-                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink/50">{k}</dt>
+                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">{k}</dt>
                     <dd className="mt-1 text-[15px] font-bold leading-snug text-ink">{v}</dd>
                   </div>
                 ))}
@@ -147,7 +147,7 @@ function Detail({ slug }: { slug: string }) {
               ))}
             </tbody>
           </table>
-          <p className="px-6 pb-6 pt-4 text-[13px] text-ink/50 md:px-9">Results depend on climate and farming practice.</p>
+          <p className="px-6 pb-6 pt-4 text-[13px] text-ink/70 md:px-9">Results depend on climate and farming practice.</p>
         </Reveal>
       </section>
 
@@ -161,7 +161,7 @@ function Detail({ slug }: { slug: string }) {
         </div>
         <div className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6 text-[14px] font-semibold">
           {idx > 0 ? <Link className="rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx - 1].slug}`}>← {seeds[idx - 1].code}</Link> : <span />}
-          <span className="text-ink/45">{pad2(idx + 1)} / {seeds.length}</span>
+          <span className="text-ink/70">{pad2(idx + 1)} / {seeds.length}</span>
           {idx < seeds.length - 1 ? <Link className="rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx + 1].slug}`}>{seeds[idx + 1].code} →</Link> : <span />}
         </div>
       </section>

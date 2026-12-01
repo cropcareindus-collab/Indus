@@ -109,7 +109,7 @@ export default function Contact() {
               <a href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="pg-card pg-lift flex items-center gap-4 p-4 md:p-5">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[18px] bg-leaf-700 text-white shadow-[0_10px_24px_-12px_rgba(31,109,66,.8)]">{c.icon}</span>
                 <span className="min-w-0">
-                  <span className="block text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">{c.k}</span>
+                  <span className="block text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">{c.k}</span>
                   <span className="mt-0.5 block break-words font-display text-[20px] font-extrabold text-ink md:text-[22px]">{c.v}</span>
                 </span>
               </a>
@@ -141,7 +141,7 @@ export default function Contact() {
   )
 }
 
-const inputCls = 'h-12 w-full rounded-full bg-paper px-5 text-[15px] text-ink ring-1 ring-ink/10 placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-leaf-500 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500'
+const inputCls = 'h-12 w-full rounded-full bg-paper px-5 text-[15px] text-ink ring-1 ring-ink/10 placeholder:text-ink/70 focus:outline-none focus:ring-2 focus:ring-leaf-500 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500'
 
 function Field({ label, id, error, children, className = '' }: { label: string; id: string; error?: string; children: ReactNode; className?: string }) {
   return (

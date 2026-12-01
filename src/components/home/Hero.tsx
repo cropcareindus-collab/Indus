@@ -101,7 +101,7 @@ export default function Hero() {
 
       {/* Ghost word */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[16%] -z-10 flex justify-center lg:bottom-[6%] lg:justify-end lg:pr-[2vw]" data-depth="0.35">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.span key={r.ghost} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: .6, ease: [.2, .8, .2, 1] }}
             className="select-none font-display text-[clamp(4.5rem,17vw,17rem)] font-extrabold leading-none tracking-[-0.06em] text-white/[.13]">
             {r.ghost}
@@ -146,7 +146,7 @@ export default function Hero() {
         <div className="relative flex min-h-0 items-end justify-center lg:row-span-2 lg:items-center" data-depth="0.5">
           <div aria-hidden className="absolute bottom-[6%] left-1/2 h-10 w-[60%] -translate-x-1/2 rounded-[50%] bg-black/45 blur-2xl lg:bottom-[10%]" />
           <div aria-hidden className="absolute left-1/2 top-1/2 size-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-3xl transition-colors duration-1000" style={{ background: r.glow }} />
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div key={subj.slug} initial={{ opacity: 0, y: 40, rotate: -4, scale: .94 }} animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }} exit={{ opacity: 0, y: -24, rotate: 3, scale: .96, transition: { duration: .25 } }}
               transition={{ duration: .55, ease: [.2, .8, .2, 1] }} className="relative h-full max-h-[64vh] w-full">
               <Link to={subj.href} className="group absolute inset-0 flex items-end justify-center lg:items-center" aria-label={`${subj.name}: ${subj.sub}`}>

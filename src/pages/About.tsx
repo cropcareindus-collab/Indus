@@ -143,7 +143,7 @@ export default function About() {
             <li className="inline-flex items-center rounded-full bg-leaf-100 px-4 py-2.5 text-[15px] font-semibold text-leaf-800">+ Across India</li>
           </ul>
           <div className="pg-card mt-8 overflow-hidden p-4">
-            <p className="px-1 pb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/50">Registrations & memberships</p>
+            <p className="px-1 pb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">Registrations & memberships</p>
             <div className="overflow-hidden rounded-[16px] bg-white">
               <img src="/images/branding/indus/certifications-bar.png" alt="FCO registered, CIB registered, ISO 9001:2015 certified company, and industry association marks" className="-mt-[2.6%] w-full" loading="lazy" />
             </div>

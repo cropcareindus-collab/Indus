@@ -114,7 +114,7 @@ function Detail({ slug }: { slug: string }) {
               <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {[['Product code', p.code], ['Group', g], ['Made by', 'Indus Crop Care']].map(([k, v]) => (
                   <div key={k} className="pg-card px-4 py-3.5">
-                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink/50">{k}</dt>
+                    <dt className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink/70">{k}</dt>
                     <dd className="mt-1 text-[15px] font-bold leading-snug text-ink">{v}</dd>
                   </div>
                 ))}
@@ -182,7 +182,7 @@ function Detail({ slug }: { slug: string }) {
           </div>
           <div className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6 text-[14px] font-semibold">
             {idx > 0 ? <Link className="rounded-full text-ink/70 hover:text-leaf-700" to={`/products/${products[idx - 1].slug}`}>← {products[idx - 1].name}</Link> : <span />}
-            <span className="text-ink/45">{pad2(idx + 1)} / {products.length}</span>
+            <span className="text-ink/70">{pad2(idx + 1)} / {products.length}</span>
             {idx < products.length - 1 ? <Link className="rounded-full text-right text-ink/70 hover:text-leaf-700" to={`/products/${products[idx + 1].slug}`}>{products[idx + 1].name} →</Link> : <span />}
           </div>
         </section>

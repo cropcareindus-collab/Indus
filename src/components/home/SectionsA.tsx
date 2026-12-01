@@ -60,7 +60,7 @@ export function Rail({ children, count, label, className, auto = true }: { child
       </div>
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
         <div className="flex items-center gap-3">
-          <span className="font-display text-sm font-bold tabular-nums text-ink">{pad2(idx + 1)} <span className="text-ink/45">/ {pad2(count)}</span></span>
+          <span className="font-display text-sm font-bold tabular-nums text-ink">{pad2(idx + 1)} <span className="text-ink/70">/ {pad2(count)}</span></span>
           <span className="h-[3px] w-28 overflow-hidden rounded-full bg-black/10 sm:w-48"><span className="block h-full rounded-full bg-leaf-600 transition-[width] duration-500" style={{ width: `${((idx + 1) / Math.max(1, count)) * 100}%` }} /></span>
         </div>
         <div className="flex gap-2">
@@ -179,7 +179,7 @@ export function Journey() {
             )
           })}
         </ol>
-        <p className="mt-2 px-5 text-center text-xs font-semibold uppercase tracking-[.2em] text-ink/45 lg:hidden">Swipe · 05 stages</p>
+        <p className="mt-2 px-5 text-center text-xs font-semibold uppercase tracking-[.2em] text-ink/70 lg:hidden">Swipe · 05 stages</p>
       </div>
     </section>
   )

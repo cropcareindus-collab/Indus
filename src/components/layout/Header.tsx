@@ -45,7 +45,7 @@ export default function Header() {
           </nav>
           <div className="flex items-center gap-2">
             <a href={waLink('Hello Indus Crop Care, I would like to know more about your products.')} target="_blank" rel="noopener noreferrer"
-              className="hidden h-11 items-center gap-2 rounded-full bg-[#168a45] px-5 text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(22,138,69,.9)] transition hover:-translate-y-0.5 sm:inline-flex">
+              className="hidden h-11 items-center gap-2 rounded-full bg-[#137a3c] px-5 text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(22,138,69,.9)] transition hover:-translate-y-0.5 sm:inline-flex">
               <WhatsAppIcon className="size-[18px]" /> WhatsApp
             </a>
             <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}
@@ -93,7 +93,7 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
                   <span className="block font-display text-lg font-bold text-ink">{n.label}</span>
                   <span className="block text-sm text-ink/60">{n.note}</span>
                 </span>
-                <Icon name="chevron" className="size-5 text-ink/40" />
+                <Icon name="chevron" className="size-5 text-ink/70" />
               </Link>
             </li>
           )
@@ -101,7 +101,7 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
       </ul>
       <div className="mt-auto grid grid-cols-2 gap-3 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" style={{ animation: 'icc-tile .5s 380ms both cubic-bezier(.2,.8,.2,1)' }}>
         <a href={waLink('Hello Indus Crop Care, I would like to know more about your products.')} target="_blank" rel="noopener noreferrer"
-          className="flex flex-col gap-3 rounded-[22px] bg-[#168a45] p-4 text-white">
+          className="flex flex-col gap-3 rounded-[22px] bg-[#137a3c] p-4 text-white">
           <WhatsAppIcon className="size-7" /><span className="font-display text-base font-bold leading-tight">WhatsApp<br /><span className="text-sm font-medium text-white/85">+91 88860 69143</span></span>
         </a>
         <a href={CARE_TEL} className="flex flex-col gap-3 rounded-[22px] bg-ink p-4 text-white">

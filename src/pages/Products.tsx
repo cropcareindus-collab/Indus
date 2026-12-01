@@ -101,9 +101,9 @@ export default function Products() {
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <label className="relative min-w-0 flex-1">
               <span className="sr-only">Search products</span>
-              <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/40" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" strokeLinecap="round" /></svg>
+              <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/70" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" strokeLinecap="round" /></svg>
               <input value={q} onChange={e => setQ(e.target.value)} type="search" placeholder="Search by name, code or formulation"
-                className="h-12 w-full rounded-full bg-paper pl-12 pr-4 text-[15px] text-ink ring-1 ring-ink/10 placeholder:text-ink/45 focus:outline-none focus:ring-2 focus:ring-leaf-500" />
+                className="h-12 w-full rounded-full bg-paper pl-12 pr-4 text-[15px] text-ink ring-1 ring-ink/10 placeholder:text-ink/70 focus:outline-none focus:ring-2 focus:ring-leaf-500" />
             </label>
             <label className="flex items-center gap-2 text-[14px] font-medium text-ink/70">
               <span className="shrink-0">Sort</span>

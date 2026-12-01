@@ -10,7 +10,7 @@ const variants: Record<Variant, string> = {
   primary: 'bg-leaf-700 text-white shadow-[0_10px_30px_-10px_rgba(31,109,66,.7)] hover:bg-leaf-800',
   secondary: 'bg-white text-ink border border-black/10 shadow-[0_6px_20px_-12px_rgba(12,26,18,.35)] hover:border-leaf-600/40',
   ghost: 'bg-transparent text-ink hover:bg-black/5',
-  whatsapp: 'bg-[#168a45] text-white shadow-[0_10px_30px_-10px_rgba(22,138,69,.8)] hover:bg-[#127a3c]',
+  whatsapp: 'bg-[#137a3c] text-white shadow-[0_10px_30px_-10px_rgba(19,122,60,.8)] hover:bg-[#0f6a33]',
   gold: 'bg-harvest-500 text-ink shadow-[0_10px_30px_-10px_rgba(242,183,5,.8)] hover:bg-[#e0a800]',
   light: 'bg-white/15 text-white border border-white/40 backdrop-blur-md hover:bg-white/25',
 }

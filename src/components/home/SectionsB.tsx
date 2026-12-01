@@ -30,7 +30,7 @@ export function FieldProof() {
             <p className="mt-1 text-[15px] text-ink/70">{cur?.caption || cur?.description}</p>
           </div>
           <div className="mt-6 flex items-center gap-4">
-            <span className="font-display text-lg font-extrabold tabular-nums">{pad2(i + 1)} <span className="text-ink/40">/ {pad2(n)}</span></span>
+            <span className="font-display text-lg font-extrabold tabular-nums">{pad2(i + 1)} <span className="text-ink/70">/ {pad2(n)}</span></span>
             <span className="h-[3px] flex-1 overflow-hidden rounded-full bg-black/10"><span className="block h-full rounded-full bg-leaf-600 transition-[width] duration-500" style={{ width: `${((i + 1) / n) * 100}%` }} /></span>
             <button type="button" aria-label="Previous photo" onClick={() => { hold.current = Date.now(); go(-1) }} className="grid size-11 place-items-center rounded-full border border-black/10 bg-white"><ArrowIcon className="size-4 rotate-180" /></button>
             <button type="button" aria-label="Next photo" onClick={() => { hold.current = Date.now(); go(1) }} className="grid size-11 place-items-center rounded-full bg-ink text-white"><ArrowIcon className="size-4" /></button>
@@ -96,7 +96,7 @@ export function SeedsFan() {
             <Link to={`/seeds/${s.slug}`} className="block overflow-hidden rounded-[22px] border border-black/[.06] bg-white p-2 shadow-[0_14px_30px_-18px_rgba(12,26,18,.4)]">
               <Img src={seedSheet(s.imageUrl)} alt={`${s.name} ${s.code}`} ratio="571/700" position="50% 0%" className="rounded-[16px]" />
               <div className="px-1.5 pb-1.5 pt-3">
-                <p className="flex justify-between text-xs font-bold text-ink/45"><span>{s.code}</span><span>{pad2(k + 1)} / {pad2(seeds.length)}</span></p>
+                <p className="flex justify-between text-xs font-bold text-ink/70"><span>{s.code}</span><span>{pad2(k + 1)} / {pad2(seeds.length)}</span></p>
                 <p lang="te" className="mt-1 font-telugu text-lg font-bold text-leaf-800">{s.categoryTelugu}</p>
                 <p className="text-sm font-semibold text-ink">{s.name}</p>
               </div>
@@ -203,7 +203,7 @@ export function Network() {
                 </g>
               ))}
             </svg>
-            <p className="mt-2 text-center text-xs text-ink/50">Stylised map, not to scale.</p>
+            <p className="mt-2 text-center text-xs text-ink/70">Stylised map, not to scale.</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
