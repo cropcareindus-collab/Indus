@@ -19,13 +19,15 @@ export type Seed = {
 export type GalleryItem = { id: string; title: string; description?: string; category: string; imageUrl: string; altText?: string; caption?: string }
 
 export const products = (productsRaw as Product[]).filter(p => p.isPublished !== false)
+/** Full records saved by the admin after the v2 baseline (Firestore), by slug. Filled by lib/live.ts. */
+export const liveFull = new Map<string, Product | Seed>()
 export const seeds = seedsRaw as Seed[]
 
 /** Full product record (description, features, specifications) loaded on demand. */
-export const loadProductFull = (slug: string) =>
+export const loadProductFull = (slug: string): Promise<Product | undefined> => liveFull.has(slug) ? Promise.resolve(liveFull.get(slug) as Product) :
   import('../data/products.json').then(m => (m.default as Product[]).find(p => p.slug === slug))
 /** Full seed record (descriptions in English + Telugu, features, specifications) loaded on demand. */
-export const loadSeedFull = (slug: string) =>
+export const loadSeedFull = (slug: string): Promise<Seed | undefined> => liveFull.has(slug) ? Promise.resolve(liveFull.get(slug) as Seed) :
   import('../data/seeds.json').then(m => (m.default as Seed[]).find(s => s.slug === slug))
 export const gallery = galleryRaw as GalleryItem[]
 export const site = (settingsRaw as any).general as Record<string, any>
@@ -41,6 +43,11 @@ export const groupOf = (c: string) =>
   : /organic/i.test(c) ? 'Organic Fertilizers'
   : 'Micronutrients'
 
+/** WhatsApp number (digits, with 91) from site settings; admin-editable. */
+export const waNumber = () => { const d = String(site.whatsappNumber ?? '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d.length === 12 ? d : '918886069143' }
+/** tel: href from a display phone number. */
+export const telHref = (n?: string) => 'tel:' + String(n ?? '').replace(/[^\d+]/g, '')
+
 /** WhatsApp chat link; the site URL goes last, on its own line, so WhatsApp shows the link preview. */
 export const waLink = (text: string, path = '/') =>
-  `https://wa.me/918886069143?text=${encodeURIComponent(`${text}\n${path === '/' ? 'https://www.induscropcare.in/' : 'https://www.induscropcare.in' + path}`)}`
+  `https://wa.me/${waNumber()}?text=${encodeURIComponent(`${text}\n${path === '/' ? 'https://www.induscropcare.in/' : 'https://www.induscropcare.in' + path}`)}`

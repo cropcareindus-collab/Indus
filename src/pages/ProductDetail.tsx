@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { AutoRail } from '../components/ui/AutoRail'
-import { products, groupOf, loadProductFull, type Product } from '../lib/data'
+import { products, groupOf, loadProductFull, liveFull, type Product } from '../lib/data'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { productTitle, productDescription, productAlt, productLd, ogFor, waEnquiry } from '../lib/seo-meta.mjs'
 import ShareButton from '../components/ui/ShareButton'
@@ -10,12 +10,14 @@ import { useCutoutsState, StageScene, StagePack, StudioPack } from '../component
 import ProductCard from '../components/catalog/ProductCard'
 import { slugify, productImg, productPic, cardPic } from '../components/catalog/catalog'
 import NotFound from './NotFound'
+import { useLive, liveDone } from '../lib/live'
 
 export default function ProductDetail() {
   const { slug } = useParams()
+  const live = useLive()
   const p = products.find(x => x.slug === slug)
-  if (!p) return <NotFound what="product" />
-  return <Detail key={p.id} slug={p.slug} />
+  if (!p) return liveDone() ? <NotFound what="product" /> : <div className="min-h-screen" />
+  return <Detail key={`${p.id}-${liveFull.has(p.slug) ? live : 0}`} slug={p.slug} />
 }
 
 function Detail({ slug }: { slug: string }) {

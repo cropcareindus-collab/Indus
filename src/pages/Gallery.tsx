@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { gallery, waLink } from '../lib/data'
+import { useLive } from '../lib/live'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, pad2 } from '../components/pages/kit'
 import { slugify } from '../components/catalog/catalog'
@@ -20,8 +21,9 @@ const CATS = ['Field Trials & Crop Health', 'Farmer Interactions', 'Farmer Semin
 export default function Gallery() {
   const [params, setParams] = useSearchParams()
   const cat = CATS.find(c => slugify(c) === params.get('cat')) ?? null
-  const items = useMemo(() => gallery.filter(g => !cat || g.category === cat), [cat])
-  const counts = useMemo(() => Object.fromEntries(CATS.map(c => [c, gallery.filter(g => g.category === c).length])), [])
+  const live = useLive()
+  const items = useMemo(() => gallery.filter(g => !cat || g.category === cat), [cat, live])
+  const counts = useMemo(() => Object.fromEntries(CATS.map(c => [c, gallery.filter(g => g.category === c).length])), [live])
   const [open, setOpen] = useState<number | null>(null)
 
   useSeo({

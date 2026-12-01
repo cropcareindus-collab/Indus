@@ -1,6 +1,7 @@
 import { useMemo, type CSSProperties } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { seeds, waLink } from '../lib/data'
+import { useLive } from '../lib/live'
 import { useSeo, breadcrumbLd, SITE_URL } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, SectionTitle, pad2 } from '../components/pages/kit'
 import SeedCard from '../components/catalog/SeedCard'
@@ -8,11 +9,12 @@ import { slugify, vegOf } from '../components/catalog/catalog'
 
 export default function Seeds() {
   const [params, setParams] = useSearchParams()
+  const live = useLive()
   const crops = useMemo(() => {
     const m = new Map<string, { te: string; n: number }>()
     for (const s of seeds) { const c = m.get(s.category); m.set(s.category, { te: c?.te ?? (s.categoryTelugu ?? ''), n: (c?.n ?? 0) + 1 }) }
     return [...m.entries()]
-  }, [])
+  }, [live])
   const crop = crops.find(([c]) => slugify(c) === params.get('crop'))?.[0] ?? null
   const list = seeds.filter(s => !crop || s.category === crop)
 

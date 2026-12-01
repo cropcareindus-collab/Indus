@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { site, waLink } from '../lib/data'
+import { site, waLink, telHref } from '../lib/data'
+import { useLive, saveEnquiry } from '../lib/live'
 import { useSeo, breadcrumbLd, SITE_URL } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, Eyebrow, SectionTitle } from '../components/pages/kit'
 
@@ -9,6 +10,9 @@ const STATES = ['Telangana', 'Andhra Pradesh', 'Karnataka', 'Maharashtra', 'Tami
 const TOPICS = ['Product enquiry', 'INDAS seeds', 'Become a dealer', 'Field demo / advice', 'Other']
 
 export default function Contact() {
+  useLive()
+  const phone = site.phoneSecondary ?? '+91 88860 69143'
+  const tel = site.telephone ?? '040-24110478'
   const email = site.email ?? 'info@induscropcare.com'
   const [f, setF] = useState({ name: '', phone: '', place: '', state: 'Telangana', topic: TOPICS[0], message: '' })
   const [err, setErr] = useState<Record<string, string>>({})
@@ -31,6 +35,7 @@ export default function Contact() {
     ev.preventDefault()
     if (!validate()) return
     window.open(waLink(text()), '_blank', 'noopener')
+    void saveEnquiry({ name: f.name, phone: f.phone, state: f.state, district: f.place.trim() || undefined, interestedProduct: f.topic, message: f.message })
     setSent(true)
   }
   const mailto = () => `mailto:${email}?subject=${encodeURIComponent(`${f.topic} - ${f.name || 'Website enquiry'}`)}&body=${encodeURIComponent(text())}`
@@ -62,7 +67,7 @@ export default function Contact() {
         <Reveal className="pg-card p-5 sm:p-7 md:p-10">
           <Eyebrow>Send an enquiry</Eyebrow>
           <h2 className="mt-4 font-display text-[32px] font-extrabold leading-tight tracking-[-0.03em] text-ink md:text-[42px]">Tell us about <span className="text-leaf-700">your crop.</span></h2>
-          <p className="mt-2 text-[15px] text-ink/60">Your message opens in WhatsApp, ready to send. No data is stored on this website.</p>
+          <p className="mt-2 text-[15px] text-ink/60">Your message opens in WhatsApp, ready to send. A copy also reaches our team so we can call you back.</p>
           <form onSubmit={submit} noValidate className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Your name" error={err.name} id="c-name">
               <input id="c-name" value={f.name} onChange={set('name')} autoComplete="name" required aria-invalid={!!err.name} aria-describedby={err.name ? 'c-name-err' : undefined} className={inputCls} placeholder="Full name" />
@@ -95,14 +100,14 @@ export default function Contact() {
                 Send by email instead
               </a>
             </div>
-            {sent && <p role="status" className="rounded-[16px] bg-leaf-50 px-4 py-3 text-[14.5px] font-medium text-leaf-800 sm:col-span-2">WhatsApp opened with your message. Didn’t open? Call 040-24110478 or use email.</p>}
+            {sent && <p role="status" className="rounded-[16px] bg-leaf-50 px-4 py-3 text-[14.5px] font-medium text-leaf-800 sm:col-span-2">WhatsApp opened with your message. Didn’t open? Call {tel} or use email.</p>}
           </form>
         </Reveal>
 
         <div className="grid min-w-0 grid-cols-1 content-start gap-4">
           {[
-            { k: 'WhatsApp & customer care', v: '+91 88860 69143', href: waLink('Hello Indus Crop Care,'), ext: true, icon: <WaIcon className="h-6 w-6" /> },
-            { k: 'Telephone', v: '040-24110478', href: 'tel:04024110478', icon: <PhoneIcon /> },
+            { k: 'WhatsApp & customer care', v: phone, href: waLink('Hello Indus Crop Care,'), ext: true, icon: <WaIcon className="h-6 w-6" /> },
+            { k: 'Telephone', v: tel, href: telHref(tel), icon: <PhoneIcon /> },
             { k: 'Email', v: email, href: `mailto:${email}`, icon: <MailIcon /> },
           ].map((c, i) => (
             <Reveal key={c.k} delay={i * 90}>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { AutoRail } from '../components/ui/AutoRail'
-import { seeds, loadSeedFull, type Seed } from '../lib/data'
+import { seeds, loadSeedFull, liveFull, type Seed } from '../lib/data'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { seedTitle, seedDescription, seedAlt, seedLd, ogFor, waEnquiry } from '../lib/seo-meta.mjs'
 import ShareButton from '../components/ui/ShareButton'
@@ -9,14 +9,16 @@ import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Eyebrow, Arrow, pad2 } from '../
 import SeedCard, { seedStr, teluguName } from '../components/catalog/SeedCard'
 import { slugify, vegOf, cropScene } from '../components/catalog/catalog'
 import NotFound from './NotFound'
+import { useLive, liveDone } from '../lib/live'
 
 type SeedSpec = { label: string; value: string; labelTelugu?: string; valueTelugu?: string }
 
 export default function SeedDetail() {
   const { slug } = useParams()
+  const live = useLive()
   const s = seeds.find(x => x.slug === slug)
-  if (!s) return <NotFound what="seed" />
-  return <Detail key={s.id} slug={s.slug} />
+  if (!s) return liveDone() ? <NotFound what="seed" /> : <div className="min-h-screen" />
+  return <Detail key={`${s.id}-${liveFull.has(s.slug) ? live : 0}`} slug={s.slug} />
 }
 
 function Detail({ slug }: { slug: string }) {

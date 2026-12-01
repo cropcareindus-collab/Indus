@@ -11,10 +11,12 @@ const About = lazy(() => import('./pages/About'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Admin = lazy(() => import('./admin/AdminApp'))
 
 const S = (el: React.ReactNode) => <Suspense fallback={<div className="min-h-screen" />}>{el}</Suspense>
 
 const router = createBrowserRouter([
+  { path: '/admin/*', element: S(<Admin />) },
   {
     element: <Layout />,
     children: [

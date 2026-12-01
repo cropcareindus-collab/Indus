@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { products, groupOf, waLink } from '../lib/data'
+import { useLive } from '../lib/live'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, pad2 } from '../components/pages/kit'
 import { StageScene, StagePack, useCutoutsState } from '../components/catalog/StudioPack'
@@ -17,7 +18,8 @@ export default function Products() {
   const group = groupFromSlug(params.get('group'))
   const sort = (params.get('sort') as Sort) || 'catalogue'
   const [q, setQ] = useState(params.get('q') ?? '')
-  const counts = useMemo(groupCounts, [])
+  const live = useLive()
+  const counts = useMemo(groupCounts, [live])
   const PAGE = 24
   const [limit, setLimit] = useState(PAGE)
   useEffect(() => { setLimit(PAGE) }, [group, sort, q])
@@ -48,7 +50,7 @@ export default function Products() {
     else if (sort === 'code') r.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }))
     else r.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999))
     return r
-  }, [q, group, sort])
+  }, [q, group, sort, live])
 
   useSeo({
     title: group ? `${group} | Indus Crop Care Products` : 'Products: Crop Protection & Plant Nutrition',
@@ -65,7 +67,7 @@ export default function Products() {
     const pool = group ? products.filter(p => groupOf(p.category) === group && has(p)) : products.filter(p => p.isFeatured && has(p))
     const p = pool[0] ?? products.find(has)
     return p ? { p, cut: cut[p.slug] } : null
-  }, [group, cut])
+  }, [group, cut, live])
 
   return (
     <div className="bg-paper">

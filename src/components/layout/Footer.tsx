@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import { WhatsAppIcon, PhoneIcon } from '../ui/Button'
-import { waLink } from '../../lib/data'
+import { waLink, site, telHref } from '../../lib/data'
+import { useLive } from '../../lib/live'
 import { Icon } from './Icons'
 
 const GROUPS = ['Insecticides', 'Herbicides', 'Fungicides & Bactericides', 'Micronutrients', 'Water-Soluble Fertilizers', 'Organic Fertilizers', 'Biofertilizers', 'Bio Stimulants & PGR']
 
 export default function Footer() {
+  useLive()
+  const phone = site.phoneSecondary ?? '+91 88860 69143', tel = site.telephone ?? '040-24110478', email = site.email ?? 'info@induscropcare.com'
   return (
     <footer className="relative overflow-hidden bg-leaf-950 text-white">
       {/* soil-edge top */}
@@ -17,7 +20,7 @@ export default function Footer() {
             Indus<span className="text-leaf-500">.</span>
           </p>
           <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
-            <p lang="te" className="font-telugu text-[clamp(1.15rem,2.4vw,1.75rem)] font-semibold text-harvest-500">రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు</p>
+            <p lang="te" className="font-telugu text-[clamp(1.15rem,2.4vw,1.75rem)] font-semibold text-harvest-500">{site.teluguTagline ?? 'రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు'}</p>
             <p className="text-sm uppercase tracking-[.22em] text-white/70">Science For Sustainability</p>
           </div>
         </div>
@@ -28,7 +31,7 @@ export default function Footer() {
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/75">Indus Crop Care Pvt. Ltd., part of Indus Crop Care Group. Agri-inputs since 2009. ISO 9001:2015 certified company.</p>
             <div className="mt-6 flex flex-wrap gap-2">
               <a href={waLink('Hello Indus Crop Care')} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-[#137a3c] px-5 text-sm font-semibold"><WhatsAppIcon className="size-[18px]" />WhatsApp</a>
-              <a href="tel:04024110478" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold hover:bg-white/10"><PhoneIcon className="size-[18px]" />Call</a>
+              <a href={telHref(tel)} className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold hover:bg-white/10"><PhoneIcon className="size-[18px]" />Call</a>
             </div>
           </div>
           <div>
@@ -41,16 +44,16 @@ export default function Footer() {
           <div>
             <h3 className="font-display text-sm font-bold uppercase tracking-[.18em] text-white/60">Offices</h3>
             <div className="mt-4 space-y-5 text-[15px] leading-relaxed text-white/80">
-              <p><span className="mb-1 flex items-center gap-2 font-semibold text-white"><Icon name="pin" className="size-4 text-leaf-500" />Corporate office</span>Apple Avenues, Plot No. 50, Peddaamberpet, Near ORR–Vijayawada Highway, Beside Indian Oil Petrol Pump, 501505</p>
+              <p><span className="mb-1 flex items-center gap-2 font-semibold text-white"><Icon name="pin" className="size-4 text-leaf-500" />Corporate office</span>{site.corporateOfficeAddress ?? 'Apple Avenues, Plot No. 50, Peddaamberpet, Near ORR–Vijayawada Highway, Beside Indian Oil Petrol Pump, 501505'}</p>
               <p><span className="mb-1 flex items-center gap-2 font-semibold text-white"><Icon name="pin" className="size-4 text-leaf-500" />Registered office</span>Sy. No. 627/E1, D. No. 17-88/3, Narayanagiri Road, Bhoodhan Pochampally (V&amp;M), Yadadri Bhuvanagiri Dist, Telangana 508284</p>
             </div>
           </div>
           <div>
             <h3 className="font-display text-sm font-bold uppercase tracking-[.18em] text-white/60">Reach us</h3>
             <ul className="mt-4 space-y-3 text-[15px] text-white/85">
-              <li><a className="hover:text-harvest-500" href="tel:+918886069143">+91 88860 69143<span className="block text-xs text-white/60">Customer care / WhatsApp</span></a></li>
-              <li><a className="hover:text-harvest-500" href="tel:04024110478">040-24110478<span className="block text-xs text-white/60">Telephone</span></a></li>
-              <li><a className="hover:text-harvest-500" href="mailto:info@induscropcare.com">info@induscropcare.com</a></li>
+              <li><a className="hover:text-harvest-500" data-testid="footer-phone" href={telHref(phone)}>{phone}<span className="block text-xs text-white/60">Customer care / WhatsApp</span></a></li>
+              <li><a className="hover:text-harvest-500" href={telHref(tel)}>{tel}<span className="block text-xs text-white/60">Telephone</span></a></li>
+              <li><a className="hover:text-harvest-500" href={`mailto:${email}`}>{email}</a></li>
             </ul>
             <h3 className="mt-8 font-display text-sm font-bold uppercase tracking-[.18em] text-white/60">Explore</h3>
             <ul className="mt-1 flex flex-wrap gap-x-5 text-[15px] lg:mt-3 lg:gap-x-4 lg:gap-y-2">
