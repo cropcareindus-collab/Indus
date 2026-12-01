@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { seeds, waLink } from '../lib/data'
+import { seeds, waLink, loadSeedFull, type Seed } from '../lib/data'
 import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Eyebrow, Arrow, pad2 } from '../components/pages/kit'
 import SeedCard, { seedStr } from '../components/catalog/SeedCard'
@@ -17,7 +17,10 @@ export default function SeedDetail() {
 }
 
 function Detail({ slug }: { slug: string }) {
-  const s = seeds.find(x => x.slug === slug)!
+  const base = seeds.find(x => x.slug === slug)!
+  const [full, setFull] = useState<Seed | null>(null)
+  useEffect(() => { let on = true; loadSeedFull(slug).then(f => { if (on && f) setFull(f) }).catch(() => {}); return () => { on = false } }, [slug])
+  const s: Seed = full ?? base
   const sheet = seedStr(s, 'sheetImageUrl')
   const shots = [s.imageUrl, sheet].filter((x): x is string => !!x)
   const [shot, setShot] = useState(0)
@@ -111,6 +114,7 @@ function Detail({ slug }: { slug: string }) {
           {te
             ? <p className="pg-telugu mt-5 text-[17px] leading-[1.9] text-ink/80">{s.teluguDescription}</p>
             : <p className="mt-5 text-[16px] leading-relaxed text-ink/70">{s.description}</p>}
+          {!full && <div className="mt-5 space-y-2.5" aria-hidden>{[100, 92, 96, 70].map(w => <div key={w} className="h-3.5 animate-pulse rounded-full bg-ink/8" style={{ width: `${w}%` }} />)}</div>}
           {!!features.length && !te && (
             <ul className="mt-6 space-y-3">
               {features.map(f => (

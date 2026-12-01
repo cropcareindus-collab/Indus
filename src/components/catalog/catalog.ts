@@ -28,3 +28,19 @@ export const groupCounts = () => {
 export const groupFromSlug = (slug: string | null) => GROUP_ORDER.find(g => slugify(g) === slug) ?? null
 
 export const productImg = (p: Product) => p.imageUrl || p.sheetImageUrl || '/images/branding/indus/indus-emblem-transparent.png'
+
+const optBase = (u?: string) => {
+  const m = u?.match(/\/images\/indus-products\/(.+)\.png$/)
+  return m ? `/media/opt/products/${m[1]}` : null
+}
+/** WebP packshot (300/600 wide) with the PNG as fallback. */
+export const productPic = (p: Product, sizes = '(min-width: 1280px) 300px, (min-width: 768px) 30vw, 46vw') => {
+  const png = productImg(p)
+  const b = optBase(p.imageUrl)
+  return b ? { src: `${b}-600.webp`, srcSet: `${b}-300.webp 300w, ${b}-600.webp 600w`, sizes, fallback: png } : { src: png, fallback: p.sheetImageUrl }
+}
+/** WebP card image (375 wide) with the PNG as fallback. */
+export const cardPic = (p: Product) => {
+  const b = optBase(p.sheetImageUrl)
+  return b ? { src: `${b}.webp`, fallback: p.sheetImageUrl } : { src: p.sheetImageUrl, fallback: undefined }
+}

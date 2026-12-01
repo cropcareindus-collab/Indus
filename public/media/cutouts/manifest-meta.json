@@ -244,6 +244,11 @@
   "h": 900,
   "lowres": false
  },
+ "indus-explore": {
+  "w": 606,
+  "h": 900,
+  "lowres": false
+ },
  "indus-falcon": {
   "w": 329,
   "h": 900,
@@ -284,6 +289,11 @@
   "h": 900,
   "lowres": false
  },
+ "indus-sulfire": {
+  "w": 607,
+  "h": 900,
+  "lowres": false
+ },
  "indus-tesla": {
   "w": 330,
   "h": 900,
@@ -299,9 +309,19 @@
   "h": 900,
   "lowres": false
  },
+ "indus-groful-prom": {
+  "w": 190,
+  "h": 274,
+  "lowres": true
+ },
  "indus-coryze": {
   "w": 208,
   "h": 270,
+  "lowres": true
+ },
+ "indus-amulya": {
+  "w": 241,
+  "h": 326,
   "lowres": true
  },
  "indus-gold": {
@@ -309,9 +329,24 @@
   "h": 313,
   "lowres": true
  },
+ "indus-fermaxx": {
+  "w": 178,
+  "h": 215,
+  "lowres": true
+ },
  "indus-foster": {
   "w": 96,
   "h": 264,
+  "lowres": true
+ },
+ "indus-bhuvija": {
+  "w": 146,
+  "h": 187,
+  "lowres": true
+ },
+ "indus-zinc-12": {
+  "w": 168,
+  "h": 204,
   "lowres": true
  },
  "indus-hi-zink-gr-33": {
@@ -319,9 +354,24 @@
   "h": 542,
   "lowres": false
  },
+ "indus-mag": {
+  "w": 178,
+  "h": 206,
+  "lowres": true
+ },
+ "indus-boron": {
+  "w": 166,
+  "h": 213,
+  "lowres": true
+ },
  "indus-boron-14.5": {
   "w": 205,
   "h": 263,
+  "lowres": true
+ },
+ "indus-swarna-max": {
+  "w": 201,
+  "h": 257,
   "lowres": true
  },
  "indus-promaxx": {
@@ -339,10 +389,20 @@
   "h": 529,
   "lowres": true
  },
+ "indus-12-61-0": {
+  "w": 339,
+  "h": 462,
+  "lowres": true
+ },
  "indus-00-52-34": {
   "w": 340,
   "h": 464,
   "lowres": true
+ },
+ "indus-echo-root": {
+  "w": 462,
+  "h": 683,
+  "lowres": false
  },
  "indus-o-fera": {
   "w": 101,
@@ -389,9 +449,19 @@
   "h": 256,
   "lowres": true
  },
+ "indus-i-cure-sp": {
+  "w": 157,
+  "h": 209,
+  "lowres": true
+ },
  "indus-growth-guru": {
   "w": 224,
   "h": 503,
+  "lowres": true
+ },
+ "indus-soil-heal": {
+  "w": 350,
+  "h": 467,
   "lowres": true
  },
  "indus-grozyme-gold": {
@@ -424,6 +494,11 @@
   "h": 508,
   "lowres": true
  },
+ "indus-glyphosate-20-sl": {
+  "w": 532,
+  "h": 668,
+  "lowres": false
+ },
  "indus-dharthi-combo-paddy": {
   "w": 645,
   "h": 900,
@@ -449,8 +524,18 @@
   "h": 900,
   "lowres": false
  },
+ "indus-metristar-metribuzin-70-wp-wg": {
+  "w": 699,
+  "h": 900,
+  "lowres": false
+ },
  "indus-weedstar-2-4-d-amine-salt-58-sl": {
   "w": 317,
+  "h": 900,
+  "lowres": false
+ },
+ "indus-aceda-gold-acephate-50-imidacloprid-1-8-sp": {
+  "w": 687,
   "h": 900,
   "lowres": false
  },
@@ -517,6 +602,16 @@
  "indus-auxyboom-concentrated-nutrient-booster": {
   "w": 622,
   "h": 632,
+  "lowres": false
+ },
+ "indus-rudra-biostimulant": {
+  "w": 261,
+  "h": 780,
+  "lowres": false
+ },
+ "indus-raana-biostimulant": {
+  "w": 266,
+  "h": 781,
   "lowres": false
  }
 }

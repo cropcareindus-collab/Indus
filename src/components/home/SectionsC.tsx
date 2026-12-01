@@ -11,7 +11,7 @@ const LEADERS = [
 ]
 export function Leadership() {
   return (
-    <section aria-labelledby="lead-h" className="content-auto relative bg-soil-100/60 py-20 sm:py-28">
+    <section aria-labelledby="lead-h" className="relative bg-soil-100/60 py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHeading align="center" eyebrow="Leadership" telugu="నాయకత్వం" title={<span id="lead-h">The people behind</span>} accent="Indus." />
         <div className="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">
@@ -44,7 +44,7 @@ export function Events() {
   const [paused, setPaused] = useState(false)
   const row = [...items, ...items]
   return (
-    <section aria-labelledby="ev-h" className="content-auto relative overflow-hidden py-20 sm:py-28">
+    <section aria-labelledby="ev-h" className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
         <SectionHeading eyebrow="Events and seminars" telugu="సమావేశాలు" title={<span id="ev-h">Meetings that move</span>} accent="farms." />
         <div className="flex gap-2">

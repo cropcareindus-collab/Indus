@@ -4,7 +4,7 @@ import { products, groupOf, waLink } from '../lib/data'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, SafeImg, pad2 } from '../components/pages/kit'
 import ProductCard from '../components/catalog/ProductCard'
-import { GROUP_ORDER, GROUP_META, groupCounts, groupFromSlug, slugify, productImg } from '../components/catalog/catalog'
+import { GROUP_ORDER, GROUP_META, groupCounts, groupFromSlug, slugify, productPic } from '../components/catalog/catalog'
 
 type Sort = 'catalogue' | 'az' | 'za' | 'code'
 const SORTS: { v: Sort; label: string }[] = [
@@ -76,7 +76,7 @@ export default function Products() {
               <div key={p.id} className="absolute top-1/2 w-[46%]" style={{ left: `${i * 27}%`, zIndex: i === 1 ? 3 : 1, transform: `translateY(calc(-50% + ${i === 1 ? -24 : 10}px))` }}>
                 <div className="pg-float overflow-hidden rounded-[22px] bg-[#b4b6b5] shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/20"
                   style={{ '--r': `${(i - 1) * 7}deg`, animationDelay: `${-i * 2}s` } as CSSProperties}>
-                  <SafeImg src={productImg(p)} alt="" className="aspect-[3/4] w-full object-cover" loading="eager" />
+                  <SafeImg {...productPic(p, '200px')} alt="" className="aspect-[3/4] w-full object-cover" loading="eager" />
                 </div>
               </div>
             ))}
@@ -88,7 +88,7 @@ export default function Products() {
         <div className="mt-2 flex w-full gap-3 lg:hidden" aria-hidden>
           {fan.map((p, i) => (
             <div key={p.id} className="pg-float w-[30%] max-w-[130px] overflow-hidden rounded-[18px] bg-[#b4b6b5] shadow-[0_18px_36px_-16px_rgba(0,0,0,.6)] ring-1 ring-white/20" style={{ '--r': `${(i - 1) * 4}deg`, animationDelay: `${-i * 2}s` } as CSSProperties}>
-              <SafeImg src={productImg(p)} alt="" className="aspect-[3/4] w-full object-cover" loading="eager" />
+              <SafeImg {...productPic(p, '200px')} alt="" className="aspect-[3/4] w-full object-cover" loading="eager" />
             </div>
           ))}
         </div>

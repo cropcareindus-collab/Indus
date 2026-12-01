@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { groupOf, type Product } from '../../lib/data'
 import { SafeImg, Arrow } from '../pages/kit'
-import { GROUP_META, productImg } from './catalog'
+import { GROUP_META, productPic } from './catalog'
 
 export default function ProductCard({ p, eager = false }: { p: Product; eager?: boolean }) {
   const g = groupOf(p.category)
@@ -9,7 +9,7 @@ export default function ProductCard({ p, eager = false }: { p: Product; eager?: 
   return (
     <Link to={`/products/${p.slug}`} className="pg-card pg-lift group flex h-full flex-col overflow-hidden p-2.5 focus-visible:outline-offset-4">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-[#b4b6b5]">
-        <SafeImg src={productImg(p)} fallback={p.sheetImageUrl} alt={`${p.name} ${p.formulation ?? ''} pack`} loading={eager ? 'eager' : 'lazy'}
+        <SafeImg {...productPic(p)} alt={`${p.name} ${p.formulation ?? ''} pack`} loading={eager ? 'eager' : 'lazy'}
           className="pg-zoom h-full w-full object-cover object-[center_45%]" />
         <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold tracking-wide text-ink/80 backdrop-blur">{p.code}</span>
       </div>

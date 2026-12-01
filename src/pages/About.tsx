@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { products, seeds, gallery, site, groupOf, waLink } from '../lib/data'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, SafeImg, SectionTitle, Arrow, Eyebrow } from '../components/pages/kit'
-import { GROUP_ORDER, groupCounts, slugify, productImg } from '../components/catalog/catalog'
+import { GROUP_ORDER, groupCounts, slugify, productPic } from '../components/catalog/catalog'
 
 const LEADERS = [
   { name: 'K. Narendranath Dut', qual: 'M. Sc (Ag)', role: 'Managing Director', img: '/images/branding/indus/md-narendranath-dut.png',
@@ -88,7 +88,7 @@ export default function About() {
               <Reveal key={g} delay={(i % 5) * 60} className="h-full">
                 <Link to={`/products?group=${slugify(g)}`} className="pg-card pg-lift group flex h-full flex-col overflow-hidden p-2.5">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#b4b6b5]">
-                    {p && <SafeImg src={productImg(p)} alt="" className="pg-zoom h-full w-full object-cover object-[center_42%]" />}
+                    {p && <SafeImg {...productPic(p, '(min-width: 768px) 30vw, 46vw')} alt="" className="pg-zoom h-full w-full object-cover object-[center_42%]" />}
                     <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                     <span className="absolute bottom-3 left-4 font-display text-[34px] font-extrabold leading-none text-white">{counts[g]}</span>
                   </div>

@@ -1,10 +1,10 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { products, groupOf, waLink } from '../lib/data'
+import { products, groupOf, waLink, loadProductFull, type Product } from '../lib/data'
 import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Arrow, Eyebrow, pad2 } from '../components/pages/kit'
 import ProductCard from '../components/catalog/ProductCard'
-import { GROUP_META, slugify, productImg } from '../components/catalog/catalog'
+import { GROUP_META, slugify, productImg, productPic, cardPic } from '../components/catalog/catalog'
 import NotFound from './NotFound'
 
 export default function ProductDetail() {
@@ -15,7 +15,10 @@ export default function ProductDetail() {
 }
 
 function Detail({ slug }: { slug: string }) {
-  const p = products.find(x => x.slug === slug)!
+  const base = products.find(x => x.slug === slug)!
+  const [full, setFull] = useState<Product | null>(null)
+  useEffect(() => { let on = true; loadProductFull(slug).then(f => { if (on && f) setFull(f) }).catch(() => {}); return () => { on = false } }, [slug])
+  const p: Product = full ?? base
   const g = groupOf(p.category)
   const meta = GROUP_META[g]
   const shots = [productImg(p), p.sheetImageUrl].filter((s, i, a): s is string => !!s && a.indexOf(s) === i)
@@ -71,7 +74,7 @@ function Detail({ slug }: { slug: string }) {
                 onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); setLens({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }) }}
                 onMouseLeave={() => setLens(null)}
                 className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[28px] bg-[#b4b6b5] shadow-[0_2px_4px_rgba(12,26,18,.05),0_30px_60px_-24px_rgba(12,26,18,.35)] ring-1 ring-ink/5">
-                <SafeImg src={shots[shot]} alt={`${p.name} ${p.formulation ?? ''} pack shot`} loading="eager"
+                <SafeImg {...(shot === 0 ? productPic(p, '(min-width: 1024px) 600px, 92vw') : cardPic(p))} alt={`${p.name} ${p.formulation ?? ''} pack shot`} loading="eager"
                   className="h-full w-full object-cover transition-transform duration-300 ease-out"
                   style={lens ? { transform: 'scale(1.9)', transformOrigin: `${lens.x}% ${lens.y}%` } : undefined} />
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-semibold text-ink shadow backdrop-blur">
@@ -84,7 +87,7 @@ function Detail({ slug }: { slug: string }) {
                   {shots.map((s, i) => (
                     <button key={s} type="button" onClick={() => setShot(i)} aria-pressed={shot === i} aria-label={i === 0 ? 'Pack shot' : 'Product card'}
                       className={`h-20 w-16 overflow-hidden rounded-[14px] bg-[#b4b6b5] ring-2 transition ${shot === i ? 'ring-leaf-600' : 'ring-transparent opacity-70 hover:opacity-100'}`}>
-                      <SafeImg src={s} alt="" className="h-full w-full object-cover" />
+                      <SafeImg {...(i === 0 ? productPic(p, '64px') : cardPic(p))} alt="" className="h-full w-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -125,6 +128,7 @@ function Detail({ slug }: { slug: string }) {
         <Reveal className="pg-card p-6 md:p-9">
           <Eyebrow>About the product</Eyebrow>
           <h2 className="mt-4 font-display text-[30px] font-extrabold leading-tight tracking-[-0.03em] text-ink md:text-[38px]">What is <span className="text-leaf-700">{p.name}</span>?</h2>
+          {!full && <div className="mt-5 space-y-2.5" aria-hidden>{[100, 92, 96, 70].map(w => <div key={w} className="h-3.5 animate-pulse rounded-full bg-ink/8" style={{ width: `${w}%` }} />)}</div>}
           {p.description && <p className="mt-4 text-[16px] leading-relaxed text-ink/70">{p.description}</p>}
           {!!p.features?.length && (
             <ul className="mt-6 space-y-3">

@@ -61,7 +61,10 @@ export default function Intro() {
   return (
     <div ref={root} className="fixed inset-0 z-[90]" aria-hidden="false" role="presentation">
       <div className="i-bg absolute inset-0 bg-paper">
-        <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-b from-soil-600 to-soil-800" style={{ clipPath: 'path("M0 40 C 240 0 480 60 720 30 S 1200 0 1440 36 L 1440 2000 L 0 2000 Z")' }} />
+        <svg aria-hidden viewBox="0 0 1440 400" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-[38%] w-full">
+          <defs><linearGradient id="i-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#875026" /><stop offset="1" stopColor="#4a2f1b" /></linearGradient></defs>
+          <path d="M0 40 C 240 0 480 60 720 30 S 1200 0 1440 36 L 1440 400 L 0 400 Z" fill="url(#i-soil)" />
+        </svg>
       </div>
       <div className="absolute left-1/2 top-[65%] size-[220px] -translate-x-1/2 -translate-y-full">
         <svg viewBox="0 0 220 220" className="absolute inset-0 size-full overflow-visible">

@@ -121,10 +121,13 @@ export function SectionTitle({ eyebrow, title, accent, sub, center = false }: { 
   )
 }
 
-/** Image with graceful fallback (never shows a broken icon). */
-export function SafeImg({ src, fallback, alt, className = '', style, loading = 'lazy' }: { src?: string; fallback?: string; alt: string; className?: string; style?: CSSProperties; loading?: 'lazy' | 'eager' }) {
+/** Image with graceful fallback (never shows a broken icon). With srcSet, a failed WebP falls back to the plain src/fallback. */
+export function SafeImg({ src, fallback, alt, className = '', style, loading = 'lazy', srcSet, sizes }: { src?: string; fallback?: string; alt: string; className?: string; style?: CSSProperties; loading?: 'lazy' | 'eager'; srcSet?: string; sizes?: string }) {
   const [s, setS] = useState(src || fallback || '')
-  return <img src={s} alt={alt} className={className} style={style} loading={loading} decoding="async" onError={() => { if (fallback && s !== fallback) setS(fallback) }} />
+  const [set, setSet] = useState(srcSet)
+  useEffect(() => { setS(src || fallback || ''); setSet(srcSet) }, [src, fallback, srcSet])
+  return <img src={s} srcSet={set} sizes={set ? sizes : undefined} alt={alt} className={className} style={style} loading={loading} decoding="async"
+    onError={() => { if (set) setSet(undefined); if (fallback && s !== fallback) setS(fallback) }} />
 }
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')

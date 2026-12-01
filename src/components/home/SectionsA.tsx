@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { products, seeds, groupOf } from '../../lib/data'
 import { SectionHeading, Img, Reveal, Button, ArrowIcon, cn } from '../ui'
 import { useVisible, useCount, useCutouts, prefersReduced, pad2 } from './hooks'
-import { opt, gimg } from './media'
+import { opt, gimg, pimg } from './media'
 
 const GROUPS = ['Insecticides', 'Herbicides', 'Fungicides & Bactericides', 'Micronutrients', 'Water-Soluble Fertilizers', 'Organic Fertilizers', 'Biofertilizers', 'Bio Stimulants & PGR']
 const countOf = (g: string) => products.filter(p => groupOf(p.category) === g).length
@@ -77,8 +77,8 @@ export function ProductCard({ p, i }: { p: (typeof products)[number]; i?: number
   return (
     <Link data-card to={`/products/${p.slug}`} className="group relative w-[232px] shrink-0 snap-start overflow-hidden rounded-[24px] border border-black/[.07] bg-white p-2.5 shadow-[0_1px_2px_rgba(12,26,18,.04),0_10px_28px_-14px_rgba(12,26,18,.22)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-22px_rgba(31,109,66,.45)] sm:w-[260px]">
       {cut
-        ? <Img src={cut} fallback={p.sheetImageUrl || p.imageUrl} alt={`${p.name} pack`} ratio="375/480" fit="contain" className="rounded-[18px] bg-[radial-gradient(80%_70%_at_50%_40%,#ffffff,#e3f4ea)]" imgClassName="p-5 drop-shadow-[0_18px_18px_rgba(12,26,18,.25)] group-hover:scale-[1.05] group-hover:-rotate-2" />
-        : <Img src={p.sheetImageUrl || p.imageUrl || ''} fallback={p.imageUrl} alt={`${p.name} pack`} ratio="375/480" className="rounded-[18px] bg-[#b9bcbc]" imgClassName="group-hover:scale-[1.04]" />}
+        ? <Img src={cut} fallback={pimg(p.slug, 'card')} alt={`${p.name} pack`} ratio="375/480" fit="contain" className="rounded-[18px] bg-[radial-gradient(80%_70%_at_50%_40%,#ffffff,#e3f4ea)]" imgClassName="p-5 drop-shadow-[0_18px_18px_rgba(12,26,18,.25)] group-hover:scale-[1.05] group-hover:-rotate-2" />
+        : <Img src={pimg(p.slug, 'card')} fallback={p.sheetImageUrl || p.imageUrl} alt={`${p.name} pack`} ratio="375/480" className="rounded-[18px] bg-[#b9bcbc]" imgClassName="group-hover:scale-[1.04]" />}
       <div className="px-1.5 pb-1.5 pt-3.5">
         <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[.14em] text-leaf-700"><span>{groupOf(p.category)}</span>{i !== undefined && <span className="text-ink/35">{pad2(i + 1)}</span>}</p>
         <p className="mt-1 font-display text-xl font-extrabold tracking-[-0.02em] text-ink">{p.name}</p>
@@ -104,7 +104,7 @@ export function NeedPicker() {
   const shown = list.slice(0, 12)
   const viewAll = need.groups.length === 1 ? `/products?group=${encodeURIComponent(need.groups[0])}` : '/products'
   return (
-    <section id="need" aria-labelledby="need-h" className="content-auto relative py-20 sm:py-28">
+    <section id="need" aria-labelledby="need-h" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading eyebrow="Find your solution" telugu="మీ పంటకు ఏం కావాలి?" title={<span id="need-h">What does your crop</span>} accent="need?" />
@@ -148,7 +148,7 @@ const STAGES: { te: string; read: string; en: string; to: string; img: string; a
 ]
 export function Journey() {
   return (
-    <section aria-labelledby="journey-h" className="content-auto relative overflow-hidden bg-soil-100/60 py-20 sm:py-28">
+    <section aria-labelledby="journey-h" className="relative overflow-hidden bg-soil-100/60 py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <SectionHeading eyebrow="Seed to harvest" telugu="విత్తనం నుండి పంట వరకు" title={<span id="journey-h">One partner, every</span>} accent="stage." lead="From the seed you sow to the crop you sell: one Indus range for each stage." />
       </div>
@@ -216,7 +216,9 @@ export function SoilEdge({ from = '#f3ebe399', to = '#0b3d27', flip }: { from?: 
 
 /* 5. True numbers band */
 export function Numbers() {
-  const [ref, vis] = useVisible<HTMLDivElement>(0.3)
+  const [ref, visNow] = useVisible<HTMLDivElement>(0.01)
+  const [vis, setVis] = useState(false)
+  useEffect(() => { if (visNow) setVis(true) }, [visNow])
   const items = [
     { n: 2009, label: 'Serving farmers since', pre: '' },
     { n: products.length, label: 'Crop solutions', pre: '' },

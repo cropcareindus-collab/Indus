@@ -17,11 +17,11 @@ const RANGES: Range[] = [
 function subjectOf(r: Range, cut: Record<string, string>) {
   if (r.kind === 'seed') {
     const s = seeds.find(x => x.slug === r.slug) ?? seeds.find(x => /chilli/i.test(x.name)) ?? seeds[0]
-    return { name: `INDAS ${s.code}`, sub: s.name, img: String(s.imageUrl).replace(/\.jpg$/, '-sheet.jpg'), slug: s.slug, href: `/seeds/${s.slug}` }
+    return { name: `INDAS ${s.code}`, sub: s.name, img: String(s.imageUrl).replace(/\.jpg$/, '-sheet.jpg'), slug: s.slug, href: `/seeds/${s.slug}`, opt: '' }
   }
   void cut
   const p = products.find(x => x.slug === r.slug) ?? products.find(x => groupOf(x.category) === r.group) ?? products[0]
-  return { name: p.name, sub: p.formulation ?? p.category, img: p.imageUrl ?? '', slug: p.slug, href: `/products/${p.slug}` }
+  return { name: p.name, sub: p.formulation ?? p.category, img: p.imageUrl ?? '', opt: `/media/opt/products/${p.slug}-600.webp`, slug: p.slug, href: `/products/${p.slug}` }
 }
 
 const LEAF = 'M2 30C2 13 14 2 32 2c0 18-12 30-30 28z'
@@ -148,7 +148,7 @@ export default function Hero() {
                   <img src={cutSrc} alt={`${subj.name} pack`} className="h-full w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.45)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-[-1.5deg]" />
                 ) : (
                   <span className="relative block h-full max-h-full overflow-hidden rounded-[28px] border border-white/30 bg-white/10 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] backdrop-blur-xl transition-transform duration-700 group-hover:-translate-y-2" style={{ aspectRatio: '4 / 5' }}>
-                    <img src={subj.img} alt={`${subj.name} pack`} className="size-full rounded-[22px] object-cover" style={{ objectPosition: '50% 45%' }} />
+                    <img src={subj.opt || subj.img} alt={`${subj.name} pack`} onError={e => { const t = e.currentTarget; if (t.src.indexOf(subj.img) < 0) t.src = subj.img }} className="size-full rounded-[22px] object-cover" style={{ objectPosition: '50% 45%' }} />
                   </span>
                 )}
                 <span className="absolute bottom-3 left-1/2 w-max max-w-[92%] -translate-x-1/2 rounded-full border border-white/30 bg-ink/55 px-4 py-2 text-center text-[13px] font-semibold backdrop-blur-md lg:bottom-[8%] lg:left-auto lg:right-0 lg:translate-x-0">

@@ -21,7 +21,7 @@ export function FieldProof() {
   const touch = useRef<number | null>(null)
   const cur = items[i]
   return (
-    <section aria-labelledby="proof-h" className="content-auto relative overflow-hidden py-20 sm:py-28">
+    <section aria-labelledby="proof-h" className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <SectionHeading eyebrow="Field proof" telugu="పొలంలో నిరూపణ" title={<span id="proof-h">Real fields.</span>} accent="Real farmers." lead="Trial plots and crop health checks across Telangana and Andhra Pradesh, photographed by our field teams." />
@@ -64,7 +64,7 @@ export function SeedsFan() {
   const [hover, setHover] = useState(Math.floor(list.length / 2))
   const mid = (list.length - 1) / 2
   return (
-    <section aria-labelledby="seeds-h" className="content-auto relative overflow-hidden bg-gradient-to-b from-leaf-50 to-paper py-20 sm:py-28">
+    <section aria-labelledby="seeds-h" className="relative overflow-hidden bg-gradient-to-b from-leaf-50 to-paper py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading eyebrow="INDAS agri seeds" telugu="హైబ్రిడ్ విత్తనాలు" title={<span id="seeds-h">F1 hybrid</span>} accent="vegetable seeds." lead={`${seeds.length} varieties: chilli, okra, tomato, bitter gourd, cucumber and marigold.`} />
@@ -108,6 +108,10 @@ export function SeedsFan() {
   )
 }
 
+const CLIPS = [
+  { src: '/video/seedling-timelapse.mp4', poster: '/video/seedling-timelapse.jpg' },
+  { src: '/video/knc27w4jkld1rpzjjpfa.mp4', poster: '/media/indus-crop-hero-mobile.webp' },
+]
 /* 8. Video moment #2: reel frame, circle wipe (designed transition #2) */
 export function VideoMoment() {
   const [ref, near] = useNear<HTMLElement>('600px')
@@ -128,11 +132,13 @@ export function VideoMoment() {
   }, [near])
   useEffect(() => {
     const el = v.current; if (!near || !el) return
-    if (!el.src) el.src = '/video/knc27w4jkld1rpzjjpfa.mp4'
+    if (!el.src) el.src = CLIPS[0].src
     if (prefersReduced()) return
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().then(() => setPlaying(true)).catch(() => {}); else { el.pause(); setPlaying(false) } }, { threshold: .35 })
     io.observe(el); return () => io.disconnect()
   }, [near])
+  const [clip, setClip] = useState(0)
+  const next = () => { const el = v.current; if (!el) return; const n = (clip + 1) % CLIPS.length; setClip(n); el.src = CLIPS[n].src; el.play().then(() => setPlaying(true)).catch(() => {}) }
   const toggle = () => { const el = v.current; if (!el) return; if (el.paused) el.play().then(() => setPlaying(true)).catch(() => {}); else { el.pause(); setPlaying(false) } }
   return (
     <section ref={ref} aria-labelledby="video-h" className="relative py-10 sm:py-16">
@@ -141,7 +147,7 @@ export function VideoMoment() {
         <div className="absolute inset-0 bg-gradient-to-br from-leaf-950/90 via-leaf-950/60 to-soil-800/70" />
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-[1fr_auto]">
           <div className="text-white">
-            <SectionHeading tone="light" eyebrow="In the field" telugu="మా పొలాల నుండి" title={<span id="video-h">Watch the crop</span>} accent="grow." lead="Real field footage from the Indus team." />
+            <SectionHeading tone="light" eyebrow="In the field" telugu="మా పొలాల నుండి" title={<span id="video-h">Watch the crop</span>} accent="grow." lead="From the first leaf to the final harvest." />
             <div className="mt-8 flex flex-wrap gap-3">
               <Button to="/gallery" variant="gold">See the gallery <ArrowIcon /></Button>
               <Button href={waLink('Hello Indus Crop Care, I saw your field video. Please share product details.')} variant="light" icon={<WhatsAppIcon />}>Ask on WhatsApp</Button>
@@ -149,12 +155,13 @@ export function VideoMoment() {
           </div>
           <div className="relative mx-auto w-[min(68vw,300px)]">
             <div className="relative overflow-hidden rounded-[36px] border-[7px] border-white/90 bg-black shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]" style={{ aspectRatio: '9/16' }}>
-              <video ref={v} muted playsInline loop preload="none" poster="/media/indus-crop-hero-mobile.webp" className="absolute inset-0 size-full object-cover" aria-label="Indus field video" />
+              <video ref={v} muted playsInline preload="none" poster={CLIPS[0].poster} onEnded={next} onError={() => { if (clip === 0) next() }} className="absolute inset-0 size-full object-cover" aria-label="Crop growth video" />
+              <div aria-hidden className="absolute inset-x-4 top-3 z-10 flex gap-1.5">{CLIPS.map((c, k) => <span key={c.src} className={cn('h-[3px] flex-1 rounded-full', k <= clip ? 'bg-white' : 'bg-white/35')} />)}</div>
               <button type="button" onClick={toggle} aria-label={playing ? 'Pause video' : 'Play video'} className="absolute bottom-4 left-4 grid size-12 place-items-center rounded-full bg-white/90 text-ink shadow-lg backdrop-blur">
                 {playing ? <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
                   : <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z" /></svg>}
               </button>
-              <span className="absolute right-4 top-4 rounded-full bg-black/40 px-3 py-1 text-xs font-semibold text-white backdrop-blur">Indus · Field</span>
+              <span className="absolute right-4 top-6 rounded-full bg-black/40 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{pad2(clip + 1)} / {pad2(CLIPS.length)}</span>
             </div>
           </div>
         </div>
@@ -175,9 +182,9 @@ export function Network() {
   const dealers = byCat('Distribution Network')
   const [on, setOn] = useState('TS')
   return (
-    <section aria-labelledby="net-h" className="content-auto relative overflow-hidden py-20 sm:py-28">
+    <section aria-labelledby="net-h" className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
-        <div>
+        <div className="lg:sticky lg:top-[120px]">
           <SectionHeading eyebrow="Distribution network" telugu="మా డీలర్ నెట్‌వర్క్" title={<span id="net-h">Close to every</span>} accent="village." lead="Dealers, counters and logistics across five states, so Indus products reach the farm in time." />
           <div className="relative mt-10">
             <svg viewBox="0 0 440 470" className="mx-auto w-full max-w-[420px]" role="img" aria-label="Stylised map: Telangana, Andhra Pradesh, Karnataka, Maharashtra and Tamil Nadu">
@@ -200,7 +207,7 @@ export function Network() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          {dealers.slice(0, 6).map((g, k) => (
+          {dealers.slice(0, 5).map((g, k) => (
             <Reveal key={g.id} delay={k * 70} className={cn(k === 0 && 'col-span-2')}>
               <figure className="group overflow-hidden rounded-[24px] border border-black/[.06] bg-white p-1.5 shadow-[0_14px_30px_-20px_rgba(12,26,18,.4)]">
                 <Img src={opt(g.imageUrl, k === 0 ? 1600 : 800)} fallback={g.imageUrl} alt={g.altText || g.title} ratio={k === 0 ? '16/9' : '1/1'} className="rounded-[19px]" imgClassName="group-hover:scale-[1.04]" />

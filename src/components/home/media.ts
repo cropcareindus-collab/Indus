@@ -8,3 +8,5 @@ export const opt = (url: string, w: 800 | 1600 = 800) => {
 export const byCat = (c: string): GalleryItem[] => gallery.filter(g => g.category === c && (g as { isPublished?: boolean }).isPublished !== false)
 export const gimg = (id: string) => gallery.find(g => g.id === id)
 export const seedSheet = (u?: unknown) => String(u ?? '').replace(/\.jpg$/, '-sheet.jpg')
+/** Optimised product images from the ASSETS agent (PNG stays as fallback). */
+export const pimg = (slug: string, kind: '300' | '600' | 'card') => `/media/opt/products/${slug}-${kind}.webp`
