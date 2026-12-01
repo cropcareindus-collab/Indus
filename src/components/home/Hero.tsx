@@ -53,6 +53,12 @@ export default function Hero() {
     v.play().catch(() => { /* autoplay blocked: poster stays */ })
   }, [videoOn])
 
+  // preload every range's subject so a switch never shows an empty hero
+  useEffect(() => {
+    if (!ready) return
+    RANGES.forEach(rg => { const sj = subjectOf(rg, cut); const src = cut[sj.slug] || sj.opt || sj.img; if (src) { const im = new Image(); im.decoding = 'async'; im.src = src } })
+  }, [ready, cut])
+
   // auto-advance ranges until the visitor picks one
   useEffect(() => {
     if (!auto || prefersReduced()) return
@@ -141,7 +147,7 @@ export default function Hero() {
           <div aria-hidden className="absolute bottom-[6%] left-1/2 h-10 w-[60%] -translate-x-1/2 rounded-[50%] bg-black/45 blur-2xl lg:bottom-[10%]" />
           <div aria-hidden className="absolute left-1/2 top-1/2 size-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-3xl transition-colors duration-1000" style={{ background: r.glow }} />
           <AnimatePresence mode="wait">
-            <motion.div key={subj.slug} initial={{ opacity: 0, y: 40, rotate: -4, scale: .94 }} animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }} exit={{ opacity: 0, y: -24, rotate: 3, scale: .96 }}
+            <motion.div key={subj.slug} initial={{ opacity: 0, y: 40, rotate: -4, scale: .94 }} animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }} exit={{ opacity: 0, y: -24, rotate: 3, scale: .96, transition: { duration: .25 } }}
               transition={{ duration: .55, ease: [.2, .8, .2, 1] }} className="relative h-full max-h-[64vh] w-full">
               <Link to={subj.href} className="group absolute inset-0 flex items-end justify-center lg:items-center" aria-label={`${subj.name}: ${subj.sub}`}>
                 {!ready ? <span className="block h-full" style={{ aspectRatio: '4 / 5' }} /> : cutSrc ? (
