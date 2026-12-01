@@ -58,12 +58,12 @@ export default function Contact() {
         <Pill href="tel:04024110478" variant="ghost">Call 040-24110478</Pill>
       </PageHero>
 
-      <section className="mx-auto grid max-w-[1320px] gap-6 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-8 lg:px-10">
+      <section className="container-site grid grid-cols-1 gap-6 py-14 md:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-8">
         <Reveal className="pg-card p-5 sm:p-7 md:p-10">
           <Eyebrow>Send an enquiry</Eyebrow>
           <h2 className="mt-4 font-display text-[32px] font-extrabold leading-tight tracking-[-0.03em] text-ink md:text-[42px]">Tell us about <span className="text-leaf-700">your crop.</span></h2>
           <p className="mt-2 text-[15px] text-ink/60">Your message opens in WhatsApp, ready to send. No data is stored on this website.</p>
-          <form onSubmit={submit} noValidate className="mt-7 grid gap-4 sm:grid-cols-2">
+          <form onSubmit={submit} noValidate className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Your name" error={err.name} id="c-name">
               <input id="c-name" value={f.name} onChange={set('name')} autoComplete="name" required aria-invalid={!!err.name} aria-describedby={err.name ? 'c-name-err' : undefined} className={inputCls} placeholder="Full name" />
             </Field>
@@ -99,7 +99,7 @@ export default function Contact() {
           </form>
         </Reveal>
 
-        <div className="grid content-start gap-4">
+        <div className="grid min-w-0 grid-cols-1 content-start gap-4">
           {[
             { k: 'WhatsApp & customer care', v: '+91 88860 69143', href: waLink('Hello Indus Crop Care,'), ext: true, icon: <WaIcon className="h-6 w-6" /> },
             { k: 'Telephone', v: '040-24110478', href: 'tel:04024110478', icon: <PhoneIcon /> },
@@ -110,7 +110,7 @@ export default function Contact() {
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[18px] bg-leaf-700 text-white shadow-[0_10px_24px_-12px_rgba(31,109,66,.8)]">{c.icon}</span>
                 <span className="min-w-0">
                   <span className="block text-[12px] font-bold uppercase tracking-[0.14em] text-ink/70">{c.k}</span>
-                  <span className="mt-0.5 block break-words font-display text-[20px] font-extrabold text-ink md:text-[22px]">{c.v}</span>
+                  <span className="mt-0.5 block font-display text-[20px] [overflow-wrap:anywhere] font-extrabold text-ink md:text-[22px]">{c.v}</span>
                 </span>
               </a>
             </Reveal>
@@ -127,7 +127,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-4 pb-20 sm:px-6 md:pb-28 lg:px-10">
+      <section className="container-site pb-20 md:pb-28">
         <SectionTitle eyebrow="Find us" title="Visit our" accent="corporate office." sub="Near the ORR–Vijayawada Highway, beside the Indian Oil petrol pump, Peddaamberpet." />
         <Reveal className="pg-card mt-8 overflow-hidden p-2">
           <iframe title="Indus Crop Care corporate office on Google Maps" src={MAP} loading="lazy" referrerPolicy="no-referrer-when-downgrade"

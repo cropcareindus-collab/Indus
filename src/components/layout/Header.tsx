@@ -22,9 +22,10 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-        <div className={cn(
-          'mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-3 rounded-full pl-2 pr-2 transition-[background-color,box-shadow,border-color] duration-500',
+      <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
+        {/* the pill sits 9px (8px padding + 1px border) outside the shared content box, so the logo and the last button line up with every section's content edges */}
+        <div className="container-site"><div className={cn(
+          '-mx-[9px] flex h-16 items-center justify-between gap-3 rounded-full pl-2 pr-2 transition-[background-color,box-shadow,border-color] duration-500',
           overHero ? 'border border-white/20 bg-black/10 backdrop-blur-md' : 'border border-black/[.06] bg-white/85 shadow-[0_10px_30px_-18px_rgba(12,26,18,.35)] backdrop-blur-xl',
         )}>
           <Link to="/" aria-label="Indus Crop Care home" className="flex h-12 shrink-0 items-center rounded-full bg-white px-3 shadow-[0_2px_10px_-4px_rgba(0,0,0,.2)]"
@@ -53,7 +54,7 @@ export default function Header() {
               <Icon name="menu" className="size-6" />
             </button>
           </div>
-        </div>
+        </div></div>
       </header>
       {open && createPortal(<MenuSheet onClose={() => setOpen(false)} />, document.body)}
     </>

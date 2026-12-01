@@ -22,7 +22,7 @@ export function FieldProof() {
   const cur = items[i]
   return (
     <section aria-labelledby="proof-h" className="relative overflow-hidden py-20 sm:py-28">
-      <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr]">
+      <div className="container-site grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <SectionHeading eyebrow="Field proof" telugu="పొలంలో నిరూపణ" title={<span id="proof-h">Real fields.</span>} accent="Real farmers." lead="Trial plots and crop health checks across Telangana and Andhra Pradesh, photographed by our field teams." />
           <div className="mt-8 min-h-[104px] rounded-[22px] border border-black/[.06] bg-white p-5 shadow-[0_10px_30px_-20px_rgba(12,26,18,.3)]" aria-live="polite">
@@ -65,14 +65,14 @@ export function SeedsFan() {
   const mid = (list.length - 1) / 2
   return (
     <section aria-labelledby="seeds-h" className="relative overflow-hidden bg-gradient-to-b from-leaf-50 to-paper py-20 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading eyebrow="INDAS agri seeds" telugu="హైబ్రిడ్ విత్తనాలు" title={<span id="seeds-h">F1 hybrid</span>} accent="vegetable seeds." lead={`${seeds.length} varieties: chilli, okra, tomato, bitter gourd, cucumber and marigold.`} />
           <Button to="/seeds" variant="primary">All {seeds.length} seeds <ArrowIcon /></Button>
         </div>
       </div>
       {/* desktop fan */}
-      <div className="relative mx-auto mt-6 hidden h-[470px] max-w-[1320px] lg:block" onMouseLeave={() => setHover(Math.floor(list.length / 2))}>
+      <div className="container-site relative mt-6 hidden h-[470px] lg:block" onMouseLeave={() => setHover(Math.floor(list.length / 2))}>
         {list.map((s, k) => {
           const d = k - mid
           const act = k === hover
@@ -183,7 +183,7 @@ export function Network() {
   const [on, setOn] = useState('TS')
   return (
     <section aria-labelledby="net-h" className="relative overflow-hidden py-20 sm:py-28">
-      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+      <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <div className="lg:sticky lg:top-[120px]">
           <SectionHeading eyebrow="Distribution network" telugu="మా డీలర్ నెట్‌వర్క్" title={<span id="net-h">Close to every</span>} accent="village." lead="Dealers, counters and logistics across five states, so Indus products reach the farm in time." />
           <div className="relative mt-10">

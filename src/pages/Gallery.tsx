@@ -44,7 +44,7 @@ export default function Gallery() {
         <Pill href="#photos" variant="gold">View photos</Pill>
       </PageHero>
 
-      <section id="photos" className="mx-auto max-w-[1440px] scroll-mt-24 px-4 py-12 sm:px-6 md:py-16 lg:px-10">
+      <section id="photos" className="container-site scroll-mt-24 py-12 md:py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="pg-noscroll pg-fade-x -mx-4 flex min-w-0 flex-1 basis-full gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:basis-auto md:flex-wrap md:px-0" role="group" aria-label="Filter photos">
             <Tab active={!cat} label="All" n={gallery.length} onClick={() => setParams({}, { replace: true, preventScrollReset: true })} />
@@ -88,7 +88,7 @@ export default function Gallery() {
 function Tab({ active, label, n, onClick }: { active: boolean; label: string; n: number; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={active}
-      className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-all duration-300 ${active ? 'bg-leaf-700 text-white shadow-[0_8px_18px_-8px_rgba(12,26,18,.5)]' : 'bg-white text-ink/75 ring-1 ring-ink/10 hover:ring-ink/25'}`}>
+      className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14px] font-semibold transition-all duration-300 ${active ? 'bg-leaf-700 text-white shadow-[0_8px_18px_-8px_rgba(12,26,18,.5)]' : 'bg-white text-ink/75 ring-1 ring-ink/10 hover:ring-ink/25'}`}>
       {label}<span className={`rounded-full px-2 py-0.5 text-[11.5px] ${active ? 'bg-white/20' : 'bg-paper text-ink/70'}`}>{n}</span>
     </button>
   )

@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-leaf-950 text-white">
       {/* soil-edge top */}
       <svg aria-hidden viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-x-0 -top-px h-10 w-full text-paper"><path fill="currentColor" d="M0 0h1440v22c-120 18-240 30-380 20S820 10 680 20 420 52 260 44 60 18 0 26z" /></svg>
-      <div className="mx-auto max-w-[1320px] px-5 pt-24 sm:px-8">
+      <div className="container-site pt-24">
         {/* Big wordmark band */}
         <div className="border-b border-white/10 pb-10">
           <p className="font-display text-[clamp(3rem,13vw,11rem)] font-extrabold leading-[.85] tracking-[-0.05em] text-white">
@@ -33,9 +33,9 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="font-display text-sm font-bold uppercase tracking-[.18em] text-white/60">Product groups</h3>
-            <ul className="mt-4 space-y-2.5 text-[15px]">
-              {GROUPS.map(g => <li key={g}><Link className="text-white/85 hover:text-harvest-500" to={`/products?group=${encodeURIComponent(g)}`}>{g}</Link></li>)}
-              <li><Link className="text-white/85 hover:text-harvest-500" to="/seeds">INDAS F1 Hybrid Seeds</Link></li>
+            <ul className="mt-2 text-[15px] lg:mt-4 lg:space-y-2.5">
+              {GROUPS.map(g => <li key={g}><Link className="inline-flex min-h-11 items-center text-white/85 hover:text-harvest-500 lg:min-h-0" to={`/products?group=${encodeURIComponent(g)}`}>{g}</Link></li>)}
+              <li><Link className="inline-flex min-h-11 items-center text-white/85 hover:text-harvest-500 lg:min-h-0" to="/seeds">INDAS F1 Hybrid Seeds</Link></li>
             </ul>
           </div>
           <div>
@@ -53,8 +53,8 @@ export default function Footer() {
               <li><a className="hover:text-harvest-500" href="mailto:info@induscropcare.com">info@induscropcare.com</a></li>
             </ul>
             <h3 className="mt-8 font-display text-sm font-bold uppercase tracking-[.18em] text-white/60">Explore</h3>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
-              {[['About', '/about'], ['Gallery', '/gallery'], ['Contact', '/contact']].map(([l, t]) => <li key={t}><Link className="text-white/85 hover:text-harvest-500" to={t}>{l}</Link></li>)}
+            <ul className="mt-1 flex flex-wrap gap-x-5 text-[15px] lg:mt-3 lg:gap-x-4 lg:gap-y-2">
+              {[['About', '/about'], ['Gallery', '/gallery'], ['Contact', '/contact']].map(([l, t]) => <li key={t}><Link className="inline-flex min-h-11 items-center text-white/85 hover:text-harvest-500 lg:min-h-0" to={t}>{l}</Link></li>)}
             </ul>
           </div>
         </div>

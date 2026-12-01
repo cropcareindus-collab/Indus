@@ -17,7 +17,7 @@ export function GroupMarquee() {
       <div className="icc-marquee flex w-max items-center" style={{ ['--mq-dur' as string]: '46s' }}>
         {row.map((g, i) => (
           <Link key={i} to={`/products?group=${encodeURIComponent(g)}`} tabIndex={i >= GROUPS.length ? -1 : 0} aria-hidden={i >= GROUPS.length || undefined}
-            className="flex items-center gap-6 pr-6 font-display text-[clamp(1.4rem,3vw,2.4rem)] font-extrabold tracking-[-0.03em] text-ink/85 hover:text-leaf-700">
+            className="flex min-h-11 items-center gap-6 pr-6 font-display text-[clamp(1.4rem,3vw,2.4rem)] font-extrabold tracking-[-0.03em] text-ink/85 hover:text-leaf-700">
             {g}<sup className="text-sm font-bold text-leaf-600">{countOf(g)}</sup>
             <img src="/images/branding/indus/indus-emblem-transparent.png" alt="" width={240} height={240} className="size-9 opacity-90" loading="lazy" />
           </Link>
@@ -58,7 +58,7 @@ export function Rail({ children, count, label, className, auto = true }: { child
         className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-6 pt-2 sm:scroll-px-8 sm:px-8 xl:scroll-px-[max(2rem,calc((100vw-1320px)/2+2rem))] xl:px-[max(2rem,calc((100vw-1320px)/2+2rem))]">
         {children}
       </div>
-      <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="container-site flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="font-display text-sm font-bold tabular-nums text-ink">{pad2(idx + 1)} <span className="text-ink/70">/ {pad2(count)}</span></span>
           <span className="h-[3px] w-28 overflow-hidden rounded-full bg-black/10 sm:w-48"><span className="block h-full rounded-full bg-leaf-600 transition-[width] duration-500" style={{ width: `${((idx + 1) / Math.max(1, count)) * 100}%` }} /></span>
@@ -105,7 +105,7 @@ export function NeedPicker() {
   const viewAll = need.groups.length === 1 ? `/products?group=${encodeURIComponent(need.groups[0])}` : '/products'
   return (
     <section id="need" aria-labelledby="need-h" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading eyebrow="Find your solution" telugu="మీ పంటకు ఏం కావాలి?" title={<span id="need-h">What does your crop</span>} accent="need?" />
           <p className="max-w-sm text-[15px] text-ink/65">Pick a need. We show the matching Indus product range, by category.</p>
@@ -149,7 +149,7 @@ const STAGES: { te: string; read: string; en: string; to: string; img: string; a
 export function Journey() {
   return (
     <section aria-labelledby="journey-h" className="relative overflow-hidden bg-soil-100/60 py-20 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="container-site">
         <SectionHeading eyebrow="Seed to harvest" telugu="విత్తనం నుండి పంట వరకు" title={<span id="journey-h">One partner, every</span>} accent="stage." lead="From the seed you sow to the crop you sell: one Indus range for each stage." />
       </div>
       <div className="relative mt-12">
@@ -228,7 +228,7 @@ export function Numbers() {
   return (
     <section aria-label="Indus in numbers" className="relative overflow-hidden bg-leaf-900 pb-20 pt-10 text-white sm:pb-28">
       <div aria-hidden className="absolute -right-24 -top-24 size-[420px] rounded-full bg-leaf-500/20 blur-3xl" />
-      <div ref={ref} className="relative mx-auto grid max-w-[1320px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-center">
+      <div ref={ref} className="container-site relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           {items.map((it, i) => <Stat key={i} {...it} run={vis} year={i === 0} />)}
         </div>
@@ -242,7 +242,7 @@ export function Numbers() {
           </div>
         </div>
       </div>
-      <div className="relative mx-auto mt-12 max-w-[1320px] px-5 sm:px-8">
+      <div className="container-site relative mt-12">
         <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/85">
           <span className="rounded-full bg-harvest-500 px-2.5 py-0.5 text-xs font-bold text-ink">ISO 9001:2015</span> Certified company · Part of Indus Crop Care Group
         </p>

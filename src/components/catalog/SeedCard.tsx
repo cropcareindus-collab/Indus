@@ -6,7 +6,9 @@ import { tiltHandlers } from './ProductCard'
 
 export const seedStr = (s: Seed, k: string) => (typeof s[k] === 'string' ? (s[k] as string) : undefined)
 /** First Telugu name only ("దోసకాయ / కీరదోస" -> "దోసకాయ"). */
-export const teluguName = (s: Seed) => (s.categoryTelugu ?? '').split('/')[0].trim()
+/** One spelling per crop on screen (the catalogue data mixes మిరప/మిరపకాయ, టమాట/టమోటా, బంతిపువ్వు/బంతి పువ్వు). */
+const TE_CANON: Record<string, string> = { Chilli: 'మిరపకాయ', Tomato: 'టమోటా', Marigold: 'బంతి పువ్వు' }
+export const teluguName = (s: Seed) => TE_CANON[s.category] ?? (s.categoryTelugu ?? '').split('/')[0].trim()
 
 /** Seed variety card: leads with the real-look vegetable photo and the big Telugu crop name. */
 export default function SeedCard({ s }: { s: Seed }) {

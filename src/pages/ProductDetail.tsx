@@ -65,11 +65,14 @@ function Detail({ slug }: { slug: string }) {
   const chips = specs.filter(sp => !SKIP.test(sp.label.trim()) && sp.value.length <= 42).slice(0, 5)
   const openZoom = (i: number) => { setShot(i); setZoomOpen(true) }
 
+  // render the info block (with the page's only <h1>) once: in the hero on md+, under it on phones
+  const [isMd, setIsMd] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches)
+  useEffect(() => { const m = window.matchMedia('(min-width: 768px)'); const on = () => setIsMd(m.matches); m.addEventListener('change', on); return () => m.removeEventListener('change', on) }, [])
   const info = (
     <>
       <div className="flex flex-wrap items-center gap-2">
-        <Link to={`/products?group=${slugify(g)}`} className="inline-flex min-h-9 items-center rounded-full bg-harvest-500 px-3.5 text-[12.5px] font-bold text-ink">{g}</Link>
-        <span className="inline-flex min-h-9 items-center rounded-full bg-white/12 px-3.5 text-[12.5px] font-bold tracking-wide text-white ring-1 ring-white/25 backdrop-blur">{p.code}</span>
+        <Link to={`/products?group=${slugify(g)}`} className="inline-flex min-h-11 items-center rounded-full bg-harvest-500 px-3.5 text-[12.5px] font-bold text-ink">{g}</Link>
+        <span className="inline-flex min-h-11 items-center rounded-full bg-white/12 px-3.5 text-[12.5px] font-bold tracking-wide text-white ring-1 ring-white/25 backdrop-blur">{p.code}</span>
       </div>
       <h1 className="mt-4 break-words font-display text-[46px] font-extrabold leading-[0.95] tracking-[-0.045em] [text-shadow:0_2px_24px_rgba(0,0,0,.35)] sm:text-[60px] lg:text-[76px]">
         {p.name}<span className="text-harvest-500">.</span>
@@ -101,30 +104,30 @@ function Detail({ slug }: { slug: string }) {
   return (
     <div className="bg-paper pb-24 lg:pb-0">
       <section className="relative isolate overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:rounded-b-[56px]">
-        <div className="relative h-[74svh] min-h-[540px] md:h-[92svh] md:min-h-[680px] md:max-h-[960px]">
-          <div className="absolute inset-0 -z-20">
+        <div className="pointer-events-none relative h-[74svh] min-h-[540px] md:h-[92svh] md:min-h-[680px] md:max-h-[960px]">
+          <div className="pointer-events-auto absolute inset-0 -z-20">
             <StageScene mobilePack pack={ready && cut ? <StagePack key={p.slug} src={cut} alt={`${p.name} ${p.formulation ?? ''} pack`} drag /> : undefined} />
           </div>
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.62)_0%,rgba(8,30,18,.12)_22%,transparent_36%)]" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[22%] bg-[linear-gradient(180deg,transparent,rgba(6,40,26,.9))] md:hidden" />
-          <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[radial-gradient(60%_90%_at_4%_70%,rgba(6,26,16,.86)_0%,rgba(6,26,16,.5)_48%,transparent_76%)] md:block" />
-          <div className="relative mx-auto flex h-full max-w-[1320px] flex-col px-4 pt-24 sm:px-6 md:pt-32 lg:px-10">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.62)_0%,rgba(8,30,18,.12)_22%,transparent_36%)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[22%] bg-[linear-gradient(180deg,transparent,rgba(6,40,26,.9))] md:hidden" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden bg-[radial-gradient(60%_90%_at_4%_70%,rgba(6,26,16,.86)_0%,rgba(6,26,16,.5)_48%,transparent_76%)] md:block" />
+          <div className="container-site pointer-events-none relative flex h-full flex-col pt-24 md:pt-32 [&>*]:pointer-events-auto">
             <Crumbs items={crumbs} light />
-            <div className="mt-auto hidden max-w-[600px] pb-14 md:block">{info}</div>
+            {isMd && <div className="mt-auto max-w-[600px] pb-14">{info}</div>}
             {ready && !cut && (
               <div className="pointer-events-none absolute bottom-[12%] left-1/2 w-[min(62vw,240px)] -translate-x-1/2 md:bottom-auto md:left-auto md:right-[9%] md:top-1/2 md:w-[300px] md:translate-x-0 md:-translate-y-1/2">
                 <StudioPack p={p} eager className="shadow-[0_30px_60px_-24px_rgba(0,0,0,.65)] ring-1 ring-white/40" />
               </div>
             )}
-            {cut && <span aria-hidden className="mb-4 ml-auto mt-auto inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[12px] font-semibold text-white/90 backdrop-blur md:mb-8 md:mt-0">
+            {<span aria-hidden className={`${cut ? '' : 'invisible '}mb-4 ml-auto mt-auto inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[12px] font-semibold text-white/90 backdrop-blur md:mb-8 md:mt-0`}>
               <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg> Drag the pack to turn it
             </span>}
           </div>
         </div>
-        <div className="px-4 pb-12 pt-2 sm:px-6 md:hidden">{info}</div>
+        {!isMd && <div className="container-site pb-12 pt-2">{info}</div>}
       </section>
 
-      <section className="mx-auto grid max-w-[1320px] gap-6 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:gap-8 lg:px-10">
+      <section className="container-site grid gap-6 py-14 md:py-20 lg:grid-cols-2 lg:gap-8">
         <Reveal className="pg-card p-6 md:p-9">
           <Eyebrow>About the product</Eyebrow>
           <h2 className="mt-4 font-display text-[30px] font-extrabold leading-tight tracking-[-0.03em] text-ink md:text-[38px]">What is <span className="text-leaf-700">{p.name}</span>?</h2>
@@ -148,13 +151,13 @@ function Detail({ slug }: { slug: string }) {
             <Eyebrow>Specifications</Eyebrow>
             <h2 className="mt-4 font-display text-[30px] font-extrabold leading-tight tracking-[-0.03em] text-ink md:text-[38px]">Product <span className="text-leaf-700">facts</span></h2>
           </div>
-          <table className="w-full text-left text-[15px]">
+          <table className="w-full table-fixed text-left text-[15px]">
             <caption className="sr-only">{p.name} specifications</caption>
             <tbody>
               {specs.map((s, i) => (
                 <tr key={s.label + i} className={i % 2 ? '' : 'bg-leaf-50/70'}>
-                  <th scope="row" className="w-[42%] px-6 py-3.5 align-top font-semibold text-ink/60 md:px-9">{s.label}</th>
-                  <td className="px-6 py-3.5 align-top font-semibold text-ink md:pr-9">{s.value}</td>
+                  <th scope="row" className="w-[42%] break-words px-4 py-3.5 align-top font-semibold text-ink/60 sm:px-6 md:px-9">{s.label}</th>
+                  <td className="break-words px-4 py-3.5 align-top font-semibold text-ink sm:px-6 md:pr-9">{s.value}</td>
                 </tr>
               ))}
             </tbody>
@@ -167,7 +170,7 @@ function Detail({ slug }: { slug: string }) {
       </section>
 
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1320px] px-4 pb-16 sm:px-6 md:pb-24 lg:px-10">
+        <section className="container-site pb-16 md:pb-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Eyebrow>More {g.toLowerCase()}</Eyebrow>
@@ -181,9 +184,9 @@ function Detail({ slug }: { slug: string }) {
             ))}
           </div>
           <div className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6 text-[14px] font-semibold">
-            {idx > 0 ? <Link className="rounded-full text-ink/70 hover:text-leaf-700" to={`/products/${products[idx - 1].slug}`}>← {products[idx - 1].name}</Link> : <span />}
+            {idx > 0 ? <Link className="inline-flex min-h-11 items-center rounded-full text-ink/70 hover:text-leaf-700" to={`/products/${products[idx - 1].slug}`}>← {products[idx - 1].name}</Link> : <span />}
             <span className="text-ink/70">{pad2(idx + 1)} / {products.length}</span>
-            {idx < products.length - 1 ? <Link className="rounded-full text-right text-ink/70 hover:text-leaf-700" to={`/products/${products[idx + 1].slug}`}>{products[idx + 1].name} →</Link> : <span />}
+            {idx < products.length - 1 ? <Link className="inline-flex min-h-11 items-center justify-end rounded-full text-right text-ink/70 hover:text-leaf-700" to={`/products/${products[idx + 1].slug}`}>{products[idx + 1].name} →</Link> : <span />}
           </div>
         </section>
       )}

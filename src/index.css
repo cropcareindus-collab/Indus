@@ -27,6 +27,9 @@ html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
 html, body { overflow-x: clip; }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid var(--color-leaf-500); outline-offset: 3px; border-radius: 12px; }
+@layer base { h1, h2, h3 { text-wrap: balance; } }
+/* One content box for the whole site: header pill, every section, every page, footer. */
+@utility container-site { margin-inline: auto; width: 100%; max-width: 1320px; padding-inline: 1.25rem; @media (width >= 40rem) { padding-inline: 2rem; } }
 ::selection { background: var(--color-harvest-100); color: var(--color-ink); }
 
 /* Lenis */

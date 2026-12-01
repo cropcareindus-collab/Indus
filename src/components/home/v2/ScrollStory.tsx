@@ -151,7 +151,7 @@ function StoryDesktop({ packs }: { packs: ReturnType<typeof useChapterPacks> }) 
           </motion.span>
         </AnimatePresence>
 
-        <div className="relative mx-auto grid h-full max-w-[1320px] grid-cols-[64px_1fr_1fr] items-center gap-8 px-8 pt-20 pb-24">
+        <div className="container-site relative grid h-full grid-cols-[64px_1fr_1fr] items-center gap-8 pt-20 pb-24">
           {/* chapter rail */}
           <ol className="relative flex h-[46vh] flex-col justify-between" aria-label="Chapters">
             <span aria-hidden className="absolute left-[19px] top-2 bottom-2 w-px bg-white/20" />
@@ -195,7 +195,7 @@ function StoryDesktop({ packs }: { packs: ReturnType<typeof useChapterPacks> }) 
 
         {/* bottom progress line with chapter labels */}
         <div className="absolute inset-x-0 bottom-7">
-          <div className="mx-auto max-w-[1320px] px-8">
+          <div className="container-site">
             <div className="relative h-[3px] rounded-full bg-white/15">
               <span className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-leaf-500 to-harvest-500" style={{ width: `${p * 100}%` }} />
             </div>

@@ -12,7 +12,7 @@ const LEADERS = [
 export function Leadership() {
   return (
     <section aria-labelledby="lead-h" className="relative overflow-hidden bg-[radial-gradient(90%_70%_at_50%_0%,#fff4cc_0%,#f3ebe3_45%,#f2faf5_100%)] py-20 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="container-site">
         <SectionHeading align="center" eyebrow="Leadership" telugu="నాయకత్వం" title={<span id="lead-h">The people behind</span>} accent="Indus." />
         <div className="mx-auto mt-12 grid max-w-3xl gap-5 sm:grid-cols-2">
           {LEADERS.map((l, k) => (
@@ -22,9 +22,9 @@ export function Leadership() {
                   <img src={l.img} alt={`${l.name}, ${l.role}`} loading="lazy" width={400} height={440} className="absolute inset-0 size-full scale-[1.04] object-cover transition-transform duration-700 group-hover:scale-[1.08]" style={{ objectPosition: '50% 20%' }} />
                   <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent" />
                 </div>
-                <div className="flex flex-wrap items-end justify-between gap-3 px-2 pb-2 pt-4">
-                  <div>
-                    <h3 className="font-display text-xl font-extrabold tracking-[-0.02em]">{l.name}</h3>
+                <div className="flex flex-col items-start gap-2 px-2 pb-2 pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl font-extrabold tracking-[-0.02em] text-balance">{l.name}</h3>
                     <p className="text-[15px] text-ink/65">{l.role}</p>
                   </div>
                   <span lang="te" className="shrink-0 rounded-full bg-leaf-50 px-3 py-1 font-telugu text-xs font-semibold text-leaf-800">{l.te}</span>
@@ -45,7 +45,7 @@ export function Events() {
   const row = [...items, ...items]
   return (
     <section aria-labelledby="ev-h" className="relative overflow-hidden py-20 sm:py-28">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
+      <div className="container-site flex flex-wrap items-end justify-between gap-6">
         <SectionHeading eyebrow="Events and seminars" telugu="సమావేశాలు" title={<span id="ev-h">Meetings that move</span>} accent="farms." />
         <div className="flex gap-2">
           <button type="button" onClick={() => setPaused(p => !p)} aria-pressed={paused} className="h-11 rounded-full border border-black/10 bg-white px-5 text-sm font-semibold">{paused ? 'Play' : 'Pause'} strip</button>
@@ -77,11 +77,11 @@ export function FinalCTA() {
     <section id="final-cta" aria-labelledby="cta-h" className="relative overflow-hidden px-3 pb-16 pt-6 sm:px-6">
       <div ref={ref} className="relative overflow-hidden rounded-[36px] bg-leaf-950 text-white">
         <picture>
-          <source media="(max-width: 767px)" srcSet="/media/ai/field-sunrise-900.webp" />
+          <source media="(max-width: 560px)" srcSet="/media/ai/field-sunrise-m.webp" />
           <img src="/media/ai/field-sunrise-1920.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
         </picture>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,26,.35),rgba(6,40,26,.85))] lg:bg-[linear-gradient(90deg,rgba(6,40,26,.9),rgba(6,40,26,.55)_55%,rgba(6,40,26,.2))]" />
-        <div className="relative mx-auto grid max-w-[1200px] items-center gap-8 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-[1.2fr_.8fr]">
+        <div className="relative mx-auto grid grid-cols-1 max-w-[1200px] items-center gap-8 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-[1.2fr_.8fr]">
           <div>
             <SectionHeading tone="light" eyebrow="Crop advice" telugu="మా నిపుణులతో మాట్లాడండి" title={<span id="cta-h">Talk to our crop</span>} accent="experts." lead="Tell us your crop and problem. Our team replies on WhatsApp or by phone." />
             <div className="mt-8 flex flex-wrap gap-3 [&>a]:max-w-full [&>a]:whitespace-normal [&>a]:text-center">
@@ -89,7 +89,7 @@ export function FinalCTA() {
               <Button href="tel:04024110478" variant="light" size="lg" icon={<PhoneIcon />}>Call 040-24110478</Button>
             </div>
           </div>
-          <div aria-hidden className="relative mx-auto h-[260px] w-[260px] sm:h-[320px] sm:w-[320px]">
+          <div aria-hidden className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-[320px]">
             <svg viewBox="0 0 320 320" className="absolute inset-0 size-full overflow-visible">
               <defs>
                 <linearGradient id="cta-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3ed07f" /><stop offset="1" stopColor="#1f6d42" /></linearGradient>

@@ -54,7 +54,7 @@ export default function Seeds() {
         <Pill href={waLink('Hello Indus Crop Care, I want INDAS hybrid seed details.')} external variant="ghost"><WaIcon /> Seed enquiry</Pill>
       </PageHero>
 
-      <section id="varieties" className="mx-auto max-w-[1320px] scroll-mt-24 px-4 py-14 sm:px-6 md:py-20 lg:px-10">
+      <section id="varieties" className="container-site scroll-mt-24 py-14 md:py-20">
         <SectionTitle eyebrow="Choose your crop" title="Six crops," accent="17 hybrids." sub="Every variety with its Telugu name, harvest days and field details." />
         <div className="pg-noscroll pg-fade-x -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter by crop">
           <CropChip active={!crop} onClick={() => setParams({}, { replace: true, preventScrollReset: true })} en="All crops" n={seeds.length} />
@@ -83,7 +83,7 @@ export default function Seeds() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-4 pb-20 sm:px-6 lg:px-10">
+      <section className="container-site pb-20">
         <Reveal className="relative overflow-hidden rounded-[32px] bg-leaf-900 text-white">
           <img src="/media/v2/crops/chilli-1600.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" loading="lazy" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,40,26,.95),rgba(6,40,26,.55))]" />

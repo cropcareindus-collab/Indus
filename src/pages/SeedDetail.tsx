@@ -54,10 +54,10 @@ function Detail({ slug }: { slug: string }) {
   return (
     <div className="bg-paper">
       <section className="relative isolate overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:rounded-b-[56px]">
-        <div aria-hidden className="absolute inset-0 -z-20"><img src={cropScene(s.category)} srcSet={`${cropScene(s.category).replace('-1600', '-800')} 800w, ${cropScene(s.category)} 1600w`} sizes="100vw" alt="" className="pg-kenburns h-full w-full object-cover" /></div>
+        <div aria-hidden className="absolute inset-0 -z-20"><img src={cropScene(s.category)} srcSet={`${cropScene(s.category).replace('-1600', '-800')} 800w, ${cropScene(s.category)} 1600w`} sizes="(max-aspect-ratio: 1/1) 300vw, 100vw" alt="" className="pg-kenburns h-full w-full object-cover" /></div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.7)_0%,rgba(8,30,18,.45)_40%,rgba(8,30,18,.9)_100%)] lg:bg-[linear-gradient(100deg,rgba(8,30,18,.35)_0%,rgba(8,30,18,.55)_45%,rgba(8,30,18,.88)_100%)]" />
         <div aria-hidden className="pg-ghost absolute -bottom-[.08em] right-[2%] -z-10 text-right text-[34vw] md:text-[22vw]">F1</div>
-        <div className="mx-auto max-w-[1320px] px-4 pb-14 pt-24 sm:px-6 md:pb-20 md:pt-32 lg:px-10">
+        <div className="container-site pb-14 pt-24 md:pb-20 md:pt-32">
           <Crumbs items={crumbs} light />
           <div className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
             <div className="min-w-0">
@@ -81,7 +81,7 @@ function Detail({ slug }: { slug: string }) {
               </h1>
               <p className="mt-3 flex flex-wrap items-center gap-2 font-display text-[19px] font-bold text-white/90 md:text-[22px]">
                 {s.name}
-                <Link to={`/seeds?crop=${slugify(s.category)}`} className="rounded-full bg-white/12 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20">All {s.category.toLowerCase()}</Link>
+                <Link to={`/seeds?crop=${slugify(s.category)}`} className="relative inline-flex min-h-9 items-center rounded-full bg-white/12 px-3 py-1 text-[12.5px] after:absolute after:-inset-1 after:content-[''] font-semibold text-white ring-1 ring-white/30 backdrop-blur hover:bg-white/20">All {s.category.toLowerCase()}</Link>
               </p>
               {s.shortDescription && <p className="mt-4 max-w-[560px] text-[16.5px] leading-relaxed text-white/85">{s.shortDescription}</p>}
               {!!facts.length && (
@@ -102,14 +102,14 @@ function Detail({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1320px] gap-6 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:gap-8 lg:px-10">
+      <section className="container-site grid gap-6 py-14 md:py-20 lg:grid-cols-2 lg:gap-8">
         <Reveal className="pg-card p-6 md:p-9">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Eyebrow>About this variety</Eyebrow>
             <div className="inline-flex rounded-full bg-paper p-1 ring-1 ring-ink/10" role="group" aria-label="Language">
               {[['English', false], ['తెలుగు', true]].map(([l, v]) => (
                 <button key={String(l)} type="button" aria-pressed={te === v} onClick={() => setTe(v as boolean)}
-                  className={`rounded-full px-4 py-1.5 text-[13px] font-semibold transition ${te === v ? 'bg-leaf-700 text-white' : 'text-ink/65'} ${v ? 'pg-telugu' : ''}`}>{l as string}</button>
+                  className={`inline-flex min-h-10 items-center rounded-full px-4 py-1.5 text-[13px] font-semibold transition ${te === v ? 'bg-leaf-700 text-white' : 'text-ink/65'} ${v ? 'pg-telugu' : ''}`}>{l as string}</button>
               ))}
             </div>
           </div>
@@ -153,7 +153,7 @@ function Detail({ slug }: { slug: string }) {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-4 pb-16 sm:px-6 md:pb-24 lg:px-10">
+      <section className="container-site pb-16 md:pb-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-[32px] font-extrabold tracking-[-0.03em] text-ink md:text-[46px]">More <span className="text-leaf-700">INDAS</span> hybrids</h2>
           <Pill to="/seeds" variant="outline">All {seeds.length} seeds <Arrow /></Pill>
@@ -162,9 +162,9 @@ function Detail({ slug }: { slug: string }) {
           {related.map(r => <div key={r.id} className="w-[62%] shrink-0 snap-start sm:w-[40%] lg:w-auto"><SeedCard s={r} /></div>)}
         </div>
         <div className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6 text-[14px] font-semibold">
-          {idx > 0 ? <Link className="rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx - 1].slug}`}>← {seeds[idx - 1].code}</Link> : <span />}
+          {idx > 0 ? <Link className="inline-flex min-h-11 items-center rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx - 1].slug}`}>← {seeds[idx - 1].code}</Link> : <span />}
           <span className="text-ink/70">{pad2(idx + 1)} / {seeds.length}</span>
-          {idx < seeds.length - 1 ? <Link className="rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx + 1].slug}`}>{seeds[idx + 1].code} →</Link> : <span />}
+          {idx < seeds.length - 1 ? <Link className="inline-flex min-h-11 items-center rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx + 1].slug}`}>{seeds[idx + 1].code} →</Link> : <span />}
         </div>
       </section>
       {sheetOpen && sheet && (

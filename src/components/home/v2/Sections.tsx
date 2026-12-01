@@ -19,15 +19,16 @@ export function SeedsV2() {
   const [i, setI] = useState(0)
   const drag = useRef<{ x: number; l: number; moved: boolean } | null>(null)
   const step = () => { const c = sc.current?.querySelector<HTMLElement>('[data-card]'); return c ? c.offsetWidth + 20 : 320 }
+  const [ends, setEnds] = useState([true, false])
   useEffect(() => {
     const el = sc.current; if (!el) return
-    const on = () => setI(Math.max(0, Math.min(VEG.length - 1, Math.round(el.scrollLeft / step()))))
-    el.addEventListener('scroll', on, { passive: true }); return () => el.removeEventListener('scroll', on)
+    const on = () => { const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2; setI(end ? VEG.length - 1 : Math.max(0, Math.min(VEG.length - 1, Math.round(el.scrollLeft / step())))); setEnds([el.scrollLeft <= 2, end]) }
+    on(); el.addEventListener('scroll', on, { passive: true }); return () => el.removeEventListener('scroll', on)
   }, [])
   const go = (d: number) => sc.current?.scrollBy({ left: d * step(), behavior: prefersReduced() ? 'auto' : 'smooth' })
   return (
     <section aria-labelledby="seeds-h" className="relative overflow-hidden bg-[radial-gradient(120%_80%_at_80%_0%,#fff4cc_0%,#fbfaf6_45%)] py-20 sm:py-28">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
+      <div className="container-site flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-[13px] font-bold uppercase tracking-[.22em] text-leaf-700">INDAS F1 hybrid seeds <span lang="te" className="font-telugu normal-case tracking-normal">· విత్తనాలు</span></p>
           <h2 id="seeds-h" className="mt-3 font-display text-[clamp(2.4rem,5.4vw,4.6rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-balance">Seeds that <span className="text-leaf-700">grow</span> the season.</h2>
@@ -35,8 +36,8 @@ export function SeedsV2() {
         </div>
         <div className="flex items-center gap-3">
           <span className="font-display text-lg font-extrabold tabular-nums">{pad2(i + 1)} <span className="text-ink/45">/ {pad2(VEG.length)}</span></span>
-          <button type="button" aria-label="Previous crop" onClick={() => go(-1)} className="grid size-12 place-items-center rounded-full border border-black/10 bg-white shadow-sm"><ArrowIcon className="size-4 rotate-180" /></button>
-          <button type="button" aria-label="Next crop" onClick={() => go(1)} className="grid size-12 place-items-center rounded-full bg-ink text-white"><ArrowIcon className="size-4" /></button>
+          <button type="button" aria-label="Previous crop" onClick={() => go(-1)} disabled={ends[0]} className="grid size-12 transition-opacity disabled:opacity-40 place-items-center rounded-full border border-black/10 bg-white shadow-sm"><ArrowIcon className="size-4 rotate-180" /></button>
+          <button type="button" aria-label="Next crop" onClick={() => go(1)} disabled={ends[1]} className="grid size-12 transition-opacity disabled:opacity-40 place-items-center rounded-full bg-ink text-white"><ArrowIcon className="size-4" /></button>
           <Link to="/seeds" className="hidden h-12 items-center rounded-full bg-leaf-700 px-5 text-sm font-bold text-white sm:inline-flex">All seeds</Link>
         </div>
       </div>
@@ -90,13 +91,13 @@ export function NumbersV2() {
       <video src="/video/v2-hero-540.mp4" poster="/media/v2/aerial-field-900.webp" autoPlay={!prefersReduced()} muted loop playsInline preload="none" aria-hidden
         className="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-[6px]" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,10,.75),rgba(6,18,10,.55)_50%,rgba(6,18,10,.85))]" />
-      <div ref={ref} className="relative mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-24">
+      <div ref={ref} className="container-site relative py-16 sm:py-24">
         <p className="text-center text-[13px] font-bold uppercase tracking-[.22em] text-harvest-500">Indus in numbers</p>
         <ul className="mt-10 flex flex-wrap justify-center gap-y-10">
           {stats.map((s, k) => (
             <li key={k} className="w-1/2 px-3 text-center lg:w-1/4">
               <Reveal delay={k * 90}>
-                <p className="font-display text-[clamp(3.4rem,8vw,6.6rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.6px_rgba(255,255,255,.9)] tabular-nums">
+                <p className="font-display text-[clamp(2.3rem,13.5vw,3.4rem)] sm:text-[clamp(3.4rem,8vw,6.6rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent [-webkit-text-stroke:1.6px_rgba(255,255,255,.9)] tabular-nums">
                   {s.v}
                 </p>
                 <p className="mx-auto mt-3 h-[3px] w-10 rounded-full bg-harvest-500" aria-hidden />
@@ -134,7 +135,7 @@ export function Distribution() {
   })
   return (
     <section aria-labelledby="dist-h" className="relative overflow-hidden bg-[linear-gradient(180deg,#f2faf5,#fbfaf6)] py-20 sm:py-28">
-      <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1fr]">
+      <div className="container-site grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
         <div ref={ref} className="relative mx-auto w-full max-w-[560px]">
           <svg viewBox={`0 0 ${MAP.W} ${MAP.H}`} style={{ WebkitMaskImage: 'linear-gradient(180deg,transparent 0%,#000 16%)', maskImage: 'linear-gradient(180deg,transparent 0%,#000 16%)' }} className="h-auto w-full" role="img" aria-label="Map of South India showing Indus distribution in Telangana, Andhra Pradesh, Karnataka, Maharashtra and Tamil Nadu, with the head office in Hyderabad">
             <defs>

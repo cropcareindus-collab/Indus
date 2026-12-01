@@ -92,10 +92,10 @@ export function PageHero({ image, ghost, eyebrow, title, accent, sub, crumbs, ch
   const set = image.endsWith('-1920.webp') ? `${image.replace('-1920.webp', '-900.webp')} 900w, ${image} 1920w`
     : image.endsWith('-1600.webp') ? `${image.replace('-1600.webp', '-800.webp')} 800w, ${image} 1600w` : undefined
   return (
-    <section className="relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:min-h-[700px] md:rounded-b-[56px] lg:h-[92svh] lg:max-h-[960px]">
+    <section className="relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden rounded-b-[36px] pt-[calc(96px+15vw)] md:pt-0 bg-leaf-950 text-white md:min-h-[700px] md:rounded-b-[56px] lg:h-[92svh] lg:max-h-[960px]">
       {bg ? <div className="absolute inset-0 -z-20">{bg}</div> : <div className="absolute inset-0 -z-20 overflow-hidden">
         <div className={playing ? 'absolute inset-0' : 'pg-kenburns absolute inset-0'}>
-          <img src={image} alt="" className="h-full w-full object-cover" style={{ objectPosition: imgPos }} fetchPriority="high" {...(set ? { srcSet: set, sizes: '100vw' } : {})} />
+          <img src={image} alt="" className="h-full w-full object-cover" style={{ objectPosition: imgPos }} fetchPriority="high" {...(set ? { srcSet: set, sizes: '(max-aspect-ratio: 1/1) 250vw, 100vw' } : {})} />
           {video && <video ref={vid} muted playsInline loop preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`} style={{ objectPosition: imgPos }} />}
         </div>
@@ -112,7 +112,7 @@ export function PageHero({ image, ghost, eyebrow, title, accent, sub, crumbs, ch
       </>}
       <div aria-hidden className="pg-ghost absolute inset-x-0 top-[84px] -z-10 text-center text-[18vw] md:top-[15%] md:text-[15.5vw]">{ghost}</div>
       <Leaf className="pg-float pointer-events-none absolute right-[5%] top-[30%] -z-10 hidden h-12 w-12 text-leaf-500/60 blur-[1px] md:block" style={{ '--r': '-18deg' } as CSSProperties} />
-      <div className="mx-auto grid w-full max-w-[1320px] items-end gap-8 px-4 pb-12 pt-36 sm:px-6 md:pb-16 md:pt-32 lg:grid-cols-[1.3fr_1fr] lg:gap-10 lg:px-10">
+      <div className="container-site grid items-end gap-8 pb-12 pt-36 md:pb-16 md:pt-32 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
         <div className="min-w-0">
           <Crumbs items={crumbs} light />
           <div className="mt-5"><Eyebrow light>{eyebrow}</Eyebrow></div>
