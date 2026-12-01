@@ -23,15 +23,17 @@ export default function Products() {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      const next = new URLSearchParams(params)
+      // Read the live URL: a chip clicked during the debounce must not be overwritten by stale params.
+      const next = new URLSearchParams(window.location.search)
+      if ((next.get('q') ?? '') === q.trim()) return
       if (q.trim()) next.set('q', q.trim()); else next.delete('q')
-      if (next.toString() !== params.toString()) setParams(next, { replace: true, preventScrollReset: true })
+      setParams(next, { replace: true, preventScrollReset: true })
     }, 250)
     return () => clearTimeout(t)
   }, [q]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const setParam = (k: string, v: string | null) => {
-    const next = new URLSearchParams(params)
+    const next = new URLSearchParams(window.location.search)
     if (v) next.set(k, v); else next.delete(k)
     setParams(next, { replace: true, preventScrollReset: true })
   }

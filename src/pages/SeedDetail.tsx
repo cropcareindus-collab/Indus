@@ -59,14 +59,14 @@ function Detail({ slug }: { slug: string }) {
           <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14">
             <div className="min-w-0">
               <div className={`overflow-hidden rounded-[28px] bg-white shadow-[0_2px_4px_rgba(12,26,18,.05),0_30px_60px_-24px_rgba(12,26,18,.35)] ring-1 ring-ink/5 ${shot === 0 ? 'aspect-[6/5]' : 'aspect-[3/4]'}`}>
-                <SafeImg src={shots[shot]} alt={shot === 0 ? `${s.name} ${s.code} fruits` : `${s.name} ${s.code} INDAS seed sheet in Telugu`} loading="eager" className="h-full w-full object-cover object-top" />
+                <SafeImg src={shots[shot]} fallback={sheet} alt={shot === 0 ? `${s.name} ${s.code} fruits` : `${s.name} ${s.code} INDAS seed sheet in Telugu`} loading="eager" className="h-full w-full object-cover object-top" />
               </div>
               {shots.length > 1 && (
                 <div className="mt-4 flex gap-3" role="group" aria-label="Seed images">
                   {shots.map((src, i) => (
                     <button key={src} type="button" onClick={() => setShot(i)} aria-pressed={shot === i} aria-label={i === 0 ? 'Fruit photo' : 'Seed sheet'}
                       className={`h-20 w-20 overflow-hidden rounded-[14px] bg-white ring-2 transition ${shot === i ? 'ring-leaf-600' : 'ring-transparent opacity-70 hover:opacity-100'}`}>
-                      <SafeImg src={src} alt="" className="h-full w-full object-cover object-top" />
+                      <SafeImg src={src} fallback={sheet} alt="" className="h-full w-full object-cover object-top" />
                     </button>
                   ))}
                 </div>

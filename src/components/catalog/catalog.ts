@@ -25,7 +25,8 @@ export const groupCounts = () => {
   return c
 }
 
-export const groupFromSlug = (slug: string | null) => GROUP_ORDER.find(g => slugify(g) === slug) ?? null
+/** Accepts a slug (`water-soluble-fertilizers`) or a raw group name (`Water-Soluble Fertilizers`, used by home/footer links). */
+export const groupFromSlug = (slug: string | null) => (slug ? GROUP_ORDER.find(g => slugify(g) === slugify(slug)) : null) ?? null
 
 export const productImg = (p: Product) => p.imageUrl || p.sheetImageUrl || '/images/branding/indus/indus-emblem-transparent.png'
 
@@ -41,6 +42,6 @@ export const productPic = (p: Product, sizes = '(min-width: 1280px) 300px, (min-
 }
 /** WebP card image (375 wide) with the PNG as fallback. */
 export const cardPic = (p: Product) => {
-  const b = optBase(p.sheetImageUrl)
+  const b = /-card\.png$/.test(p.sheetImageUrl ?? '') ? optBase(p.sheetImageUrl) : null
   return b ? { src: `${b}.webp`, fallback: p.sheetImageUrl } : { src: p.sheetImageUrl, fallback: undefined }
 }
