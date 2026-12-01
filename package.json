@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/slim-data.mjs && node scripts/sitemap.mjs",
-    "build": "tsc -b && vite build",
+    "prebuild": "node scripts/slim-data.mjs && node scripts/sitemap.mjs && node scripts/og-images.mjs",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

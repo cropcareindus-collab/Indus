@@ -1,0 +1,15 @@
+{
+  "name": "Indus Crop Care",
+  "short_name": "Indus",
+  "description": "Crop protection, plant nutrition and INDAS F1 hybrid seeds from Indus Crop Care, Hyderabad.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#06281a",
+  "theme_color": "#1f6d42",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "any", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

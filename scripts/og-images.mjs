@@ -91,7 +91,9 @@ async function card({ out, eyebrow, title, sub, sub2, subjectFile, subjectBox, r
   const chip = await logoChip()
   layers.push({ input: chip.buf, left: LEFT, top: 52 })
   if (subjectFile && subjectBox) {
-    let img = sharp(subjectFile).resize({ width: subjectBox.w, height: subjectBox.h, fit: 'inside', kernel: 'lanczos3' })
+    const src = await sharp(subjectFile).metadata()
+    const k = Math.min(subjectBox.w / src.width, subjectBox.h / src.height, 1.3) // never blow a small packshot up past 1.3x
+    let img = sharp(subjectFile).resize({ width: Math.round(src.width * k), height: Math.round(src.height * k), fit: 'inside', kernel: 'lanczos3' })
     if (roundSubject) {
       const s = subjectBox.w
       img = sharp(subjectFile).resize(s, s, { fit: 'cover' })
@@ -115,13 +117,14 @@ async function card({ out, eyebrow, title, sub, sub2, subjectFile, subjectBox, r
 const packFile = p => {
   if (cutouts.has(p.slug)) return pub(`media/cutouts/${p.slug}.webp`)
   const m = (p.imageUrl || '').match(/\/images\/indus-products\/(.+)\.png$/)
+  if (p.imageUrl && existsSync(pub(p.imageUrl))) return pub(p.imageUrl) // full PNG is the sharpest source
   if (m && existsSync(pub(`media/opt/products/${m[1]}-600.webp`))) return pub(`media/opt/products/${m[1]}-600.webp`)
   return p.imageUrl && existsSync(pub(p.imageUrl)) ? pub(p.imageUrl) : pub('images/branding/indus/indus-emblem-transparent.png')
 }
 const vegKey = c => c.trim().toLowerCase().replace(/\s+/g, '-')
 
 const jobs = [
-  { out: 'home', eyebrow: 'Since 2009 · Hyderabad', title: 'Indus Crop Care', sub: 'Crop protection, plant nutrition and INDAS F1 hybrid seeds', sub2: { text: 'రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు', te: true }, subjectFile: pub('media/cutouts/indus-abola.webp'), subjectBox: { cx: 960, floor: 590, w: 330, h: 450 } },
+  { out: 'home', eyebrow: 'Since 2009 · Hyderabad', title: 'Indus Crop Care', sub: 'Crop protection, plant nutrition and INDAS F1 hybrid seeds', sub2: { text: 'ISO 9001:2015 certified · Telangana' }, subjectFile: pub('media/cutouts/indus-abola.webp'), subjectBox: { cx: 960, floor: 590, w: 330, h: 450 } },
   { out: 'products', eyebrow: '133 products', title: 'Crop Protection & Plant Nutrition', sub: 'Insecticides, herbicides, fungicides, fertilizers, bio products', subjectFile: pub('media/cutouts/indus-abola.webp'), subjectBox: { cx: 1000, floor: 590, w: 300, h: 420 } },
   { out: 'seeds', eyebrow: 'INDAS F1 hybrid seeds', title: 'Vegetable Seeds', sub: 'Bitter gourd, cucumber, okra, chilli, tomato, marigold', sub2: { text: 'హైబ్రిడ్ కూరగాయల విత్తనాలు', te: true }, subjectFile: pub('media/v2/veg/chilli.webp'), subjectBox: { cx: 960, floor: 520, w: 330, h: 330 }, roundSubject: true },
   { out: 'about', eyebrow: 'About us', title: 'Science For Sustainability', sub: 'ISO 9001:2015 certified agri-input company, Hyderabad, since 2009', subjectFile: pub('images/branding/indus/indus-emblem-transparent.png'), subjectBox: { cx: 980, floor: 500, w: 300, h: 300 } },

@@ -14,7 +14,7 @@ export { useCutoutsState }
 export function StudioPack({ p, cut, ready = true, eager = false, className = '', style, children }: {
   p: Product; cut?: string; ready?: boolean; eager?: boolean; className?: string; style?: CSSProperties; children?: ReactNode
 }) {
-  const alt = `${p.name}${p.formulation ? ` ${p.formulation}` : ''} pack`
+  const alt = `${p.name}${p.formulation ? ` ${p.formulation}` : ''} Indus Crop Care pack`
   const opt = productPic(p, '300px')
   return (
     <div className={`sp ${className}`} style={style}>

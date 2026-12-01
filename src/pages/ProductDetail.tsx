@@ -1,8 +1,10 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { AutoRail } from '../components/ui/AutoRail'
-import { products, groupOf, waLink, loadProductFull, type Product } from '../lib/data'
-import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
+import { products, groupOf, loadProductFull, type Product } from '../lib/data'
+import { useSeo, breadcrumbLd } from '../lib/seo'
+import { productTitle, productDescription, productAlt, productLd, ogFor, waEnquiry } from '../lib/seo-meta.mjs'
+import ShareButton from '../components/ui/ShareButton'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Arrow, Eyebrow, pad2 } from '../components/pages/kit'
 import { useCutoutsState, StageScene, StagePack, StudioPack } from '../components/catalog/StudioPack'
 import ProductCard from '../components/catalog/ProductCard'
@@ -29,25 +31,18 @@ function Detail({ slug }: { slug: string }) {
   const cut = cutMap[p.slug]
   const related = useMemo(() => products.filter(x => x.id !== p.id && groupOf(x.category) === g).slice(0, 8), [p.id, g])
   const idx = products.findIndex(x => x.id === p.id)
-  const enquiry = `Enquiry: ${p.name} (${p.code})`
+  const enquiry = `Hello Indus Crop Care, I want details of ${p.name} (${p.code})${p.formulation ? `, ${p.formulation}` : ''}.`
+  const waEnq = waEnquiry(enquiry, `/products/${p.slug}`)
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, { name: g, path: `/products?group=${slugify(g)}` }, { name: p.name, path: `/products/${p.slug}` }]
 
   useSeo({
-    title: `${p.name} (${p.formulation ?? p.category}) | ${p.code}`,
-    description: (p.shortDescription || `${p.name} by Indus Crop Care: ${p.formulation ?? ''} ${g}.`).slice(0, 158),
+    title: productTitle(p),
+    description: productDescription(p),
     path: `/products/${p.slug}`,
-    image: productImg(p),
-    jsonLd: [
-      {
-        '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code, mpn: p.code,
-        image: shots.map(absUrl), description: p.description || p.shortDescription, category: `${g} > ${p.category}`,
-        brand: { '@type': 'Brand', name: 'Indus Crop Care' },
-        manufacturer: { '@type': 'Organization', name: 'Indus Crop Care Pvt. Ltd.', url: SITE_URL },
-        url: `${SITE_URL}/products/${p.slug}`,
-        ...(p.formulation ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Technical composition', value: p.formulation }] } : {}),
-      },
-      breadcrumbLd(crumbs),
-    ],
+    image: ogFor(p.slug),
+    imageAlt: productAlt(p),
+    type: 'product',
+    jsonLd: [productLd(p, [ogFor(p.slug), ...shots]), breadcrumbLd(crumbs)],
   })
 
   const closeBtn = useRef<HTMLButtonElement>(null)
@@ -90,8 +85,9 @@ function Detail({ slug }: { slug: string }) {
         </ul>
       )}
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Pill href={waLink(enquiry)} external variant="gold"><WaIcon /> Enquire on WhatsApp</Pill>
+        <Pill href={waEnq} external variant="gold"><WaIcon /> Enquire on WhatsApp</Pill>
         <Pill href="tel:+918886069143" variant="ghost">Call +91 88860 69143</Pill>
+        <ShareButton title={`${p.name} (${p.code}) | Indus Crop Care`} text={`${p.name} (${p.code})${p.formulation ? `, ${p.formulation}` : ''} by Indus Crop Care`} path={`/products/${p.slug}`} />
         {shots.length > 1 && (
           <button type="button" onClick={() => openZoom(1)} className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-white/12 py-1.5 pl-1.5 pr-4 text-[14px] font-semibold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20">
             <span className="h-9 w-9 overflow-hidden rounded-full bg-white"><SafeImg {...cardPic(p)} alt="" className="h-full w-full object-cover" /></span>
@@ -107,7 +103,7 @@ function Detail({ slug }: { slug: string }) {
       <section className="relative isolate overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:rounded-b-[56px]">
         <div className="pointer-events-none relative h-[74svh] min-h-[540px] md:h-[92svh] md:min-h-[680px] md:max-h-[960px]">
           <div className="pointer-events-auto absolute inset-0 -z-20">
-            <StageScene mobilePack pack={ready && cut ? <StagePack key={p.slug} src={cut} alt={`${p.name} ${p.formulation ?? ''} pack`} drag /> : undefined} />
+            <StageScene mobilePack pack={ready && cut ? <StagePack key={p.slug} src={cut} alt={`${p.name} ${p.formulation ?? ''} Indus Crop Care pack`} drag /> : undefined} />
           </div>
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.62)_0%,rgba(8,30,18,.12)_22%,transparent_36%)]" />
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[22%] bg-[linear-gradient(180deg,transparent,rgba(6,40,26,.9))] md:hidden" />
@@ -165,7 +161,7 @@ function Detail({ slug }: { slug: string }) {
           </table>
           <div className="m-4 mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-leaf-900 p-5 text-white md:m-6">
             <p className="text-[15px] font-semibold">Need dosage or dealer details?</p>
-            <Pill href={waLink(enquiry)} external variant="gold"><WaIcon /> Ask our team</Pill>
+            <Pill href={waEnq} external variant="gold"><WaIcon /> Ask our team</Pill>
           </div>
         </Reveal>
       </section>
@@ -201,7 +197,7 @@ function Detail({ slug }: { slug: string }) {
             <span className="block truncate font-display text-[15px] font-extrabold text-ink">{p.name}</span>
             <span className="block truncate text-[12px] text-ink/60">{p.code}{p.formulation ? ` · ${p.formulation}` : ''}</span>
           </span>
-          <a href={waLink(enquiry)} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#137a3c] px-4 text-[14.5px] font-semibold text-white"><WaIcon /> Enquire</a>
+          <a href={waEnq} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#137a3c] px-4 text-[14.5px] font-semibold text-white"><WaIcon /> Enquire</a>
         </div>
       </div>
 

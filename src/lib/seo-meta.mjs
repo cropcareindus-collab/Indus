@@ -36,7 +36,7 @@ const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim()
 const cutWords = (s, max) => {
   if (s.length <= max) return s
   const t = s.slice(0, max + 1)
-  return t.slice(0, t.lastIndexOf(' ')).replace(/[,;:\-–(]+$/, '').trim()
+  return t.slice(0, t.lastIndexOf(' ')).trim().replace(/[\s,;:\-–(/&]+$/, '').trim()
 }
 /** First candidate within [min,max]; else the first under max padded; else trimmed. */
 const pickTitle = (cands, min = 50, max = 65) => {
@@ -61,16 +61,22 @@ export const productTitle = p => {
     `${p.name} ${f} ${k} | Indus Crop Care Hyderabad`,
     `${p.name} ${f} ${k} | Indus Crop Care`,
     `${p.name} ${f} | ${k} | Indus Crop Care`,
+    `${p.name} ${f} | Indus Crop Care Hyderabad`,
     `${p.name} ${f} | Indus Crop Care`,
     `${p.name} ${k} (${p.code}) | Indus Crop Care Hyderabad`,
     `${p.name} ${k} (${p.code}) | Indus Crop Care`,
+    `${p.name} ${k} | Indus Crop Care Hyderabad`,
+    `${p.name} ${k} | Indus Crop Care`,
     `${p.name} ${cutWords(f, 30)} | Indus Crop Care`,
   ])
 }
 export const productDescription = p => {
-  const k = kindOf(p.category).toLowerCase(), f = clean(p.formulation)
-  return fitDesc(`${p.name} (${p.code}) by Indus Crop Care, Hyderabad: ${f ? f + ' ' : ''}${k} for farmers in Telangana, Andhra Pradesh and South India.`,
-    ['Specifications and WhatsApp enquiry.', ...DESC_EXTRAS])
+  const f = clean(p.formulation)
+  const k = /fertili|insecticid|herbicid|fungicid|stimulant|regulator|nutrient/i.test(f) ? '' : ' ' + kindOf(p.category).toLowerCase()
+  const what = `${p.name} (${p.code}): ${f || p.category}${k} by Indus Crop Care, Hyderabad`
+  const base = [`${what}, for farmers in Telangana, Andhra Pradesh and South India.`, `${what}, for farmers in Telangana and Andhra Pradesh.`, `${what}, for Telangana farmers.`, `${what}.`]
+    .find(b => b.length <= 155) ?? `${p.name} (${p.code}) by Indus Crop Care, Hyderabad.`
+  return fitDesc(base, ['Specifications and WhatsApp enquiry.', ...DESC_EXTRAS])
 }
 export const productAlt = p => `${p.name} ${clean(p.formulation)} Indus Crop Care pack`.replace(/\s+/g, ' ')
 
@@ -83,10 +89,13 @@ export const seedTitle = s => pickTitle([
 export const seedDescription = s => {
   const te = s.categoryTelugu ? ` (${s.categoryTelugu})` : ''
   const lead = `INDAS ${s.code} ${s.name.toLowerCase().replace('f1 hybrid', 'F1 hybrid')}${te} seeds by Indus Crop Care, Hyderabad.`
-  const rest = clean(s.shortDescription).replace(/\.$/, '')
-  const room = 155 - lead.length - 1
-  const body = rest && room > 40 ? ' ' + cutWords(rest, room - 1).replace(/[,;:]$/, '') + '.' : ''
-  return fitDesc(lead + body, ['Telugu details.', 'Enquire on WhatsApp.', 'Dealers welcome.'])
+  // real facts only: harvest days + season from the seed record
+  const days = clean(s.daysToHarvest).replace(/\s*-\s*/g, '-').replace(/Days?/i, 'days')
+  const season = clean(s.cropSeason)
+  const facts = [days && `Harvest in ${days}`, season && `season ${season}`].filter(Boolean).join(', ')
+  const cands = [facts && `${lead} ${facts}.`, lead].filter(Boolean)
+  const base = cands.find(c => c.length <= 155) ?? lead
+  return fitDesc(base, ['Telugu details.', 'Enquire on WhatsApp.', 'Dealers welcome.', 'Since 2009.'])
 }
 export const seedAlt = s => `${s.name} ${s.code} INDAS seeds by Indus Crop Care`
 
@@ -98,7 +107,7 @@ export const PAGES = {
   },
   '/products': {
     title: 'Pesticides, Fungicides & Fertilizers | Indus Crop Care Hyderabad',
-    description: 'All 133 Indus Crop Care products: insecticides, herbicides, fungicides, water-soluble and organic fertilizers, micronutrients and bio stimulants. Hyderabad.',
+    description: 'All 133 Indus Crop Care products: insecticides, herbicides, fungicides, water-soluble and organic fertilizers, micronutrients, bio stimulants. Hyderabad.',
     alt: 'Indus Crop Care products: crop protection and plant nutrition packs',
   },
   '/seeds': {
@@ -108,12 +117,12 @@ export const PAGES = {
   },
   '/about': {
     title: 'About Indus Crop Care: Hyderabad Agri-Input Company Since 2009',
-    description: 'Indus Crop Care Pvt. Ltd., Hyderabad: ISO 9001:2015 certified agri-input company since 2009, making crop protection, plant nutrition, bio products and seeds.',
+    description: 'Indus Crop Care Pvt. Ltd., Hyderabad: ISO 9001:2015 certified agri-input company since 2009 for crop protection, plant nutrition, bio products and seeds.',
     alt: 'About Indus Crop Care, Hyderabad, since 2009',
   },
   '/gallery': {
     title: 'Field Trials, Farmer Meetings & Events | Indus Crop Care Gallery',
-    description: 'Real photos from Indus Crop Care field trials, farmer meetings, seminars, dealer network and corporate events across Telangana and Andhra Pradesh. See the work.',
+    description: 'Real photos of Indus Crop Care field trials, farmer meetings, seminars, dealer network and corporate events across Telangana and Andhra Pradesh.',
     alt: 'Indus Crop Care field trials and farmer meetings gallery',
   },
   '/contact': {

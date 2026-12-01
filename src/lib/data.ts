@@ -41,5 +41,6 @@ export const groupOf = (c: string) =>
   : /organic/i.test(c) ? 'Organic Fertilizers'
   : 'Micronutrients'
 
-export const waLink = (text: string) =>
-  `https://wa.me/918886069143?text=${encodeURIComponent(text)}`
+/** WhatsApp chat link; the site URL goes last, on its own line, so WhatsApp shows the link preview. */
+export const waLink = (text: string, path = '/') =>
+  `https://wa.me/918886069143?text=${encodeURIComponent(`${text}\n${path === '/' ? 'https://www.induscropcare.in/' : 'https://www.induscropcare.in' + path}`)}`

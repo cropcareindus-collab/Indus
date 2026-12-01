@@ -80,7 +80,7 @@ const add = r => routes.push(r)
 const pg = (path, extra) => ({ path, ...PAGES[path], image: ogFor(PAGE_OG[path]), imageAlt: PAGES[path].alt, ...extra })
 
 add(pg('/', {
-  ld: [itemListLd('Indus Crop Care product groups', GROUP_ORDER.map(g => ({ name: g, path: `/products?group=${slugify(g)}` })))],
+  ld: [],
   html: `${homeShell}${CSS}<div class="pr"><main class="pr-b"><h2>Crop protection, plant nutrition and INDAS F1 hybrid seeds</h2><p>Indus Crop Care Pvt. Ltd. is a Hyderabad, Telangana agri-input company (since 2009, ISO 9001:2015 certified): పురుగు మందులు, కలుపు మందులు, ఎరువులు and INDAS F1 hybrid vegetable seeds for farmers in Telangana, Andhra Pradesh, Karnataka, Maharashtra and Tamil Nadu.</p><h2>Product groups</h2>${groupLinks()}<h2>Featured products</h2>${list(products.filter(p => p.isFeatured).slice(0, 12).map(p => ({ name: `${p.name} (${p.code})`, path: `/products/${p.slug}`, note: p.formulation })))}<h2>INDAS F1 hybrid seeds</h2>${list(seeds.map(s => ({ name: `${s.name} ${s.code}`, path: `/seeds/${s.slug}`, note: s.categoryTelugu })))}<p><a href="/about">About us</a> · <a href="/gallery">Gallery</a> · <a href="/contact">Contact</a> · WhatsApp +91 88860 69143</p></main></div>`,
 }))
 add(pg('/products', {
@@ -116,7 +116,7 @@ for (const p of products) {
   const related = products.filter(x => x.id !== p.id && groupOf(x.category) === g).slice(0, 8)
   add({
     path, title: productTitle(p), description: productDescription(p), image: ogFor(p.slug), imageAlt: productAlt(p), type: 'product',
-    ld: [productLd(p, [ogFor(p.slug), img, p.sheetImageUrl].filter(Boolean)), breadcrumbLd(crumbs)],
+    ld: [productLd(p, [ogFor(p.slug), p.imageUrl || p.sheetImageUrl || '/images/branding/indus/indus-emblem-transparent.png', p.sheetImageUrl].filter((v, i, a) => v && a.indexOf(v) === i)), breadcrumbLd(crumbs)],
     html: page({
       crumbs, eyebrow: `<li>${e(g)}</li><li>${e(p.code)}</li>`, h1: p.name, sub: p.formulation, intro: p.shortDescription, img, imgAlt: productAlt(p),
       cta: { href: waEnquiry(`Hello Indus Crop Care, I want details of ${p.name} (${p.code})${p.formulation ? ', ' + p.formulation : ''}.`, path), label: 'Enquire on WhatsApp' },
@@ -141,8 +141,10 @@ for (const s of seeds) {
   })
 }
 
+// home-hero-only preloads (stage photos, hero pack, intro film) must not load on other routes
+const notHome = stripped.replace(/\s*<link rel="preload" as="image"[^>]*>/g, '').replace(/\s*<script>try\{if\(location\.pathname==='\/'[\s\S]*?<\/script>/, '')
 const write = (file, r) => {
-  const html = stripped.replace(/(<meta\s+name="viewport"[^>]*>)/, `$1${head(r)}`)
+  const html = (r.path === '/' ? stripped : notHome).replace(/(<meta\s+name="viewport"[^>]*>)/, `$1${head(r)}`)
   const i = html.indexOf('<div id="root">') + '<div id="root">'.length
   const j = html.lastIndexOf('</div>', html.lastIndexOf('</body>'))
   const out = html.slice(0, i) + r.html + html.slice(j)

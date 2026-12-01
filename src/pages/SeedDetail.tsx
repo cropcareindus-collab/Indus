@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { AutoRail } from '../components/ui/AutoRail'
-import { seeds, waLink, loadSeedFull, type Seed } from '../lib/data'
-import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
+import { seeds, loadSeedFull, type Seed } from '../lib/data'
+import { useSeo, breadcrumbLd } from '../lib/seo'
+import { seedTitle, seedDescription, seedAlt, seedLd, ogFor, waEnquiry } from '../lib/seo-meta.mjs'
+import ShareButton from '../components/ui/ShareButton'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Eyebrow, Arrow, pad2 } from '../components/pages/kit'
 import SeedCard, { seedStr, teluguName } from '../components/catalog/SeedCard'
 import { slugify, vegOf, cropScene } from '../components/catalog/catalog'
@@ -32,24 +34,21 @@ function Detail({ slug }: { slug: string }) {
   const same = seeds.filter(x => x.id !== s.id && x.category === s.category)
   const related = (same.length >= 2 ? same : [...same, ...seeds.filter(x => x.category !== s.category)]).slice(0, 4)
   const idx = seeds.findIndex(x => x.id === s.id)
-  const enquiry = `Enquiry: ${s.name} (${s.code})`
+  const enquiry = `Hello Indus Crop Care, I want details of INDAS ${s.code} ${s.name} seeds.`
+  const waEnq = waEnquiry(enquiry, `/seeds/${s.slug}`)
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Seeds', path: '/seeds' }, { name: s.category, path: `/seeds?crop=${slugify(s.category)}` }, { name: s.code, path: `/seeds/${s.slug}` }]
   const facts = [
     ['Season', seedStr(s, 'cropSeason')], ['Harvest', seedStr(s, 'daysToHarvest')], ['Fruit length', seedStr(s, 'fruitLength')], ['Average weight', seedStr(s, 'averageWeight')],
   ].filter((f): f is [string, string] => !!f[1])
 
   useSeo({
-    title: `INDAS ${s.code} ${s.name} Seeds`,
-    description: (s.shortDescription || `${s.name} ${s.code} from INDAS agri seeds by Indus Crop Care.`).slice(0, 158),
+    title: seedTitle(s),
+    description: seedDescription(s),
     path: `/seeds/${s.slug}`,
-    image: s.imageUrl,
-    jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Product', name: `${s.name} ${s.code}`, sku: s.code, image: shots.map(absUrl),
-        description: s.description || s.shortDescription, category: `Vegetable seeds > ${s.category}`,
-        brand: { '@type': 'Brand', name: 'INDAS agri seeds' },
-        manufacturer: { '@type': 'Organization', name: 'Indus Crop Care Pvt. Ltd.', url: SITE_URL }, url: `${SITE_URL}/seeds/${s.slug}` },
-      breadcrumbLd(crumbs),
-    ],
+    image: ogFor(s.slug),
+    imageAlt: seedAlt(s),
+    type: 'product',
+    jsonLd: [seedLd(s, [ogFor(s.slug), ...shots, s.imageUrl].filter((v, i, a): v is string => !!v && a.indexOf(v) === i)), breadcrumbLd(crumbs)],
   })
 
   return (
@@ -95,8 +94,9 @@ function Detail({ slug }: { slug: string }) {
                 </ul>
               )}
               <div className="mt-7 flex flex-wrap gap-3">
-                <Pill href={waLink(enquiry)} external variant="gold"><WaIcon /> Enquire on WhatsApp</Pill>
+                <Pill href={waEnq} external variant="gold"><WaIcon /> Enquire on WhatsApp</Pill>
                 <Pill href="tel:+918886069143" variant="ghost">Call +91 88860 69143</Pill>
+                <ShareButton title={`INDAS ${s.code} ${s.name} | Indus Crop Care`} text={`INDAS ${s.code} ${s.name} seeds${s.categoryTelugu ? ` (${s.categoryTelugu})` : ''} by Indus Crop Care`} path={`/seeds/${s.slug}`} />
               </div>
             </div>
           </div>
