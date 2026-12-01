@@ -1,0 +1,1594 @@
+[
+ {
+  "id": "ias-405-bitter-gourd",
+  "name": "F1 Hybrid Bitter Gourd",
+  "code": "IAS 405",
+  "slug": "f1-hybrid-bitter-gourd-ias-405",
+  "category": "Bitter Gourd",
+  "categoryTelugu": "కాకరకాయ",
+  "shortDescription": "High-yielding F1 hybrid bitter gourd featuring medium-length (10-12 cm), fresh green fruits with thick ridges and prolific yellow flowering.",
+  "description": "INDAS IAS 405 is an elite F1 Hybrid Bitter Gourd vine developed for superior vigor, extensive branching (5-6 primary branches), and uniform fruit development. Fruits are fresh green, 10-12 cm in length, weighing 110-140 grams with thick ribbed ridges that provide outstanding post-harvest shelf life and premium market acceptance.",
+  "teluguDescription": "పాకేది మరియు ప్రాకేది రకం తీగ, 3-4 మీటర్ల పొడవు, 5-6 కొమ్మలు. పసుపు రంగు పువ్వులు, ఆకుపచ్చ రంగు మధ్యస్థ పొడవు (10-12 సెం.మీ) కాయలు. సగటు బరువు 110-140 గ్రాములు. మందపాటి గోడ/పొరతో రవాణాకు అనుకూలం. విత్తనాలు నాటిన 50-55 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Vigorous climbing vine habit reaching 3-4 meters",
+   "High number of primary branches (5-6 branches)",
+   "Fresh green attractive cylindrical fruits (10-12 cm)",
+   "Fruit weight: 110-140 grams with uniform size",
+   "Thick ribbed skin rind for superior shelf life",
+   "Early harvest: 50-55 days after sowing",
+   "Scientifically tested for enhanced disease tolerance"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Annual Climbing Vine (3-4 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "వార్షిక మూలిక, పాకేది మరియు ప్రాకేది (3-4 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Slender, 5-angled with longitudinal stripes",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "సన్ననిది, 5 కోణాలు కలిగి, నిలువుగా చారలు ఉన్నది"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "5 - 6 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "5 - 6 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, vibrant green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది, ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Yellow, unisexual flowering",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "పసుపు రంగు మరియు ఏకలింగాశ్రయి"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Lush Fresh Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ఆకుపచ్చ"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "10 - 12 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "10 - 12 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "3 - 4 cm (Medium thick)",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "మధ్యస్థ మందం (3-4 సెంటీమీటర్లు)"
+   },
+   {
+    "label": "Average Fruit Weight",
+    "value": "110 - 140 grams",
+    "labelTelugu": "సగటు బరువు",
+    "valueTelugu": "110 - 140 గ్రాములు"
+   },
+   {
+    "label": "Rind / Skin",
+    "value": "Thick protective wall / ribbed rind",
+    "labelTelugu": "తొక్క మందం",
+    "valueTelugu": "మందపాటి గోడ / పొర"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "50 - 55 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 50-55 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-405.jpg",
+  "sheetImageUrl": "/images/products/ias-405-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 1,
+  "cropSeason": "Year Round / Kharif & Rabi",
+  "daysToHarvest": "50 - 55 Days",
+  "fruitLength": "10 - 12 cm",
+  "averageWeight": "110 - 140 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-404-bitter-gourd",
+  "name": "F1 Hybrid Bitter Gourd",
+  "code": "IAS 404",
+  "slug": "f1-hybrid-bitter-gourd-ias-404",
+  "category": "Bitter Gourd",
+  "categoryTelugu": "కాకరకాయ",
+  "shortDescription": "Long, deep-green premium F1 hybrid bitter gourd (16-22 cm) with prominent spines, high continuous bearing, and exceptional market price.",
+  "description": "INDAS IAS 404 is an outstanding long-fruited F1 Hybrid Bitter Gourd vine. Featuring deep green, straight, heavily spined fruits measuring 16-22 cm, it delivers high yield potential and market preference for commercial growers seeking premium grade produce with robust transport durability.",
+  "teluguDescription": "పాకేది మరియు ప్రాకేది రకం తీగ, 3-4 మీటర్ల పొడవు, 5-6 కొమ్మలు. ముదురు ఆకుపచ్చ రంగు పొడవైన (16-22 సెం.మీ) కాయలు. సగటు బరువు 110-140 గ్రాములు. మందపాటి గోడ/పొర, విత్తనాలు నాటిన 50-55 రోజుల తర్వాత కోతకు వస్తుంది.",
+  "features": [
+   "Sturdy climbing vine habit (3-4 meters)",
+   "Deep green elongated fruits with sharp uniform ridges (16-22 cm)",
+   "High female-to-male flower ratio ensuring consistent set",
+   "Average fruit weight: 110-140 grams",
+   "Thick pulp wall offering prolonged freshness during transport",
+   "Harvest readiness: 50-55 days after sowing",
+   "Exceptional field disease resistance profile"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Annual Climbing Vine (3-4 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "వార్షిక మూలిక, పాకేది మరియు ప్రాకేది (3-4 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Slender, 5-angled with longitudinal stripes",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "సన్ననిది, 5 కోణాలు కలిగి, నిలువుగా చారలు ఉన్నది"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "5 - 6 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "5 - 6 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, dark green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది, ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Yellow, unisexual flowers",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "పసుపు రంగు మరియు ఏకలింగాశ్రయి"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Deep Dark Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ముదురు ఆకుపచ్చ"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "16 - 22 cm (Long variety)",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "16 - 22 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "3 - 4 cm (Medium thick)",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "మధ్యస్థ మందం (3-4 సెంటీమీటర్లు)"
+   },
+   {
+    "label": "Average Fruit Weight",
+    "value": "110 - 140 grams",
+    "labelTelugu": "సగటు బరువు",
+    "valueTelugu": "110 - 140 గ్రాములు"
+   },
+   {
+    "label": "Rind / Skin",
+    "value": "Thick protective wall / ribbed ridges",
+    "labelTelugu": "తొక్క మందం",
+    "valueTelugu": "మందపాటి గోడ / పొర"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "50 - 55 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 50-55 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-404.jpg",
+  "sheetImageUrl": "/images/products/ias-404-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 2,
+  "cropSeason": "Year Round / Kharif & Summer",
+  "daysToHarvest": "50 - 55 Days",
+  "fruitLength": "16 - 22 cm",
+  "averageWeight": "110 - 140 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-503-cucumber",
+  "name": "F1 Hybrid Cucumber",
+  "code": "IAS 503",
+  "slug": "f1-hybrid-cucumber-ias-503",
+  "category": "Cucumber",
+  "categoryTelugu": "దోసకాయ / కీరదోస",
+  "shortDescription": "Uniform cylindrical fresh green hybrid cucumber (20-22 cm) with non-hairy angular stem, early maturity (40-45 days), and crisp flesh.",
+  "description": "INDAS IAS 503 is an early maturing F1 Hybrid Cucumber variety bred for heavy early flushes and uniform fruit grading. Plants grow to 1.6-2 meters with smooth angular stems and heart-shaped foliage. Fruits are cylindrical, 20-22 cm long with 12-15 cm girth, delivering crisp eating quality and fast turnaround for commercial farmers.",
+  "teluguDescription": "మధ్యస్థ తీగ రకం, 1.6 - 2 మీటర్ల పొడవు, 3-5 కొమ్మలు, కాండంపై నూగు ఉండదు. హృదయాకారం (గుండె ఆకారం) ఆకులు. స్తూపాకారం (సిలిండర్ ఆకారం) ఆకుపచ్చ కాయలు, పొడవు 20-22 సెం.మీ, వ్యాసం 12-15 సెం.మీ, బరువు 110-140 గ్రాములు. త్వరగా 40-45 రోజులలో కోతకు వస్తుంది.",
+  "features": [
+   "Medium vine habit reaching 1.6 - 2 meters",
+   "Smooth angular stem free of spines/hairs (నూగు ఉండదు)",
+   "3 - 5 active lateral branches for concentrated flowering",
+   "Straight cylindrical fruits (20-22 cm) with fresh green hue",
+   "Girth 12-15 cm with tender core and firm pulp",
+   "Rapid maturity: Ready to harvest in 40-45 days",
+   "High consumer preference for salads and commercial wholesale"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Annual Medium Vine (1.6 - 2 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "వార్షిక తీగ రకం, మధ్యస్థ తీగ (1.6 - 2 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Angular stem without hair/prickles",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "కోణాలు కలిగిన కాండం, నూగు: ఉండదు"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "3 - 5 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "3 - 5 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Cordate (Heart-shaped), lush green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "హృదయాకారం (గుండె ఆకారం), ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Yellow, unisexual flowering",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "పసుపు రంగు మరియు ఏకలింగాశ్రయి"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Fresh Light Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ఆకుపచ్చ"
+   },
+   {
+    "label": "Fruit Shape",
+    "value": "Cylindrical (Smooth round contour)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "స్తూపాకారం (సిలిండర్ ఆకారం)"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "20 - 22 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "20 - 22 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Girth / Diameter",
+    "value": "12 - 15 cm girth",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "12 - 15 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Average Fruit Weight",
+    "value": "110 - 140 grams",
+    "labelTelugu": "సగటు బరువు",
+    "valueTelugu": "110 - 140 గ్రాములు"
+   },
+   {
+    "label": "Rind / Skin",
+    "value": "Thick, crisp protective wall",
+    "labelTelugu": "తొక్క మందం",
+    "valueTelugu": "మందపాటి పొర / గోడ"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "40 - 45 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 40-45 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-503.jpg",
+  "sheetImageUrl": "/images/products/ias-503-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 3,
+  "cropSeason": "Kharif, Rabi & Summer",
+  "daysToHarvest": "40 - 45 Days",
+  "fruitLength": "20 - 22 cm",
+  "averageWeight": "110 - 140 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-504-cucumber",
+  "name": "F1 Hybrid Cucumber",
+  "code": "IAS 504",
+  "slug": "f1-hybrid-cucumber-ias-504",
+  "category": "Cucumber",
+  "categoryTelugu": "దోసకాయ / కీరదోస",
+  "shortDescription": "Deep dark-green cylindrical hybrid cucumber (20-22 cm) engineered for intense color retention, high heat resilience, and high yield.",
+  "description": "INDAS IAS 504 is a dark-green F1 Hybrid Cucumber variety that stands out for its rich deep-green skin and exceptional disease resilience. The plant maintains strong vigor (1.6-2 meters) with 3-5 branches. Cylindrical 20-22 cm fruits maintain their deep color and freshness longer in transport and retail counters.",
+  "teluguDescription": "మధ్యస్థ తీగ రకం, 1.6 - 2 మీటర్ల పొడవు, 3-5 కొమ్మలు, కాండంపై నూగు ఉండదు. హృదయాకారం ఆకులు. ముదురు ఆకుపచ్చ రంగు స్తూపాకారం కాయలు, పొడవు 20-22 సెం.మీ, వ్యాసం 12-15 సెం.మీ, బరువు 110-140 గ్రాములు. త్వరగా 40-45 రోజులలో కోతకు సిద్ధం.",
+  "features": [
+   "Robust medium vine habit reaching 1.6 - 2 meters",
+   "Smooth angular stem free of fuzz (నూగు ఉండదు)",
+   "3 - 5 vigorous productive branches",
+   "Deep dark green cylindrical uniform fruits (20-22 cm)",
+   "Firm flesh with tight seed cavity and crisp bite",
+   "Ultra-fast harvest start in 40-45 days after sowing",
+   "Superior shelf appeal with high market premium"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Annual Medium Vine (1.6 - 2 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "వార్షిక తీగ రకం, మధ్యస్థ తీగ (1.6 - 2 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Angular stem without hair/prickles",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "కోణాలు కలిగిన కాండం, నూగు: ఉండదు"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "3 - 5 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "3 - 5 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Cordate (Heart-shaped), dark green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "హృదయాకారం (గుండె ఆకారం), ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Yellow, unisexual flowering",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "పసుపు రంగు మరియు ఏకలింగాశ్రయి"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Deep Dark Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ముదురు ఆకుపచ్చ"
+   },
+   {
+    "label": "Fruit Shape",
+    "value": "Cylindrical (Uniform diameter)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "స్తూపాకారం (సిలిండర్ ఆకారం)"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "20 - 22 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "20 - 22 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Girth / Diameter",
+    "value": "12 - 15 cm girth",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "12 - 15 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Average Fruit Weight",
+    "value": "110 - 140 grams",
+    "labelTelugu": "సగటు బరువు",
+    "valueTelugu": "110 - 140 గ్రాములు"
+   },
+   {
+    "label": "Rind / Skin",
+    "value": "Thick, firm protective wall",
+    "labelTelugu": "తొక్క మందం",
+    "valueTelugu": "మందపాటి పొర / గోడ"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "40 - 45 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 40-45 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-504.jpg",
+  "sheetImageUrl": "/images/products/ias-504-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 4,
+  "cropSeason": "Kharif, Rabi & Summer",
+  "daysToHarvest": "40 - 45 Days",
+  "fruitLength": "20 - 22 cm",
+  "averageWeight": "110 - 140 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-701-okra",
+  "name": "F1 Hybrid Okra",
+  "code": "IAS 701",
+  "slug": "f1-hybrid-okra-ias-701",
+  "category": "Okra",
+  "categoryTelugu": "బెండకాయ",
+  "shortDescription": "High-yielding indeterminate hybrid okra (1.2-1.5m) with attractive yellow flowers, tender 5-ridged medium-green pods (12-14 cm), and fast 45-47 day maturity.",
+  "description": "INDAS IAS 701 is an outstanding F1 Hybrid Okra variety featuring an indeterminate growth habit with medium plant height (1.2 - 1.5 meters) and 2-3 sturdy branches. Foliage is palm-shaped (palmate lobes) in vibrant green. It produces attractive yellow flowers with bisexual blooms, yielding tender, medium-green, 5-ridged slender pods measuring 12-14 cm with 1.5-2 cm girth. Highly suitable for commercial markets with high consumer appeal and early harvest readiness in 45-47 days.",
+  "teluguDescription": "మొక్క స్వభావం: ఇండెటర్మినేట్, మధ్యస్థ ఎత్తు (1.2 - 1.5 మీటర్ల పొడవు), గుండ్రని కాండం, 2-3 కొమ్మలు. ఆకులు: అరచేతి ఆకారాన్ని పోలి ఉన్న తమ్మెలు (ఆకుపచ్చ). పువ్వులు: ద్విలింగ పుష్పాలు, ఆకర్షణీయమైన పసుపు రేకులు. కాయలు: మధ్యస్థ ఆకుపచ్చ, 5 గీతలు/అంచులు కలిగి మధ్యస్థ సన్నగా ఉంటుంది, పొడవు 12-14 సెం.మీ, వ్యాసం 1.5-2 సెం.మీ. విత్తనాలు నాటిన 45-47 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Indeterminate growth habit with medium plant height (1.2 - 1.5 meters)",
+   "2 - 3 sturdy productive primary branches with round stems",
+   "Attractive palmate foliage and showy yellow bisexual blooms",
+   "Slender 5-ridged uniform pods (12 - 14 cm) with medium green hue",
+   "Pod girth: 1.5 - 2 cm with tender, low-fiber interior",
+   "Fast harvest turnaround: 45 - 47 days after sowing",
+   "High field resilience and continuous fruiting flushes"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Indeterminate, Medium Height (1.2 - 1.5 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "ఇండెటర్మినేట్, మధ్యస్థ ఎత్తు (1.2 - 1.5 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Round, sturdy stem",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "గుండ్రంగా ఉంటుంది"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "2 - 3 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "2 - 3 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Palmate lobes, green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అరచేతి ఆకారాన్ని పోలి ఉన్న తమ్మెలు, ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Bisexual blooms with attractive yellow petals",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "ద్విలింగ పుష్పాలు, ఆకర్షణీయమైన పసుపు రేకులు"
+   },
+   {
+    "label": "Pod Color",
+    "value": "Medium Vibrant Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "మధ్యస్థ ఆకుపచ్చ"
+   },
+   {
+    "label": "Pod Shape & Ridges",
+    "value": "5-ridged, medium slender",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "5 గీతలు / అంచులు కలిగి, మధ్యస్థ సన్నగా"
+   },
+   {
+    "label": "Pod Length",
+    "value": "12 - 14 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "12 - 14 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pod Girth / Diameter",
+    "value": "1.5 - 2 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.5 - 2 సెంటీమీటర్లు"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "45 - 47 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 45 - 47 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-701.jpg",
+  "sheetImageUrl": "/images/products/ias-701-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 5,
+  "cropSeason": "Kharif, Rabi & Summer",
+  "daysToHarvest": "45 - 47 Days",
+  "fruitLength": "12 - 14 cm",
+  "averageWeight": "18 - 22 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-603-chilli",
+  "name": "F1 Hybrid Chilli",
+  "code": "IAS 603",
+  "slug": "f1-hybrid-chilli-ias-603",
+  "category": "Chilli",
+  "categoryTelugu": "మిరపకాయ",
+  "shortDescription": "Semi-erect vigorous hybrid chilli (90-96 cm) producing thick-walled, heavily wrinkled deep red fruits (12-14 cm) with excellent dry yield.",
+  "description": "INDAS IAS 603 is a premium F1 Hybrid Chilli variety with semi-erect, strong architecture (90 - 96 cm) and angular stems. Foliage is ovate and smooth green. It delivers high yields of thick-walled, deeply wrinkled fruits measuring 12-14 cm with 1-1.2 cm diameter. The pods transition to an intense deep red color with exceptional pungency and gloss, making them highly prized for fresh vegetable markets and premium dry chilli trade. Harvest commences in 60-65 days.",
+  "teluguDescription": "మొక్క స్వభావం: సెమీ ఎరెక్ట్ మరియు బలంగా ఉంటుంది, పొడవు: 90-96 సెం.మీ, కాండం: కోణాలు కలిగిన కాండం. ఆకులు: అండాకారం, నునుపైనది (ఆకుపచ్చ). కాయలు: ముదురు ఎరుపు రంగు, మందంగా, ముడతలు కలిగి ఉంటుంది, పొడవు: 12-14 సెం.మీ, వ్యాసం: 1-1.2 సెం.మీ. విత్తనాలు నాటిన 60-65 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Semi-erect, vigorous plant habit reaching 90 - 96 cm height",
+   "Angular stem with strong branching and heavy canopy support",
+   "Smooth ovate green leaves with high foliar resilience",
+   "Deep red, glossy, thick-walled wrinkled pods (12 - 14 cm)",
+   "Pod diameter: 1 - 1.2 cm with high dry weight recovery",
+   "Harvest readiness: 60 - 65 days after sowing",
+   "Dual-purpose: Outstanding for both fresh green and dry red chilli markets"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Semi-Erect and strong (90 - 96 cm)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "సెమీ ఎరెక్ట్ మరియు బలంగా ఉంటుంది (90-96 సెం.మీ)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Angular stem with strong branching",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "కోణాలు కలిగిన కాండం (Angular Stem)"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, vibrant green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది (Ovate Smooth, Green)"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Deep Lustrous Red (ముదురు ఎరుపు)",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ముదురు ఎరుపు (Deep Red)"
+   },
+   {
+    "label": "Fruit Surface / Texture",
+    "value": "Thick-skinned, wrinkled rind (మందంగా, ముడతలు)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "మందంగా, ముడతలు కలిగి ఉంటుంది (Thick Wrinkled)"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "12 - 14 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "12 - 14 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "1.0 - 1.2 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.0 - 1.2 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pungency Level",
+    "value": "High to Medium Pungency",
+    "labelTelugu": "కారం (Pungency)",
+    "valueTelugu": "మధ్యస్థం నుండి ఘాటైన కారం"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "60 - 65 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 60 - 65 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-603.jpg",
+  "sheetImageUrl": "/images/products/ias-603-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 6,
+  "cropSeason": "Kharif & Rabi",
+  "daysToHarvest": "60 - 65 Days",
+  "fruitLength": "12 - 14 cm",
+  "averageWeight": "10 - 14 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-604-chilli",
+  "name": "F1 Hybrid Chilli",
+  "code": "IAS 604",
+  "slug": "f1-hybrid-chilli-ias-604",
+  "category": "Chilli",
+  "categoryTelugu": "మిరపకాయ",
+  "shortDescription": "Long-pod hybrid chilli (15-16 cm) with sturdy 90-96 cm architecture, thick wrinkled deep-red skin, balanced medium pungency, and high commercial yield.",
+  "description": "INDAS IAS 604 is a robust F1 Hybrid Chilli variety recognized for its longer pod size (15-16 cm) and superior commercial weight. Plants are sturdy, reaching 90-96 cm with an angular stem and smooth ovate leaves. The fruits turn from deep green to deep red, featuring thick wrinkled skin and 1.3-1.5 cm diameter with well-balanced medium pungency. Highly tolerant to biotic stresses and designed for extended harvest windows starting at 60-65 days.",
+  "teluguDescription": "మొక్క స్వభావం: బలంగా మరియు దృఢంగా ఉంటుంది, పొడవు: 90-96 సెం.మీ, కాండం: కోణాలు కలిగిన కాండం. ఆకులు: అండాకారం, నునుపైనది (ఆకుపచ్చ). కాయలు: ముదురు ఆకుపచ్చ / ముదురు ఎరుపు, మందంగా, ముడతలు కలిగి ఉంటుంది, పొడవు: 15-16 సెం.మీ, వ్యాసం: 1.3 - 1.5 సెం.మీ, కారం: మధ్యస్థంగా ఉంటుంది. విత్తనాలు నాటిన 60-65 రోజుల తర్వాత కోతకు వస్తుంది.",
+  "features": [
+   "Strong and sturdy plant architecture (90 - 96 cm)",
+   "Angular stem with superior wind and load resistance",
+   "Long, premium fruits measuring 15 - 16 cm",
+   "Girth: 1.3 - 1.5 cm with thick, wrinkled protective pericarp",
+   "Balanced medium pungency (మధ్యస్థ కారం) suited for national markets",
+   "Deep red dry pod color retention with high capsaicin quality",
+   "Harvest commences 60 - 65 days after sowing"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Strong and Sturdy (90 - 96 cm)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "బలంగా మరియు దృఢంగా ఉంటుంది (90-96 సెం.మీ)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Angular stem with strong branching",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "కోణాలు కలిగిన కాండం (Angular Stem)"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, vibrant green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది (Ovate Smooth)"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Dark Green to Deep Red (ముదురు ఎరుపు)",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ముదురు ఆకుపచ్చ / ముదురు ఎరుపు"
+   },
+   {
+    "label": "Fruit Texture",
+    "value": "Thick skin with heavy wrinkling (మందంగా, ముడతలు)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "మందంగా, ముడతలు కలిగి ఉంటుంది (Thick Wrinkled)"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "15 - 16 cm (Long variety)",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "15 - 16 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "1.3 - 1.5 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.3 - 1.5 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pungency Level",
+    "value": "Medium Pungency (మధ్యస్థంగా ఉంటుంది)",
+    "labelTelugu": "కారం (Pungency)",
+    "valueTelugu": "మధ్యస్థంగా ఉంటుంది (Medium Pungency)"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "60 - 65 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 60 - 65 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-604.jpg",
+  "sheetImageUrl": "/images/products/ias-604-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 7,
+  "cropSeason": "Kharif & Rabi",
+  "daysToHarvest": "60 - 65 Days",
+  "fruitLength": "15 - 16 cm",
+  "averageWeight": "14 - 18 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-406-bitter-gourd",
+  "name": "F1 Hybrid Bitter Gourd",
+  "code": "IAS 406",
+  "slug": "f1-hybrid-bitter-gourd-ias-406",
+  "category": "Bitter Gourd",
+  "categoryTelugu": "కాకరకాయ",
+  "shortDescription": "High-yielding compact/short hybrid bitter gourd (5-8 cm) with dark green spines, thick pericarp wall (110-140g), and rapid commercial continuous harvest.",
+  "description": "INDAS IAS 406 is an annual climbing and trailing F1 Hybrid Bitter Gourd vine (3-4 meters) with 5-6 vigorous primary branches and longitudinal 5-angled striped stems. It is specially bred for compact/short fruit preferences (5-8 cm in length, 3-4 cm girth) weighing 110-140 grams. With thick, protective pericarp walls and uniform spininess, it provides outstanding shelf life, minimal transport transit loss, and fast maturity starting 50-55 days from sowing.",
+  "teluguDescription": "వార్షిక మూలిక, పాకేది మరియు ప్రాకేది రకం తీగ, 3-4 మీటర్ల పొడవు, 5-6 కొమ్మలు, సన్నని 5 కోణాలు కలిగిన నిలువు చారల కాండం. పసుపు రంగు పువ్వులు, ఆకుపచ్చ రంగు పొట్టిగా/చిన్నగా ఉండే కాయలు (5-8 సెం.మీ పొడవు, 3-4 సెం.మీ వ్యాసం). సగటు బరువు 110-140 గ్రాములు, మందపాటి గోడ/పొర. విత్తనాలు నాటిన 50-55 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Annual vigorous climbing and trailing vine (3 - 4 meters)",
+   "5 - 6 active primary branches for prolific node-to-node flowering",
+   "Distinct compact / short fruit size (5 - 8 cm) with intense green color",
+   "Fruit girth: 3 - 4 cm with uniform spines and thick protective rind",
+   "Average fruit weight: 110 - 140 grams",
+   "Exceptional transit durability due to thick inner wall structure",
+   "First harvest: 50 - 55 days after sowing"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Annual Climbing Vine (3-4 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "వార్షిక మూలిక, పాకేది మరియు ప్రాకేది (3-4 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Slender, 5-angled with longitudinal stripes",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "సన్ననిది, 5 కోణాలు కలిగి, నిలువుగా చారలు ఉన్నది"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "5 - 6 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "5 - 6 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, vibrant green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది, ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Yellow, unisexual flowers",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "పసుపు రంగు మరియు ఏకలింగాశ్రయి"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Vibrant Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ఆకుపచ్చ"
+   },
+   {
+    "label": "Fruit Shape",
+    "value": "Short / Compact with dense spines (పొట్టిగా / చిన్నగా)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "పొట్టిగా/చిన్నగా ఉంటుంది"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "5 - 8 cm (Compact variety)",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "5 - 8 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "3 - 4 cm (Medium thick)",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "మధ్యస్థ మందం (3-4 సెంటీమీటర్లు)"
+   },
+   {
+    "label": "Average Fruit Weight",
+    "value": "110 - 140 grams",
+    "labelTelugu": "సగటు బరువు",
+    "valueTelugu": "110 - 140 గ్రాములు"
+   },
+   {
+    "label": "Rind / Skin",
+    "value": "Thick protective wall / durable rind",
+    "labelTelugu": "తొక్క మందం",
+    "valueTelugu": "మందపాటి గోడ / పొర"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "50 - 55 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 50-55 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-406.jpg",
+  "sheetImageUrl": "/images/products/ias-406-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 8,
+  "cropSeason": "Year Round / Kharif & Summer",
+  "daysToHarvest": "50 - 55 Days",
+  "fruitLength": "5 - 8 cm",
+  "averageWeight": "110 - 140 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-611-chilli",
+  "name": "F1 Hybrid Chilli",
+  "code": "IAS 611",
+  "slug": "f1-hybrid-chilli-ias-611",
+  "category": "Chilli",
+  "categoryTelugu": "మిరపకాయ",
+  "shortDescription": "High-pungency hybrid chilli (15-16 cm) on sturdy 90-96 cm plants with deep red, thick wrinkled pods, high dry weight, and heavy fruit bearing.",
+  "description": "INDAS IAS 611 is a premier high-yielding F1 Hybrid Chilli bred for sturdy plant architecture (90 - 96 cm) and heavy continuous pod sets. Fruits are long (15-16 cm) and 1.3-1.5 cm in diameter with a characteristic thick wrinkled skin. They ripen to a uniform, deep rich red that commands top tier pricing in both fresh retail and commercial spice processing. Pods have balanced medium pungency and are ready for primary harvest in 60-65 days.",
+  "teluguDescription": "మొక్క స్వభావం: బలంగా మరియు దృఢంగా ఉంటుంది, పొడవు: 90-96 సెం.మీ, కాండం: కోణాలు కలిగిన కాండం. ఆకులు: అండాకారం, నునుపైనది (ఆకుపచ్చ). కాయలు: ముదురు ఎరుపు రంగు, మందంగా, ముడతలు కలిగి ఉంటుంది, పొడవు: 15-16 సెం.మీ, వ్యాసం: 1.3 - 1.5 సెం.మీ, కారం: మధ్యస్థంగా ఉంటుంది. విత్తనాలు నాటిన 60-65 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Sturdy, strong plant growth reaching 90 - 96 cm height",
+   "Angular stem with strong internodes supporting heavy fruit load",
+   "Long, attractive fruits measuring 15 - 16 cm",
+   "Fruit girth: 1.3 - 1.5 cm with dense, thick wrinkled skin",
+   "Lustrous deep red color with superior dry chilli market recovery",
+   "Balanced medium pungency (కారం: మధ్యస్థంగా ఉంటుంది)",
+   "Harvest window: 60 - 65 days after sowing"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Strong and Sturdy (90 - 96 cm)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "బలంగా మరియు దృఢంగా ఉంటుంది (90-96 సెం.మీ)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Angular stem with high branch strength",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "కోణాలు కలిగిన కాండం (Angular Stem)"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, dark green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది (Ovate Smooth)"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Deep Red (ముదురు ఎరుపు)",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ముదురు ఎరుపు (Deep Red)"
+   },
+   {
+    "label": "Fruit Texture",
+    "value": "Thick wrinkled pericarp (మందంగా, ముడతలు)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "మందంగా, ముడతలు కలిగి ఉంటుంది (Thick Wrinkled)"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "15 - 16 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "15 - 16 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "1.3 - 1.5 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.3 - 1.5 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pungency Level",
+    "value": "Medium Pungency (మధ్యస్థంగా ఉంటుంది)",
+    "labelTelugu": "కారం (Pungency)",
+    "valueTelugu": "మధ్యస్థంగా ఉంటుంది (Medium Pungency)"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "60 - 65 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 60 - 65 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-611.jpg",
+  "sheetImageUrl": "/images/products/ias-611-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 9,
+  "cropSeason": "Kharif & Rabi",
+  "daysToHarvest": "60 - 65 Days",
+  "fruitLength": "15 - 16 cm",
+  "averageWeight": "14 - 18 g",
+  "createdAt": "2026-10-13T08:00:00Z",
+  "updatedAt": "2026-10-13T08:00:00Z"
+ },
+ {
+  "id": "ias-703-okra",
+  "name": "F1 Hybrid Okra",
+  "code": "IAS 703",
+  "slug": "f1-hybrid-okra-ias-703",
+  "category": "Okra",
+  "categoryTelugu": "బెండకాయ",
+  "shortDescription": "Indeterminate dwarf hybrid okra (1.2-1.5m) with short internodal distance, vibrant yellow flowers, and slender 5-ridged pods (13-15 cm).",
+  "description": "INDAS IAS 703 is an indeterminate dwarf/short F1 Hybrid Okra variety featuring tight internodal distance, round stems, and 2-3 sturdy branches. Plants reach 1.2-1.5 meters with palm-shaped lobes and bisexual flowers with showy yellow petals. It yields medium-green, 5-ridged slender pods measuring 13-15 cm with 1.5-2 cm girth. Rapid harvest in 45-47 days with concentrated early flushes and high commercial demand.",
+  "teluguDescription": "మొక్క స్వభావం: ఇండెటర్మినేట్, పొట్టి/కురచ రకం మరియు తక్కువ కణుపుల మధ్య దూరం. మొక్క పొడవు: 1.2 - 1.5 మీటర్ల పొడవు, గుండ్రని కాండం, 2-3 కొమ్మలు. ఆకులు: అరచేతి ఆకారాన్ని పోలి ఉన్న తమ్మెలు (ఆకుపచ్చ). పువ్వులు: ద్విలింగ పుష్పాలు, ఆకర్షణీయమైన పసుపు రేకులు. కాయలు: మధ్యస్థ ఆకుపచ్చ, 5 గీతలు/అంచులు కలిగి మధ్యస్థ సన్నగా ఉంటుంది, పొడవు 13-15 సెం.మీ, వ్యాసం 1.5-2 సెం.మీ. విత్తనాలు నాటిన 45-47 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Indeterminate dwarf plant habit with short internodal distance (1.2 - 1.5m)",
+   "2 - 3 strong primary branches with round sturdy stems",
+   "Palm-shaped lobed foliage and vibrant yellow bisexual blooms",
+   "Uniform 5-ridged slender pods (13 - 15 cm) with medium green hue",
+   "Pod girth: 1.5 - 2 cm with tender low-fiber interior",
+   "Concentrated early picking: 45 - 47 days after sowing",
+   "High market acceptance for export and domestic wholesale"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Indeterminate Dwarf (1.2 - 1.5 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "ఇండెటర్మినేట్, పొట్టి/కురచ రకం (1.2 - 1.5 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Round stem with short internodes",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "గుండ్రంగా ఉంటుంది, తక్కువ కణుపుల మధ్య దూరం"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "2 - 3 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "2 - 3 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Palmate lobes, lush green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అరచేతి ఆకారాన్ని పోలి ఉన్న తమ్మెలు, ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Bisexual blooms with yellow petals",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "ద్విలింగ పుష్పాలు, ఆకర్షణీయమైన పసుపు రేకులు"
+   },
+   {
+    "label": "Pod Color",
+    "value": "Medium Vibrant Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "మధ్యస్థ ఆకుపచ్చ"
+   },
+   {
+    "label": "Pod Shape & Ridges",
+    "value": "5-ridged, medium slender",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "5 గీతలు / అంచులు కలిగి, మధ్యస్థ సన్నగా"
+   },
+   {
+    "label": "Pod Length",
+    "value": "13 - 15 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "13 - 15 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pod Girth / Diameter",
+    "value": "1.5 - 2.0 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.5 - 2.0 సెంటీమీటర్లు"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "45 - 47 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 45 - 47 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-703.jpg",
+  "sheetImageUrl": "/images/products/ias-703-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 10,
+  "cropSeason": "Kharif, Rabi & Summer",
+  "daysToHarvest": "45 - 47 Days",
+  "fruitLength": "13 - 15 cm",
+  "averageWeight": "18 - 22 g",
+  "createdAt": "2026-10-13T10:00:00Z",
+  "updatedAt": "2026-10-13T10:00:00Z"
+ },
+ {
+  "id": "ias-801-tomato",
+  "name": "F1 Hybrid Tomato",
+  "code": "IAS 801",
+  "slug": "f1-hybrid-tomato-ias-801",
+  "category": "Tomato",
+  "categoryTelugu": "టమోటా",
+  "shortDescription": "Semi-determinate hybrid tomato (1.5-2m) bearing firm, deep-red round fruits (90-95g) with 5 green calyx leaves, high transport tolerance.",
+  "description": "INDAS IAS 801 is a high-yielding semi-determinate F1 Hybrid Tomato variety reaching 1.5-2 meters with hairy light-green stems and pinnate leaves. Features bisexual yellow flowers and produces round, firm, deep-red fruits weighing 90-95 grams with 5 distinctive green calyx sepals. Exceptional firmness and thick walls deliver prolonged post-harvest shelf life and premium returns. Ready for harvest 60-65 days after transplanting.",
+  "teluguDescription": "మొక్క స్వభావం: సెమీ డిటర్మినేట్ (అర్ధ-పరిమిత ఎదుగుదల), మొక్క పొడవు: 1.5 - 2 మీటర్లు. లేత ఆకుపచ్చ నూగు/వెండ్రుకలు కలిగిన కాండం. ఈక వంటి ఆకారం (పిన్నేట్) ఆకులు. ద్విలింగ పసుపు పుష్పాలు. కాయలు: ముదురు ఎరుపు రంగు, గుండ్రంగా ఉంటుంది. కాయ బరువు: 90-95 గ్రాములు, 5 ఆకుపచ్చ రక్షణ పత్రాలు (Calyx), గట్టిగా ఉండే కాయలు. మొక్కలు నాటిన 60-65 రోజుల తర్వాత కోతకు వస్తుంది.",
+  "features": [
+   "Semi-determinate growth habit (1.5 - 2.0 meters)",
+   "Hairy light-green stem with sturdy lateral branches",
+   "Pinnate dark-green leaves offering excellent foliage cover",
+   "Round, glossy deep-red fruits weighing 90 - 95 grams",
+   "5 prominent green star calyx sepals providing superior counter appeal",
+   "Outstanding pulp firmness for long-distance transport",
+   "Harvest commences 60 - 65 days after transplanting"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Semi-Determinate (1.5 - 2.0 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "సెమీ డిటర్మినేట్, అర్ధ-పరిమిత ఎదుగుదల (1.5 - 2 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Light green, hairy/pubescent stem",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "లేత ఆకుపచ్చ, నూగు/వెండ్రుకలు కలిగిన కాండం"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Pinnate, vibrant green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "ఈక వంటి ఆకారం (పిన్నేట్), ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Bisexual yellow flowering clusters",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "ద్విలింగ పుష్పాలు, పసుపు రంగు"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Deep Lustrous Red",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ముదురు ఎరుపు"
+   },
+   {
+    "label": "Fruit Shape",
+    "value": "Uniform Round",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "గుండ్రంగా ఉంటుంది"
+   },
+   {
+    "label": "Average Fruit Weight",
+    "value": "90 - 95 grams",
+    "labelTelugu": "కాయ సైజు / బరువు",
+    "valueTelugu": "90 - 95 గ్రాములు"
+   },
+   {
+    "label": "Calyx Sepals",
+    "value": "5 Star-shaped green calyx leaves",
+    "labelTelugu": "రక్షణ పత్రాలు (Calyx)",
+    "valueTelugu": "5 ఆకుపచ్చ రంగు రక్షణ పత్రాలు"
+   },
+   {
+    "label": "Fruit Firmness",
+    "value": "Very Firm (High transport durability)",
+    "labelTelugu": "గట్టిదనం",
+    "valueTelugu": "గట్టిగా ఉండే కాయలు"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "60 - 65 Days after transplanting",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "మొక్కలు నాటిన (ట్రాన్స్‌ప్లాంటింగ్) 60-65 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-801.jpg",
+  "sheetImageUrl": "/images/products/ias-801-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 11,
+  "cropSeason": "Kharif, Rabi & Summer",
+  "daysToHarvest": "60 - 65 Days",
+  "fruitLength": "5 - 6 cm",
+  "averageWeight": "90 - 95 g",
+  "createdAt": "2026-10-13T10:00:00Z",
+  "updatedAt": "2026-10-13T10:00:00Z"
+ },
+ {
+  "id": "ias-305-marigold",
+  "name": "F1 Hybrid Marigold",
+  "code": "IAS 305",
+  "slug": "f1-hybrid-marigold-ias-305",
+  "category": "Marigold",
+  "categoryTelugu": "బంతి పువ్వు",
+  "shortDescription": "Annual medium commercial marigold (60-65 cm) with 7-8 primary branches, producing dense yellow double flowers (15-18g) with outstanding keeping quality.",
+  "description": "INDAS IAS 305 is a premier floriculture F1 Hybrid Marigold bred for commercial loose-flower and garland markets. Plants grow to 60-65 cm with 7-8 vigorous branches and dark-green pinnate foliage. It blooms with large, dense yellow double flowers weighing 15-18 grams each with firm petal texture and superior post-harvest keeping quality. Harvest commences 42-45 days after transplanting with prolonged blooming flushes.",
+  "teluguDescription": "మొక్క స్వభావం: వార్షిక, మధ్యస్థ ఎత్తు (60-65 సెం.మీ), ఆకుపచ్చ కాండం, 7-8 కొమ్మలు. ఈక వంటి ఆకారం (పిన్నేట్) ముదురు ఆకుపచ్చ ఆకులు. పువ్వులు: పసుపు రంగు, డబుల్ ఫ్లవర్ (ఎక్కువ రేకులు ఉన్న పువ్వు), మంచి గ్లాస్ ఆకృతి. సగటు బరువు: 15-18 గ్రాములు, గట్టిగా ఉంటుంది (Firm). మొక్కలు నాటిన 42-45 రోజుల తర్వాత కోత ప్రారంభమవుతుంది. నిల్వ సామర్థ్యం చాలా బాగుంటుంది.",
+  "features": [
+   "Annual compact medium plant habit (60 - 65 cm)",
+   "7 - 8 prolific primary branches producing heavy flower flushes",
+   "Pinnate deep dark-green leaves",
+   "Dense, globular yellow double flowers (డబుల్ ఫ్లవర్)",
+   "Average blossom weight: 15 - 18 grams",
+   "Firm petal texture resisting crushing during basket transport",
+   "First flower harvest: 42 - 45 days after transplanting",
+   "Outstanding shelf life and commercial keeping quality"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Annual Medium (60 - 65 cm)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "వార్షిక, మధ్యస్థ ఎత్తు (60-65 సెం.మీ)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Green, sturdy branching stem",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "ఆకుపచ్చ రంగు"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "7 - 8 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "7 - 8 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Pinnate, dark green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "ఈక వంటి ఆకారం (పిన్నేట్), ముదురు ఆకుపచ్చ"
+   },
+   {
+    "label": "Flower Type & Color",
+    "value": "Yellow Double Flower (Dense petals)",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "పసుపు రంగు, డబుల్ ఫ్లవర్ (ఎక్కువ రేకులు)"
+   },
+   {
+    "label": "Average Blossom Weight",
+    "value": "15 - 18 grams",
+    "labelTelugu": "సగటు బరువు",
+    "valueTelugu": "15 - 18 గ్రాములు"
+   },
+   {
+    "label": "Flower Texture",
+    "value": "Firm petal structure",
+    "labelTelugu": "ఆకృతి (Texture)",
+    "valueTelugu": "గట్టిగా ఉంటుంది (Firm)"
+   },
+   {
+    "label": "Keeping Quality",
+    "value": "Excellent post-harvest vase & basket life",
+    "labelTelugu": "నిల్వ సామర్థ్యం",
+    "valueTelugu": "నిల్వ సామర్థ్యం బాగుంటుంది (Good Keeping Quality)"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "42 - 45 Days after transplanting",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "మొక్కలు నాటిన 42-45 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-305.jpg",
+  "sheetImageUrl": "/images/products/ias-305-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 12,
+  "cropSeason": "Year Round / Commercial Festive",
+  "daysToHarvest": "42 - 45 Days",
+  "fruitLength": "6 - 8 cm (Bloom)",
+  "averageWeight": "15 - 18 g",
+  "createdAt": "2026-10-13T10:00:00Z",
+  "updatedAt": "2026-10-13T10:00:00Z"
+ },
+ {
+  "id": "ias-702-okra",
+  "name": "F1 Hybrid Okra",
+  "code": "IAS 702",
+  "slug": "f1-hybrid-okra-ias-702",
+  "category": "Okra",
+  "categoryTelugu": "బెండకాయ",
+  "shortDescription": "Indeterminate medium-tall hybrid okra (1.2-1.5m) with attractive yellow flowers and uniform medium-green 5-ridged slender pods (12-14 cm).",
+  "description": "INDAS IAS 702 is an indeterminate, medium-tall F1 Hybrid Okra with balanced nodal distance, rounded stems, and 2-3 branches. Palmately lobed green foliage surrounds showy yellow bisexual blossoms. Produces tender medium-green pods with 5 well-defined ridges measuring 12-14 cm length and 1.5-2 cm girth. Rapid maturity in 45-47 days with high tolerance to viral afflictions and superior market grading.",
+  "teluguDescription": "మొక్క స్వభావం: ఇండెటర్మినేట్, మధ్యస్థ ఎత్తు మరియు కణుపుల మధ్య తగినంత దూరం (1.2 - 1.5 మీటర్లు), గుండ్రని కాండం, 2-3 కొమ్మలు. ఆకులు: అరచేతి ఆకారాన్ని పోలి ఉన్న తమ్మెలు (ఆకుపచ్చ). పువ్వులు: ద్విలింగ పుష్పాలు, ఆకర్షణీయమైన పసుపు రేకులు. కాయలు: మధ్యస్థ ఆకుపచ్చ, 5 గీతలు/అంచులు కలిగి మధ్యస్థ సన్నగా ఉంటుంది, పొడవు 12-14 సెం.మీ, వ్యాసం 1.5-2 సెం.మీ. విత్తనాలు నాటిన 45-47 రోజుల తర్వాత కోతకు వస్తుంది.",
+  "features": [
+   "Indeterminate medium-tall plant architecture (1.2 - 1.5 meters)",
+   "Optimal nodal spacing supporting high pod frequency",
+   "Round green stems with 2-3 vigorous lateral branches",
+   "Palmately lobed green leaves and showy yellow bisexual flowers",
+   "Attractive medium-green 5-ridged pods (12 - 14 cm)",
+   "Pod girth: 1.5 - 2 cm with tender, non-fibrous texture",
+   "Maturity: 45 - 47 days after sowing"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Indeterminate Medium Tall (1.2 - 1.5 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "ఇండెటర్మినేట్, మధ్యస్థ ఎత్తు మరియు కణుపుల మధ్య దూరం (1.2 - 1.5 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Rounded stem with balanced internodes",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "గుండ్రంగా ఉంటుంది (Rounded)"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "2 - 3 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "2 - 3 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Palmately Lobed, green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అరచేతి ఆకారాన్ని పోలి ఉన్న తమ్మెలు (Palmately Lobed)"
+   },
+   {
+    "label": "Flowers",
+    "value": "Bisexual flowers with attractive yellow petals",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "ద్విలింగ పుష్పాలు, ఆకర్షణీయమైన పసుపు రేకులు"
+   },
+   {
+    "label": "Pod Color",
+    "value": "Medium Green",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "మధ్యస్థ ఆకుపచ్చ (Medium Green)"
+   },
+   {
+    "label": "Pod Shape & Ridges",
+    "value": "5-ridged, medium slender",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "5 గీతలు / అంచులు కలిగి, మధ్యస్థ సన్నగా"
+   },
+   {
+    "label": "Pod Length",
+    "value": "12 - 14 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "12 - 14 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pod Girth / Diameter",
+    "value": "1.5 - 2.0 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.5 - 2.0 సెంటీమీటర్లు"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "45 - 47 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 45 - 47 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-702.jpg",
+  "sheetImageUrl": "/images/products/ias-702-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 13,
+  "cropSeason": "Kharif, Rabi & Summer",
+  "daysToHarvest": "45 - 47 Days",
+  "fruitLength": "12 - 14 cm",
+  "averageWeight": "18 - 22 g",
+  "createdAt": "2026-10-13T10:00:00Z",
+  "updatedAt": "2026-10-13T10:00:00Z"
+ },
+ {
+  "id": "ias-612-chilli",
+  "name": "F1 Hybrid Chilli",
+  "code": "IAS 612",
+  "slug": "f1-hybrid-chilli-ias-612",
+  "category": "Chilli",
+  "categoryTelugu": "మిరపకాయ",
+  "shortDescription": "Semi-erect hybrid chilli (90-96 cm) producing light green, thick-walled wrinkled pods (14-15 cm) with balanced medium pungency and high fresh yield.",
+  "description": "INDAS IAS 612 is a semi-erect, sturdy F1 Hybrid Chilli plant reaching 90-96 cm with an angular stem and smooth ovate leaves. It is specialized for the high-demand light green fresh chilli trade, yielding thick-skinned, wrinkled fruits measuring 14-15 cm with 1.3-1.5 cm diameter and balanced medium pungency. First harvest starts in 60-65 days with extended continuous flush cycles.",
+  "teluguDescription": "మొక్క స్వభావం: సెమీ ఎరెక్ట్ (అర్ధ నిలువు ఎదుగుదల), మొక్క పొడవు: 90-96 సెం.మీ, కాండం: కోణాలు కలిగిన కాండం. ఆకులు: అండాకారం, నునుపైనది (ఆకుపచ్చ). కాయలు: లేత ఆకుపచ్చ రంగు, మందంగా, ముడతలు కలిగి ఉంటుంది, పొడవు: 14-15 సెం.మీ, వ్యాసం: 1.3 - 1.5 సెం.మీ, కారం: మధ్యస్థంగా ఉంటుంది. విత్తనాలు నాటిన 60-65 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Semi-erect strong plant growth habit (90 - 96 cm)",
+   "Angular stem with heavy bearing capability",
+   "Smooth ovate vibrant green foliage",
+   "Fresh light green glossy wrinkled fruits (14 - 15 cm)",
+   "Pod diameter: 1.3 - 1.5 cm with thick durable pericarp",
+   "Balanced medium pungency (మధ్యస్థ కారం) preferred for culinary cooking",
+   "First harvest readiness: 60 - 65 days after sowing"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Semi-Erect (90 - 96 cm)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "సెమీ ఎరెక్ట్, అర్ధ నిలువు ఎదుగుదల (90-96 సెం.మీ)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Angular stem with strong branching",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "కోణాలు కలిగిన కాండం (Angular Stem)"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, vibrant green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది (Ovate Smooth)"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Fresh Light Green (లేత ఆకుపచ్చ)",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "లేత ఆకుపచ్చ (Light Green)"
+   },
+   {
+    "label": "Fruit Texture",
+    "value": "Thick wrinkled pericarp (మందంగా, ముడతలు)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "మందంగా, ముడతలు కలిగి ఉంటుంది (Thick Wrinkled)"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "14 - 15 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "14 - 15 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "1.3 - 1.5 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.3 - 1.5 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pungency Level",
+    "value": "Medium Pungency (మధ్యస్థంగా ఉంటుంది)",
+    "labelTelugu": "కారం (Pungency)",
+    "valueTelugu": "మధ్యస్థంగా ఉంటుంది (Medium Pungency)"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "60 - 65 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 60 - 65 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-612.jpg",
+  "sheetImageUrl": "/images/products/ias-612-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 14,
+  "cropSeason": "Kharif & Rabi",
+  "daysToHarvest": "60 - 65 Days",
+  "fruitLength": "14 - 15 cm",
+  "averageWeight": "14 - 18 g",
+  "createdAt": "2026-10-13T10:00:00Z",
+  "updatedAt": "2026-10-13T10:00:00Z"
+ },
+ {
+  "id": "ias-306-marigold",
+  "name": "F1 Hybrid Marigold",
+  "code": "IAS 306",
+  "slug": "f1-hybrid-marigold-ias-306",
+  "category": "Marigold",
+  "categoryTelugu": "బంతిపువ్వు",
+  "shortDescription": "High-yielding F1 hybrid marigold with dense yellow-orange double blooms (14-16 g), firm petal texture, and outstanding post-harvest keeping quality.",
+  "description": "INDAS IAS 306 is an elite annual medium-height (60-65 cm) F1 Hybrid Marigold variety developed for commercial loose flower cultivation. Features vigorous branching (7-8 primary branches) with dark green pinnate foliage. Flowers are densely layered double blooms (14-16 grams) with attractive glass structure and firm petal texture, engineered for premium festive market acceptance and extended keeping quality during transit.",
+  "teluguDescription": "వార్షిక, మధ్యస్థ ఎత్తు (Annual Medium 60-65 సెం.మీ), ఆకుపచ్చని కాండం, 7-8 కొమ్మలు. ఈక వంటి పిన్నేట్ ఆకులు. పసుపు రంగు డబుల్ ఫ్లవర్ (ఎక్కువ రేకులు ఉన్న పువ్వు), మంచి గ్లాస్ ఆకృతి. సగటు బరువు 14-16 గ్రాములు. గట్టిగా ఉండే ఆకృతితో నిల్వ సామర్థ్యం చాలా బాగుంటుంది. మొక్కలు నాటిన 45-50 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Annual medium height plant (60-65 cm) with green sturdy stem",
+   "Prolific primary branching (7-8 branches)",
+   "Dark green pinnate foliage with vigorous growth habit",
+   "Dense double flowers with high petal count and attractive glass texture",
+   "Average flower weight: 14-16 grams with firm structure",
+   "Harvest readiness: 45-50 days after transplanting",
+   "Outstanding shelf life and good keeping quality for festival markets"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Annual Medium (60 - 65 cm)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "వార్షిక, మధ్యస్థ ఎత్తు (60-65 సెం.మీ)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Green sturdy stem",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "ఆకుపచ్చ రంగు కాండం"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "7 - 8 Branches",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "7 - 8 కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Pinnate Dark Green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "ఈక వంటి ఆకారం (పిన్నేట్), ముదురు ఆకుపచ్చ"
+   },
+   {
+    "label": "Flower Type / Shape",
+    "value": "Yellow Double Flower (Glass Texture)",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "పసుపు రంగు, డబుల్ ఫ్లవర్ (మంచి గ్లాస్ ఆకృతి)"
+   },
+   {
+    "label": "Average Flower Weight",
+    "value": "14 - 16 grams",
+    "labelTelugu": "సగటు బరువు",
+    "valueTelugu": "14 - 16 గ్రాములు"
+   },
+   {
+    "label": "Flower Texture",
+    "value": "Firm Texture (గట్టిగా ఉంటుంది)",
+    "labelTelugu": "ఆకృతి (Texture)",
+    "valueTelugu": "గట్టిగా ఉంటుంది (Firm)"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "45 - 50 Days after transplanting",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "మొక్కలు నాటిన (ట్రాన్స్‌ప్లాంటింగ్) 45-50 రోజుల తర్వాత"
+   },
+   {
+    "label": "Keeping Quality",
+    "value": "Good Keeping Quality (నిల్వ సామర్థ్యం బాగుంటుంది)",
+    "labelTelugu": "ఇతర వివరాలు",
+    "valueTelugu": "నిల్వ సామర్థ్యం బాగుంటుంది (Good Keeping Quality)"
+   }
+  ],
+  "imageUrl": "/images/products/ias-306.jpg",
+  "sheetImageUrl": "/images/products/ias-306-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 15,
+  "cropSeason": "Year Round / Festival Seasons",
+  "daysToHarvest": "45 - 50 Days",
+  "averageWeight": "14 - 16 g",
+  "createdAt": "2026-10-13T10:45:00Z",
+  "updatedAt": "2026-10-13T10:45:00Z"
+ },
+ {
+  "id": "ias-613-chilli",
+  "name": "F1 Hybrid Chilli",
+  "code": "IAS 613",
+  "slug": "f1-hybrid-chilli-ias-613",
+  "category": "Chilli",
+  "categoryTelugu": "మిరప",
+  "shortDescription": "Semi-erect high-yielding hybrid chilli with thick wrinkled light green fruits (14-15 cm), medium pungency, and robust continuous bearing.",
+  "description": "INDAS IAS 613 is a vigorous semi-erect F1 Hybrid Chilli plant growing to 90-96 cm with an angular sturdy stem. Produces attractive fresh light green elongated pods (14-15 cm length, 1.3-1.5 cm diameter) featuring thick wrinkled pericarp and balanced medium pungency for premium fresh vegetable market returns.",
+  "teluguDescription": "సెమీ ఎరెక్ట్ (అర్ధ నిలువు ఎదుగుదల) రకం, మొక్క పొడవు 90-96 సెం.మీ, కోణాలు కలిగిన బలమైన కాండం. అండాకారం, నునుపైన ఆకుపచ్చ ఆకులు. లేత ఆకుపచ్చ రంగులో మందంగా, ముడతలు కలిగిన కాయలు. కాయ పొడవు 14-15 సెం.మీ, వ్యాసం 1.3-1.5 సెం.మీ. మధ్యస్థ కారము (Medium Pungency). విత్తనాలు నాటిన 60-65 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Semi-erect growth habit reaching 90-96 cm plant height",
+   "Strong angular stem supporting dense fruit clusters",
+   "Smooth ovate vibrant green foliage",
+   "Attractive light green pods with thick wrinkled skin",
+   "Fruit length: 14-15 cm, diameter: 1.3-1.5 cm",
+   "Balanced medium pungency preferred for cooking and table market",
+   "Maturity: 60-65 days after sowing"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Semi-Erect (90 - 96 cm)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "సెమీ ఎరెక్ట్, అర్ధ నిలువు ఎదుగుదల (90-96 సెం.మీ)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Angular stem with strong branching",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "కోణాలు కలిగిన కాండం (Angular Stem)"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Ovate, smooth texture, vibrant green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "అండాకారం, నునుపైనది (Ovate Smooth)"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Light Green (లేత ఆకుపచ్చ)",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "లేత ఆకుపచ్చ (Light Green)"
+   },
+   {
+    "label": "Fruit Texture",
+    "value": "Thick wrinkled pericarp (మందంగా, ముడతలు)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "మందంగా, ముడతలు కలిగి ఉంటుంది (Thick Wrinkled)"
+   },
+   {
+    "label": "Fruit Length",
+    "value": "14 - 15 cm",
+    "labelTelugu": "కాయ పొడవు",
+    "valueTelugu": "14 - 15 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Fruit Diameter / Girth",
+    "value": "1.3 - 1.5 cm",
+    "labelTelugu": "కాయ వ్యాసం",
+    "valueTelugu": "1.3 - 1.5 సెంటీమీటర్లు"
+   },
+   {
+    "label": "Pungency Level",
+    "value": "Medium Pungency (మధ్యస్థంగా ఉంటుంది)",
+    "labelTelugu": "కారం (Pungency)",
+    "valueTelugu": "మధ్యస్థంగా ఉంటుంది (Medium Pungency)"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "60 - 65 Days after sowing",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "విత్తనాలు నాటిన 60 - 65 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-613.jpg",
+  "sheetImageUrl": "/images/products/ias-613-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 16,
+  "cropSeason": "Kharif & Rabi",
+  "daysToHarvest": "60 - 65 Days",
+  "fruitLength": "14 - 15 cm",
+  "averageWeight": "14 - 18 g",
+  "createdAt": "2026-10-13T10:45:00Z",
+  "updatedAt": "2026-10-13T10:45:00Z"
+ },
+ {
+  "id": "ias-800-tomato",
+  "name": "F1 Hybrid Tomato",
+  "code": "IAS 800",
+  "slug": "f1-hybrid-tomato-ias-800",
+  "category": "Tomato",
+  "categoryTelugu": "టమాట",
+  "shortDescription": "Elite semi-determinate F1 hybrid tomato bearing heavy clusters of firm, deep red round fruits (95-100 g) with 5 green calyx sepals.",
+  "description": "INDAS IAS 800 is a high-performance semi-determinate F1 Hybrid Tomato variety reaching 1.5-2 meters in plant height. Features medium primary branching, light green pubescent stems, and bisexually fertile yellow blossoms. Produces uniform round, firm, deep-red fruits weighing 95-100 grams crowned with 5 distinctive green calyx sepals, delivering superior firmness and high resistance during long-distance transport.",
+  "teluguDescription": "సెమీ డిటర్మినేట్ (అర్థ-పరిమిత ఎదుగుదల) రకం, మొక్క పొడవు 1.5-2 మీటర్లు, నూగు/వెండ్రుకలు కలిగిన లేత ఆకుపచ్చ కాండం, మధ్యస్థ కొమ్మలు. పిన్నేట్ ఆకులు, పసుపు రంగు ద్విలింగ పుష్పాలు. ముదురు ఎరుపు రంగులో గుండ్రని గట్టి కాయలు. కాయ బరువు 95-100 గ్రాములు, 5 ఆకుపచ్చ రక్షణ పత్రాలు (Calyx). మొక్కలు నాటిన 60-65 రోజుల తర్వాత కోత ప్రారంభమవుతుంది.",
+  "features": [
+   "Semi-determinate vine habit reaching 1.5-2 meters height",
+   "Pubescent light green stem with balanced productive branching",
+   "Bisexual yellow flowering with high fruit set percentage",
+   "Attractive deep red round fruits (95-100 g)",
+   "5 prominent green calyx sepals for premium market grading",
+   "Very firm fruit texture providing superior transit shelf life",
+   "Harvest begins 60-65 days after transplanting"
+  ],
+  "specifications": [
+   {
+    "label": "Plant Habit",
+    "value": "Semi-Determinate (1.5 - 2 meters)",
+    "labelTelugu": "మొక్క స్వభావం",
+    "valueTelugu": "సెమీ డిటర్మినేట్, అర్ధ-పరిమిత ఎదుగుదల (1.5-2 మీటర్లు)"
+   },
+   {
+    "label": "Stem Characteristics",
+    "value": "Light green, pubescent stem",
+    "labelTelugu": "కాండం",
+    "valueTelugu": "లేత ఆకుపచ్చ రంగులో, నూగు/వెండ్రుకలు కలిగిన కాండం"
+   },
+   {
+    "label": "Primary Branches",
+    "value": "Medium Branching",
+    "labelTelugu": "కొమ్మలు",
+    "valueTelugu": "మధ్యస్థంగా ఉండే కొమ్మలు"
+   },
+   {
+    "label": "Foliage / Leaves",
+    "value": "Pinnate Green",
+    "labelTelugu": "ఆకులు",
+    "valueTelugu": "ఈక వంటి ఆకారం (పిన్నేట్), ఆకుపచ్చ"
+   },
+   {
+    "label": "Flowers",
+    "value": "Bisexual, Yellow Flowers",
+    "labelTelugu": "పువ్వులు",
+    "valueTelugu": "ద్విలింగ పుష్పాలు, పసుపు రంగు"
+   },
+   {
+    "label": "Fruit Color",
+    "value": "Deep Lustrous Red (ముదురు ఎరుపు)",
+    "labelTelugu": "కాయ రంగు",
+    "valueTelugu": "ముదురు ఎరుపు (Deep Red)"
+   },
+   {
+    "label": "Fruit Shape",
+    "value": "Uniform Spherical Round (గుండ్రంగా)",
+    "labelTelugu": "కాయ ఆకారం",
+    "valueTelugu": "గుండ్రంగా ఉంటుంది (Round)"
+   },
+   {
+    "label": "Fruit Weight",
+    "value": "95 - 100 grams",
+    "labelTelugu": "కాయ సైజు/బరువు",
+    "valueTelugu": "95 - 100 గ్రాములు"
+   },
+   {
+    "label": "Calyx Sepals",
+    "value": "5 Green Calyx Sepals (రక్షణ పత్రాలు)",
+    "labelTelugu": "రక్షణ పత్రాలు (Calyx)",
+    "valueTelugu": "5 ఆకుపచ్చ రంగు రక్షణ పత్రాలు ఉంటాయి"
+   },
+   {
+    "label": "Fruit Firmness",
+    "value": "Very Firm (గట్టిగా ఉండే కాయలు)",
+    "labelTelugu": "గట్టిదనం",
+    "valueTelugu": "గట్టిగా ఉండే కాయలు (Firm Fruits)"
+   },
+   {
+    "label": "First Harvest Period",
+    "value": "60 - 65 Days after transplanting",
+    "labelTelugu": "కోత కాలం / పరిపక్వత",
+    "valueTelugu": "మొక్కలు నాటిన (ట్రాన్స్‌ప్లాంటింగ్) 60 - 65 రోజుల తర్వాత"
+   }
+  ],
+  "imageUrl": "/images/products/ias-800.jpg",
+  "sheetImageUrl": "/images/products/ias-800-sheet.jpg",
+  "isPublished": true,
+  "isFeatured": false,
+  "sortOrder": 17,
+  "cropSeason": "Year Round / Kharif & Rabi",
+  "daysToHarvest": "60 - 65 Days",
+  "averageWeight": "95 - 100 g",
+  "createdAt": "2026-10-13T10:45:00Z",
+  "updatedAt": "2026-10-13T10:45:00Z"
+ }
+]

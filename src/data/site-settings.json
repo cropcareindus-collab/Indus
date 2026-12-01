@@ -1,0 +1,83 @@
+{
+ "catalogDeletions": {
+  "deletedIds": [
+   "indus-rana",
+   "indus-vijetha",
+   "indus-glyphosate-20-sl",
+   "indus-chilli-mvm8oxas",
+   "indus-hello-mw4o30y8",
+   "indus-hello-mw4tid8g",
+   "indus-hell-mw4umw8a",
+   "indus-hii-mw4viwhz",
+   "indus-hhhhh-mw4vw7eq",
+   "indus-hhhhh-mw4vxqro",
+   "indus-new-mw4wm3wu",
+   "indus-testing-mw99e0k5",
+   "indus-hello-mwabv4yi"
+  ],
+  "updatedAt": "2026-11-10T06:47:49.471Z"
+ },
+ "general": {
+  "phoneSecondary": "+91 88860 69143",
+  "websiteUrl": "https://www.induscropcare.com",
+  "operationalStates": [
+   "Telangana",
+   "Andhra Pradesh",
+   "Karnataka",
+   "Maharashtra",
+   "Tamil Nadu",
+   "Across India"
+  ],
+  "logoUrl": "/images/branding/indus/indus-logo.png",
+  "updatedAt": "2026-11-12T06:41:01.343Z",
+  "headOfficeAddress": "Apple Avenues, Plot No. 50, Peddaamberpet, Near ORR–Vijayawada Highway, Beside Indian Oil Petrol Pump, Pincode 501505",
+  "telephone": "040-24110478",
+  "launchDate": "20th October 2026",
+  "customerCareWhatsAppNumber": "9188860 69143",
+  "registeredOfficeAddress": "Sy. No. 627/E1, D. No. 17-88/3, Narayanagiri Road, Bhoodhan Pochampally (V&M), Yadadri, Bhuvanagiri Dist, Telangana State – 508284",
+  "corporateOfficeAddress": "Apple Avenues, Plot No. 50, Peddaamberpet, Near ORR–Vijayawada Highway, Beside Indian Oil Petrol Pump, Pincode 501505",
+  "whatsappNumber": "9188860 69143",
+  "teluguTagline": "రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు",
+  "email": "info@induscropcare.com",
+  "tagline": "Science For Sustainability",
+  "hero": {
+   "videoMobileUrl": "https://res.cloudinary.com/qnkatbvo/video/upload/v1794397981/indas_agri/hero/knc27w4jkld1rpzjjpfa.mp4",
+   "imageUrl": "https://res.cloudinary.com/qnkatbvo/video/upload/v1794465634/indas_agri/hero/stfqzv1avxhajh2rpxed.jpg",
+   "mobileMediaType": "video",
+   "videoUrl": "https://res.cloudinary.com/qnkatbvo/video/upload/v1794465634/indas_agri/hero/stfqzv1avxhajh2rpxed.mp4",
+   "imagePositionDesktop": "center 36%",
+   "publishedAt": "2026-11-12T06:41:00.113Z",
+   "imageMobileUrl": "/assets/indus-crop-hero-mobile.webp",
+   "titleLine1": "Advancing Crop Health.",
+   "mediaType": "video",
+   "overlayDarkness": 0.2,
+   "secondaryCtaLink": "/contact",
+   "secondaryCtaText": "Contact Us",
+   "primaryCtaLink": "/products",
+   "publishedBy": "Administrator",
+   "mobileMediaUrl": "https://res.cloudinary.com/qnkatbvo/video/upload/v1794397981/indas_agri/hero/knc27w4jkld1rpzjjpfa.mp4",
+   "gradientStrength": 0.8,
+   "heroHeightPreset": "standard",
+   "titleLine2": "Growing Tomorrow.",
+   "badgeText": "Over 15 Years of Agri-Input Leadership & Innovation",
+   "imagePositionMobile": "center center",
+   "mobileMediaActive": true,
+   "videoMuted": true,
+   "videoLoop": true,
+   "teluguMotto": "రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు",
+   "description": "Indus Crop Care Pvt. Ltd. is a renowned agri-input enterprise with an established track record across Organic & Water-Soluble Fertilizers, Plant Micronutrients, Biofertilizers, Crop Protection Chemicals, Biopesticides, and Biostimulants — empowering farmers to maximize yields and enhance sustainability.",
+   "imageFit": "cover",
+   "mobileVideoPosterUrl": "https://res.cloudinary.com/qnkatbvo/video/upload/v1794397981/indas_agri/hero/knc27w4jkld1rpzjjpfa.jpg",
+   "videoPosterUrl": "https://res.cloudinary.com/qnkatbvo/video/upload/v1794465634/indas_agri/hero/stfqzv1avxhajh2rpxed.jpg",
+   "primaryCtaText": "Explore Products"
+  },
+  "isoCertification": "ISO 9001:2015 Certified Company",
+  "parentCompany": "Indus Crop Care Group",
+  "establishedYear": "2009",
+  "companyName": "Indus Crop Care Pvt. Ltd."
+ },
+ "productCategories": {
+  "customCategories": [],
+  "updatedAt": "2026-11-10T06:48:06.357Z"
+ }
+}
