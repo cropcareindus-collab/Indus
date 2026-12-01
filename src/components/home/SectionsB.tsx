@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { seeds, waLink } from '../../lib/data'
 import { SectionHeading, Img, Reveal, Button, ArrowIcon, WhatsAppIcon, cn } from '../ui'
-import { useVisible, useNear, prefersReduced, pad2 } from './hooks'
+import { useVisible, useNear, prefersReduced, pad2, liteMedia } from './hooks'
 import { opt, byCat, seedSheet } from './media'
 
 /* 6. Field proof: stacked 3D deck with 01/14 */
@@ -15,7 +15,13 @@ export function FieldProof() {
   const go = (d: number) => setI(x => (x + d + n) % n)
   useEffect(() => {
     if (!vis || prefersReduced()) return
-    const t = setInterval(() => { if (Date.now() - hold.current > 7000) go(1) }, 3600)
+    let last = Date.now()
+    const t = setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      const now = Date.now()
+      if (now - hold.current < 2500 || now - last < 3000) return
+      last = now; go(1)
+    }, 200)
     return () => clearInterval(t)
   }, [vis, n])
   const touch = useRef<number | null>(null)
@@ -132,14 +138,14 @@ export function VideoMoment() {
   }, [near])
   useEffect(() => {
     const el = v.current; if (!near || !el) return
+    if (prefersReduced() || liteMedia()) return // phones / slow data: poster only until the visitor taps play
     if (!el.src) el.src = CLIPS[0].src
-    if (prefersReduced()) return
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().then(() => setPlaying(true)).catch(() => {}); else { el.pause(); setPlaying(false) } }, { threshold: .35 })
     io.observe(el); return () => io.disconnect()
   }, [near])
   const [clip, setClip] = useState(0)
   const next = () => { const el = v.current; if (!el) return; const n = (clip + 1) % CLIPS.length; setClip(n); el.src = CLIPS[n].src; el.play().then(() => setPlaying(true)).catch(() => {}) }
-  const toggle = () => { const el = v.current; if (!el) return; if (el.paused) el.play().then(() => setPlaying(true)).catch(() => {}); else { el.pause(); setPlaying(false) } }
+  const toggle = () => { const el = v.current; if (!el) return; if (!el.getAttribute('src')) el.src = CLIPS[clip].src; if (el.paused) el.play().then(() => setPlaying(true)).catch(() => {}); else { el.pause(); setPlaying(false) } }
   return (
     <section ref={ref} aria-labelledby="video-h" className="relative py-10 sm:py-16">
       <div ref={wipe} className="relative mx-3 overflow-hidden rounded-[32px] bg-leaf-950 sm:mx-6" style={{ clipPath: prefersReduced() ? undefined : 'circle(14% at 50% 50%)' }}>
@@ -211,7 +217,7 @@ export function Network() {
             <Reveal key={g.id} delay={k * 70} className={cn(k === 0 && 'col-span-2')}>
               <figure className="group overflow-hidden rounded-[24px] border border-black/[.06] bg-white p-1.5 shadow-[0_14px_30px_-20px_rgba(12,26,18,.4)]">
                 <Img src={opt(g.imageUrl, k === 0 ? 1600 : 800)} fallback={g.imageUrl} alt={g.altText || g.title} ratio={k === 0 ? '16/9' : '1/1'} className="rounded-[19px]" imgClassName="group-hover:scale-[1.04]" />
-                <figcaption className="line-clamp-1 px-2 pb-1 pt-2 text-[13px] font-semibold text-ink/75">{g.title}</figcaption>
+                <figcaption className="px-2 pb-2 pt-2 text-[13px] font-semibold leading-snug text-ink/75"><span className="line-clamp-2">{g.title}</span></figcaption>
               </figure>
             </Reveal>
           ))}

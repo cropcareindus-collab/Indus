@@ -24,9 +24,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="preload" as="fetch" href="/media/cutouts/manifest.json" crossorigin="anonymous" />
+    <script>try{if(location.pathname==='/'&&!sessionStorage.getItem('icc-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=innerWidth<768?'/media/v2/seed-drop-900.webp':'/media/v2/seed-drop-1920.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}</script>
     <link rel="preload" as="image" href="/media/cutouts/indus-abola.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/media/v2/stage-desktop.webp" media="(min-width: 768px)" />
-    <link rel="preload" as="image" href="/media/v2/stage-mobile-sm.webp" media="(max-width: 767px)" />
+    <link rel="preload" as="image" href="/media/v2/stage-desktop.webp" imagesrcset="/media/v2/stage-desktop-sm.webp 836w, /media/v2/stage-desktop.webp 1920w" imagesizes="110vw" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/media/v2/stage-mobile.webp" imagesrcset="/media/v2/stage-mobile-sm.webp 470w, /media/v2/stage-mobile.webp 1080w" imagesizes="(max-width: 480px) 120vw, 100vw" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",

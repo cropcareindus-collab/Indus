@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { products, waLink, groupOf } from '../../lib/data'
 import { Button, WhatsAppIcon, ArrowIcon, cn } from '../ui'
 import { onIntroDone, onIntroPortal, introPortal } from '../layout/intro-state'
-import { useCutoutsState, prefersReduced, pad2 } from './hooks'
+import { useCutoutsState, prefersReduced, pad2, liteMedia } from './hooks'
 
 type Range = { key: string; label: string; te: string; teRead: string; group?: string; slug: string; kind: 'product' | 'seed'; to: string }
 const RANGES: Range[] = [
@@ -74,7 +74,7 @@ export default function Hero() {
   // camera settles in sync with the intro's portal; an optional locked-camera clip of the same scene starts after the intro
   useEffect(() => onIntroPortal(() => setCam(true)), [])
   useEffect(() => onIntroDone(() => {
-    const v = vid.current; if (!v || prefersReduced()) return
+    const v = vid.current; if (!v || prefersReduced() || liteMedia()) return // phones / slow data keep the photo
     setTimeout(() => {
       v.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? '/video/v2-stage-mobile.mp4' : '/video/v2-stage.mp4'
       v.play().catch(() => { /* missing or blocked: the photo stays */ })

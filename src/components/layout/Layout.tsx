@@ -45,6 +45,8 @@ class Boundary extends Component<{ children: ReactNode }, { err: boolean }> {
 function useSmoothScroll() {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // touch / coarse pointer (phones, tablets): native scroll, no Lenis
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || navigator.maxTouchPoints > 0 && matchMedia('(pointer: coarse)').matches) return
     let started = false, raf = 0, dead = false
     let lenis: LenisLike | null = null
     const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
@@ -68,6 +70,22 @@ function useSmoothScroll() {
   }, [])
 }
 
+/** Looping CSS animations (marquee, rotating badge, floats, hero drift) pause while off screen. */
+function PauseOffscreen() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('anim-off', !e.isIntersecting)), { rootMargin: '100px' })
+    const seen = new WeakSet<Element>()
+    const scan = () => document.querySelectorAll('.icc-marquee, .icc-spin, .icc-float, .hx-drift > picture, .hx-drift > video, .icc-pulse, .icc-route').forEach(el => { if (!seen.has(el)) { seen.add(el); io.observe(el) } })
+    const ts = [300, 1500, 4000].map(d => window.setTimeout(scan, d))
+    const mo = new MutationObserver(() => { clearTimeout(ts[3]); ts[3] = window.setTimeout(scan, 400) })
+    mo.observe(document.getElementById('main') || document.body, { childList: true, subtree: true })
+    return () => { io.disconnect(); mo.disconnect(); ts.forEach(clearTimeout) }
+  }, [pathname])
+  return null
+}
+
 function ScrollTop() {
   const { key, hash } = useLocation()
   useEffect(() => {
@@ -84,6 +102,7 @@ export default function Layout() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Skip to content</a>
       <ScrollTop />
+      <PauseOffscreen />
       <Intro />
       <Header />
       <main id="main">

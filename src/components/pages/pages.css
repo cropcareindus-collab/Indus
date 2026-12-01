@@ -1,6 +1,7 @@
 /* PAGES agent: shared styles for inner pages (catalog, seeds, about, gallery, contact). */
-.pg-reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.pg-reveal { opacity: 0; transform: translateY(20px); transition: opacity .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
 .pg-reveal[data-in="1"] { opacity: 1; transform: none; }
+.pg-reveal[data-in="now"] { opacity: 1; transform: none; transition: none; }
 .pg-kenburns { animation: pg-kb 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
 @keyframes pg-kb { from { transform: scale(1.04); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
 .pg-float { animation: pg-float 7s ease-in-out infinite; }
@@ -56,7 +57,7 @@
 .stg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .stg-d { aspect-ratio: 16 / 9; width: max(100cqw, calc(100cqh * 16 / 9)); }
 .stg-m { aspect-ratio: 1080 / 1918; width: max(100cqw, calc(100cqh * 1080 / 1918)); }
-.stg > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stg > img, .stg > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stg-anchor { position: absolute; transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; }
 .stg-d .stg-anchor { left: 73%; bottom: 20%; height: 40%; width: 34%; }
 .stg-m .stg-anchor { left: 50%; bottom: 21%; height: 32%; width: 60%; }

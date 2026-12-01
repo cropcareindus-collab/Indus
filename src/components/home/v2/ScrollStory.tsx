@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { products } from '../../../lib/data'
 import { ArrowIcon, cn } from '../../ui'
-import { useCutouts, prefersReduced } from '../hooks'
+import { useAutoRail, RailControls } from '../../ui/AutoRail'
+import { useCutouts, prefersReduced, useLazyVideo } from '../hooks'
 import { PackCard, pickCutouts } from './Plinth'
 
 type Ch = { n: string; title: string; te: string; teRead: string; line: string; range: string; to: string; groups?: string[]; slugs?: string[]; veg?: string[]; scene?: string }
@@ -95,7 +96,7 @@ function StoryDesktop({ packs }: { packs: ReturnType<typeof useChapterPacks> }) 
         im.onload = () => { if (i === 0 || i === lastFrame.current) draw(i, true) }
         return im
       })
-    }, { rootMargin: '1200px' })
+    }, { rootMargin: '100% 0px 100% 0px' })
     io.observe(wrap.current); return () => io.disconnect()
   }, [desk])
 
@@ -132,7 +133,7 @@ function StoryDesktop({ packs }: { packs: ReturnType<typeof useChapterPacks> }) 
     <div ref={wrap} className="relative hidden lg:block" style={{ height: '300vh' }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* background: seedling scrub (canvas) then crop scenes */}
-        <img src={frameUrl(0)} alt="" aria-hidden className="absolute inset-0 size-full object-cover" style={{ objectPosition: '50% 62%' }} />
+        <img src={frameUrl(0)} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: '50% 62%' }} />
         <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
         {CH.map((x, i) => x.scene && (
           <img key={x.n} src={x.scene} alt="" aria-hidden loading="lazy" decoding="async"
@@ -210,17 +211,12 @@ function StoryDesktop({ packs }: { packs: ReturnType<typeof useChapterPacks> }) 
 }
 
 function StoryMobile({ packs }: { packs: ReturnType<typeof useChapterPacks> }) {
-  const sc = useRef<HTMLDivElement>(null)
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    const el = sc.current; if (!el) return
-    const on = () => { const w = el.firstElementChild ? (el.firstElementChild as HTMLElement).offsetWidth + 12 : 300; setI(Math.max(0, Math.min(CH.length - 1, Math.round(el.scrollLeft / w)))) }
-    el.addEventListener('scroll', on, { passive: true }); return () => el.removeEventListener('scroll', on)
-  }, [])
+  const rail = useAutoRail()
+  const clip = useLazyVideo('/video/seedling-timelapse.mp4')
   return (
     <div className="relative overflow-hidden pb-12 lg:hidden">
       <div className="relative h-[62svh] min-h-[420px] overflow-hidden">
-        <video src="/video/seedling-timelapse.mp4" poster="/video/seedling-timelapse.jpg" autoPlay={!prefersReduced()} muted loop playsInline preload="metadata" aria-hidden className="absolute inset-0 size-full object-cover" />
+        <video ref={clip} poster="/video/seedling-timelapse.jpg" muted loop playsInline preload="none" aria-hidden className="absolute inset-0 size-full object-cover" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,16,9,.55),rgba(5,16,9,.1)_40%,#0b140d)]" />
         <div className="absolute inset-x-0 top-0 px-5 pt-24 text-white">
           <p className="text-[12px] font-bold uppercase tracking-[.22em] text-harvest-500">Seed to harvest</p>
@@ -228,23 +224,20 @@ function StoryMobile({ packs }: { packs: ReturnType<typeof useChapterPacks> }) {
         </div>
       </div>
       <div className="relative -mt-24 px-5">
-        <div className="mb-4 flex items-center gap-3 text-white">
-          <span className="font-display text-sm font-extrabold tabular-nums">{CH[i].n} <span className="text-white/50">/ 05</span></span>
-          <span className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/15"><span className="block h-full rounded-full bg-harvest-500 transition-[width] duration-300" style={{ width: `${((i + 1) / CH.length) * 100}%` }} /></span>
-        </div>
+        <RailControls rail={rail} label="seed to harvest chapters" tone="light" hideWhenFits={false} className="mb-4" />
       </div>
-      <div ref={sc} className="no-scrollbar relative flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5" role="region" aria-label="Seed to harvest chapters" tabIndex={0}>
+      <div ref={rail.ref} className="no-scrollbar relative flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain scroll-px-5 px-5" role="region" aria-label="Seed to harvest chapters" tabIndex={0}>
         {CH.map((c, k) => (
           <article key={c.n} className="relative w-[84%] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-[24px] border border-white/10 text-white shadow-[0_24px_50px_-20px_rgba(0,0,0,.7)]">
             <img src={c.scene ? c.scene.replace('-1600', '-800') : frameUrl(k === 0 ? 8 : 44)} alt="" aria-hidden loading="lazy" className="absolute inset-0 size-full object-cover" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,16,9,.78),rgba(5,16,9,.35)_45%,rgba(5,16,9,.85))]" />
-            <div className="relative flex min-h-[460px] flex-col p-5">
+            <div className="relative flex h-full min-h-[460px] flex-col p-5">
               <span className="font-display text-[4.2rem] font-extrabold leading-none tracking-[-0.05em] text-white/[.08] [-webkit-text-stroke:1.2px_rgba(255,255,255,.5)]">{c.n}</span>
               <h3 className="mt-1 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.02em]">{c.title}<span className="text-harvest-500">.</span> <span lang="te" className="font-telugu text-lg font-semibold text-white/85">{c.te}</span></h3>
               <p className="mt-2 text-[16px] leading-[1.6] text-white/80">{c.line}</p>
               <div className="mt-auto pt-4"><Packs items={packs[k]} w={86} /></div>
               <Link to={c.to} className="mt-3 inline-flex h-11 items-center justify-between gap-2 rounded-full bg-white/95 pl-4 pr-1.5 text-[14px] font-bold text-ink">
-                <span className="line-clamp-1">{c.range}</span><span className="grid size-8 shrink-0 place-items-center rounded-full bg-harvest-500"><ArrowIcon /></span>
+                <span className="truncate leading-normal">{c.range}</span><span className="grid size-8 shrink-0 place-items-center rounded-full bg-harvest-500"><ArrowIcon /></span>
               </Link>
             </div>
           </article>

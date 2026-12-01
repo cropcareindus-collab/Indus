@@ -1,5 +1,6 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { AutoRail } from '../components/ui/AutoRail'
 import { products, groupOf, waLink, loadProductFull, type Product } from '../lib/data'
 import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Arrow, Eyebrow, pad2 } from '../components/pages/kit'
@@ -178,11 +179,11 @@ function Detail({ slug }: { slug: string }) {
             </div>
             <Pill to={`/products?group=${slugify(g)}`} variant="outline">View all {g.toLowerCase()} <Arrow /></Pill>
           </div>
-          <div className="pg-noscroll -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+          <AutoRail label={`More ${g.toLowerCase()}`} className="mt-8" pad="-mx-4 scroll-px-4 px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:px-0" trackClassName="pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible" controlsClassName="mt-2 lg:hidden">
             {related.slice(0, 4).map(r => (
-              <div key={r.id} className="w-[62%] shrink-0 snap-start sm:w-[40%] lg:w-auto"><ProductCard p={r} /></div>
+              <div key={r.id} className="flex w-[62%] shrink-0 snap-start sm:w-[40%] lg:w-auto [&>*]:w-full"><ProductCard p={r} /></div>
             ))}
-          </div>
+          </AutoRail>
           <div className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6 text-[14px] font-semibold">
             {idx > 0 ? <Link className="inline-flex min-h-11 items-center rounded-full text-ink/70 hover:text-leaf-700" to={`/products/${products[idx - 1].slug}`}>← {products[idx - 1].name}</Link> : <span />}
             <span className="text-ink/70">{pad2(idx + 1)} / {products.length}</span>

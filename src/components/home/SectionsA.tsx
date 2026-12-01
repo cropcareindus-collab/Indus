@@ -5,6 +5,7 @@ import { products, seeds, groupOf } from '../../lib/data'
 import { SectionHeading, Img, Reveal, Button, ArrowIcon, cn } from '../ui'
 import { useVisible, useCount, useCutouts, prefersReduced, pad2 } from './hooks'
 import { opt, gimg, pimg } from './media'
+import { AutoRail } from '../ui/AutoRail'
 
 const GROUPS = ['Insecticides', 'Herbicides', 'Fungicides & Bactericides', 'Micronutrients', 'Water-Soluble Fertilizers', 'Organic Fertilizers', 'Biofertilizers', 'Bio Stimulants & PGR']
 const countOf = (g: string) => products.filter(p => groupOf(p.category) === g).length
@@ -27,49 +28,9 @@ export function GroupMarquee() {
   )
 }
 
-/* Generic auto-advancing rail with position + arrows */
-export function Rail({ children, count, label, className, auto = true }: { children: React.ReactNode; count: number; label: string; className?: string; auto?: boolean }) {
-  const [wrapRef, vis] = useVisible<HTMLDivElement>(0.3)
-  const sc = useRef<HTMLDivElement>(null)
-  const [idx, setIdx] = useState(0)
-  const hold = useRef(0)
-  const step = () => { const el = sc.current; const c = el?.querySelector<HTMLElement>('[data-card]'); return c ? c.offsetWidth + 16 : 300 }
-  const go = (d: number) => {
-    const el = sc.current; if (!el) return
-    const max = el.scrollWidth - el.clientWidth - 2
-    if (d > 0 && el.scrollLeft >= max) el.scrollTo({ left: 0, behavior: 'smooth' })
-    else el.scrollBy({ left: d * step(), behavior: 'smooth' })
-  }
-  useEffect(() => {
-    const el = sc.current; if (!el) return
-    const on = () => setIdx(Math.min(count - 1, Math.round(el.scrollLeft / step())))
-    el.addEventListener('scroll', on, { passive: true }); return () => el.removeEventListener('scroll', on)
-  }, [count])
-  useEffect(() => { sc.current?.scrollTo({ left: 0 }); setIdx(0) }, [count, label])
-  useEffect(() => {
-    if (!auto || !vis || prefersReduced()) return
-    const t = setInterval(() => { if (Date.now() - hold.current > 6000) go(1) }, 3200)
-    return () => clearInterval(t)
-  }, [vis, auto])
-  const pause = () => { hold.current = Date.now() }
-  return (
-    <div ref={wrapRef} className={className} onPointerDown={pause} onPointerEnter={pause} onFocus={pause} onWheel={pause}>
-      <div ref={sc} role="region" aria-label={label} tabIndex={0}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-6 pt-2 sm:scroll-px-8 sm:px-8 xl:scroll-px-[max(2rem,calc((100vw-1320px)/2+2rem))] xl:px-[max(2rem,calc((100vw-1320px)/2+2rem))]">
-        {children}
-      </div>
-      <div className="container-site flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="font-display text-sm font-bold tabular-nums text-ink">{pad2(idx + 1)} <span className="text-ink/70">/ {pad2(count)}</span></span>
-          <span className="h-[3px] w-28 overflow-hidden rounded-full bg-black/10 sm:w-48"><span className="block h-full rounded-full bg-leaf-600 transition-[width] duration-500" style={{ width: `${((idx + 1) / Math.max(1, count)) * 100}%` }} /></span>
-        </div>
-        <div className="flex gap-2">
-          <button type="button" aria-label="Previous" onClick={() => { pause(); go(-1) }} className="grid size-11 place-items-center rounded-full border border-black/10 bg-white hover:bg-leaf-50"><ArrowIcon className="size-4 rotate-180" /></button>
-          <button type="button" aria-label="Next" onClick={() => { pause(); go(1) }} className="grid size-11 place-items-center rounded-full bg-ink text-white hover:bg-leaf-800"><ArrowIcon className="size-4" /></button>
-        </div>
-      </div>
-    </div>
-  )
+/* Generic auto-advancing rail = the shared AutoRail */
+export function Rail({ children, label, className, auto = true }: { children: React.ReactNode; count?: number; label: string; className?: string; auto?: boolean }) {
+  return <AutoRail label={label} className={className} trackClassName="pb-6 pt-2" auto={auto}>{children}</AutoRail>
 }
 
 export function ProductCard({ p, i }: { p: (typeof products)[number]; i?: number }) {
@@ -82,7 +43,7 @@ export function ProductCard({ p, i }: { p: (typeof products)[number]; i?: number
       <div className="px-1.5 pb-1.5 pt-3.5">
         <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[.14em] text-leaf-700"><span>{groupOf(p.category)}</span>{i !== undefined && <span className="text-ink/70">{pad2(i + 1)}</span>}</p>
         <p className="mt-1 font-display text-xl font-extrabold tracking-[-0.02em] text-ink">{p.name}</p>
-        <p className="mt-0.5 line-clamp-1 text-sm text-ink/65">{p.formulation}</p>
+        <p className="mt-0.5 line-clamp-2 text-sm leading-snug text-ink/65">{p.formulation}</p>
         <span className="mt-2 inline-block rounded-full bg-leaf-50 px-2.5 py-1 font-mono text-[11px] text-leaf-800">{p.code}</span>
       </div>
     </Link>

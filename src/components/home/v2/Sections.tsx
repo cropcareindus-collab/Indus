@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { seeds, products } from '../../../lib/data'
 import { ArrowIcon, Reveal } from '../../ui'
-import { useVisible, useCount, prefersReduced, pad2 } from '../hooks'
+import { useAutoRail, RailControls, RAIL_PAD } from '../../ui/AutoRail'
+import { useVisible, useCount, prefersReduced, pad2, useLazyVideo } from '../hooks'
 import { MAP } from './mapData'
 
 /* ---------- INDAS seeds: real vegetable squares, Telugu name big, codes as chips ---------- */
@@ -15,17 +15,7 @@ const VEG = [
   { key: 'marigold', cat: 'Marigold', te: 'బంతి' },
 ]
 export function SeedsV2() {
-  const sc = useRef<HTMLDivElement>(null)
-  const [i, setI] = useState(0)
-  const drag = useRef<{ x: number; l: number; moved: boolean } | null>(null)
-  const step = () => { const c = sc.current?.querySelector<HTMLElement>('[data-card]'); return c ? c.offsetWidth + 20 : 320 }
-  const [ends, setEnds] = useState([true, false])
-  useEffect(() => {
-    const el = sc.current; if (!el) return
-    const on = () => { const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2; setI(end ? VEG.length - 1 : Math.max(0, Math.min(VEG.length - 1, Math.round(el.scrollLeft / step())))); setEnds([el.scrollLeft <= 2, end]) }
-    on(); el.addEventListener('scroll', on, { passive: true }); return () => el.removeEventListener('scroll', on)
-  }, [])
-  const go = (d: number) => sc.current?.scrollBy({ left: d * step(), behavior: prefersReduced() ? 'auto' : 'smooth' })
+  const rail = useAutoRail()
   return (
     <section aria-labelledby="seeds-h" className="relative overflow-hidden bg-[radial-gradient(120%_80%_at_80%_0%,#fff4cc_0%,#fbfaf6_45%)] py-20 sm:py-28">
       <div className="container-site flex flex-wrap items-end justify-between gap-6">
@@ -35,19 +25,12 @@ export function SeedsV2() {
           <p className="mt-3 text-[17px] leading-[1.6] text-ink/70">{seeds.length} hybrids across six crops.</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="font-display text-lg font-extrabold tabular-nums">{pad2(i + 1)} <span className="text-ink/45">/ {pad2(VEG.length)}</span></span>
-          <button type="button" aria-label="Previous crop" onClick={() => go(-1)} disabled={ends[0]} className="grid size-12 transition-opacity disabled:opacity-40 place-items-center rounded-full border border-black/10 bg-white shadow-sm"><ArrowIcon className="size-4 rotate-180" /></button>
-          <button type="button" aria-label="Next crop" onClick={() => go(1)} disabled={ends[1]} className="grid size-12 transition-opacity disabled:opacity-40 place-items-center rounded-full bg-ink text-white"><ArrowIcon className="size-4" /></button>
+          <RailControls rail={rail} label="seed crops" hideWhenFits={false} />
           <Link to="/seeds" className="hidden h-12 items-center rounded-full bg-leaf-700 px-5 text-sm font-bold text-white sm:inline-flex">All seeds</Link>
         </div>
       </div>
-      <div ref={sc} role="region" aria-label="INDAS seed crops" tabIndex={0}
-        className="no-scrollbar mt-10 flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-6 active:cursor-grabbing sm:scroll-px-8 sm:px-8 xl:scroll-px-[max(2rem,calc((100vw-1320px)/2+2rem))] xl:px-[max(2rem,calc((100vw-1320px)/2+2rem))]"
-        onPointerDown={e => { if (e.pointerType !== 'mouse' || !sc.current) return; drag.current = { x: e.clientX, l: sc.current.scrollLeft, moved: false }; sc.current.style.scrollSnapType = 'none' }}
-        onPointerMove={e => { const d = drag.current; if (!d || !sc.current) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) d.moved = true; sc.current.scrollLeft = d.l - dx }}
-        onPointerUp={() => { if (!sc.current) return; sc.current.style.scrollSnapType = ''; setTimeout(() => { if (drag.current) drag.current = null }, 0) }}
-        onPointerLeave={() => { if (sc.current) sc.current.style.scrollSnapType = ''; drag.current = null }}
-        onClickCapture={e => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation() } }}>
+      <div ref={rail.ref} role="region" aria-label="INDAS seed crops" tabIndex={0}
+        className={`no-scrollbar mt-10 flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-6 active:cursor-grabbing ${RAIL_PAD}`}>
         {VEG.map((v, k) => {
           const list = seeds.filter(s => s.category === v.cat)
           return (
@@ -80,6 +63,7 @@ function Num({ to, run, suffix = '' }: { to: number; run: boolean; suffix?: stri
 }
 export function NumbersV2() {
   const [ref, vis] = useVisible<HTMLDivElement>(0.3)
+  const bg = useLazyVideo('/video/v2-hero-540.mp4')
   const stats: { v: React.ReactNode; l: string; te: string }[] = [
     { v: 2009, l: 'Serving farmers since', te: 'నుండి' },
     { v: <Num to={products.length} run={vis} />, l: 'Products', te: 'ఉత్పత్తులు' },
@@ -88,8 +72,8 @@ export function NumbersV2() {
   ]
   return (
     <section aria-label="Indus in numbers" className="relative overflow-hidden bg-[#06120a] text-white">
-      <video src="/video/v2-hero-540.mp4" poster="/media/v2/aerial-field-900.webp" autoPlay={!prefersReduced()} muted loop playsInline preload="none" aria-hidden
-        className="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-[6px]" />
+      <video ref={bg} poster="/media/v2/aerial-field-900.webp" muted loop playsInline preload="none" aria-hidden
+        className="absolute inset-0 size-full scale-110 object-cover opacity-60" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,18,10,.75),rgba(6,18,10,.55)_50%,rgba(6,18,10,.85))]" />
       <div ref={ref} className="container-site relative py-16 sm:py-24">
         <p className="text-center text-[13px] font-bold uppercase tracking-[.22em] text-harvest-500">Indus in numbers</p>

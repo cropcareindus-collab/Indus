@@ -39,11 +39,11 @@ export function StageScene({ pack, mobilePack = false, children }: { pack?: Reac
   return (
     <div className="stg-wrap" aria-hidden={pack ? undefined : true}>
       <div className="stg stg-d hidden md:block">
-        <img src="/media/v2/stage-desktop.webp" alt="" fetchPriority="high" decoding="async" />
+        <picture><source media="(max-width: 767px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img src="/media/v2/stage-desktop.webp" srcSet="/media/v2/stage-desktop-sm.webp 836w, /media/v2/stage-desktop.webp 1920w" sizes="100vw" alt="" fetchPriority="high" decoding="async" /></picture>
         {pack && <div className="stg-anchor">{pack}</div>}
       </div>
       <div className="stg stg-m md:hidden">
-        <img src="/media/v2/stage-mobile.webp" alt="" fetchPriority="high" decoding="async" />
+        <picture><source media="(min-width: 768px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img src="/media/v2/stage-mobile.webp" srcSet="/media/v2/stage-mobile-sm.webp 470w, /media/v2/stage-mobile.webp 1080w" sizes="100vw" alt="" fetchPriority="high" decoding="async" /></picture>
         {pack && mobilePack && <div className="stg-anchor">{pack}</div>}
       </div>
       {children}

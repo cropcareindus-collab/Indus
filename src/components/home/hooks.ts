@@ -96,3 +96,26 @@ export function useCount(to: number, run: boolean, ms = 1400) {
 }
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')
+
+/** Phones (<=767 px), Save-Data or a 2g/3g connection: decorative background videos stay on their poster still. */
+export function liteMedia() {
+  try {
+    if (matchMedia('(max-width: 767px)').matches) return true
+    const c = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    return !!c && (!!c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || ''))
+  } catch { return false }
+}
+
+/** Decorative background video: no download until it is about to enter the viewport, plays only while on screen,
+ *  never loads at all on phones / Save-Data / slow connections (the poster still is shown instead). */
+export function useLazyVideo(src: string) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current; if (!v || prefersReduced() || liteMedia() || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = src; v.play().catch(() => {}) } else if (!v.paused) v.pause()
+    }, { rootMargin: '25% 0px 25% 0px' })
+    io.observe(v); return () => io.disconnect()
+  }, [src])
+  return ref
+}

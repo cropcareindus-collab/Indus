@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { AutoRail } from '../components/ui/AutoRail'
 import { seeds, waLink, loadSeedFull, type Seed } from '../lib/data'
 import { useSeo, breadcrumbLd, absUrl, SITE_URL } from '../lib/seo'
 import { Crumbs, Pill, Reveal, WaIcon, SafeImg, Eyebrow, Arrow, pad2 } from '../components/pages/kit'
@@ -158,9 +159,9 @@ function Detail({ slug }: { slug: string }) {
           <h2 className="font-display text-[32px] font-extrabold tracking-[-0.03em] text-ink md:text-[46px]">More <span className="text-leaf-700">INDAS</span> hybrids</h2>
           <Pill to="/seeds" variant="outline">All {seeds.length} seeds <Arrow /></Pill>
         </div>
-        <div className="pg-noscroll -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
-          {related.map(r => <div key={r.id} className="w-[62%] shrink-0 snap-start sm:w-[40%] lg:w-auto"><SeedCard s={r} /></div>)}
-        </div>
+        <AutoRail label="More INDAS hybrids" className="mt-8" pad="-mx-4 scroll-px-4 px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:px-0" trackClassName="pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible" controlsClassName="mt-2 lg:hidden">
+          {related.map(r => <div key={r.id} className="flex w-[62%] shrink-0 snap-start sm:w-[40%] lg:w-auto [&>*]:w-full"><SeedCard s={r} /></div>)}
+        </AutoRail>
         <div className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6 text-[14px] font-semibold">
           {idx > 0 ? <Link className="inline-flex min-h-11 items-center rounded-full text-ink/70 hover:text-leaf-700" to={`/seeds/${seeds[idx - 1].slug}`}>← {seeds[idx - 1].code}</Link> : <span />}
           <span className="text-ink/70">{pad2(idx + 1)} / {seeds.length}</span>

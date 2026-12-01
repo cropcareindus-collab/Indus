@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { markIntroDone, markIntroPortal } from './intro-state'
+import { liteMedia } from '../home/hooks'
 
 const KEY = 'icc-intro-seen'
 // impact point (seed top) in the seed-drop image, as fractions of the 16:9 frame
@@ -30,11 +31,13 @@ export default function Intro() {
     let killed = false
     let tl: { kill: () => void } | null = null
     const finish = () => { if (killed) return; killed = true; tl?.kill(); markIntroPortal(); markIntroDone(); setGone(true) }
-    const safety = window.setTimeout(finish, 4200)
+    const safety = window.setTimeout(finish, 2700)
     const el = root.current!
     const video = el.querySelector<HTMLVideoElement>('.i-video')!
     // the intro clip takes over when it can play within 350 ms; otherwise the still + CSS drop
     const hasVideo = new Promise<boolean>(res => {
+      if (liteMedia()) { res(false); return } // phones / slow data: still + CSS drop, no 1 MB clip
+      video.preload = 'auto'; video.src = '/video/v2-intro.mp4'
       const t = setTimeout(() => res(false), 350)
       video.addEventListener('canplay', () => { clearTimeout(t); res(true) }, { once: true })
       video.addEventListener('error', () => { clearTimeout(t); res(false) }, { once: true })
@@ -111,7 +114,7 @@ export default function Intro() {
             <source media="(max-width: 767px)" srcSet="/media/v2/seed-drop-900.webp" />
             <img src="/media/v2/seed-drop-1920.webp" alt="" className="absolute inset-0 size-full object-cover" fetchPriority="high" />
           </picture>
-          <video className="i-video absolute inset-0 size-full object-cover opacity-0" src="/video/v2-intro.mp4" muted playsInline preload="auto" aria-hidden="true" />
+          <video className="i-video absolute inset-0 size-full object-cover opacity-0" muted playsInline preload="none" aria-hidden="true" />
           {/* bokeh patch that hides the photo's hanging drop once the animated drop takes over */}
           <div className="i-patch absolute left-[45%] top-[21%] h-[26%] w-[8.6%] overflow-hidden opacity-0 blur-[1.5px] [mask-image:radial-gradient(closest-side,#000_62%,transparent)]">
             <img src="/media/v2/seed-drop-900.webp" alt="" className="absolute max-w-none" style={{ width: `${100 / .086}%`, height: `${100 / .26}%`, left: `${-(.355 / .086) * 100}%`, top: `${-(.21 / .26) * 100}%` }} />

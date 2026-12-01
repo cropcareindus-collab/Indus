@@ -1,21 +1,24 @@
-import { useEffect, useRef, useState, type ReactNode, type CSSProperties, type ElementType } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties, type ElementType } from 'react'
 import { Link } from 'react-router-dom'
 import './pages.css'
 
 /** Fades + lifts children in when they scroll into view (static under reduced motion). */
 export function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }: { children: ReactNode; delay?: number; className?: string; as?: ElementType }) {
   const ref = useRef<HTMLElement>(null)
-  const [inView, setIn] = useState(false)
-  useEffect(() => {
+  const [inView, setIn] = useState<'0' | 'now' | '1'>('0')
+  useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    if (typeof IntersectionObserver === 'undefined') { setIn(true); return }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setIn(true); io.disconnect() } }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
+    // first viewport: visible at first paint; below the fold: 450 ms fade-up, 1.2 s safety
+    if (typeof IntersectionObserver === 'undefined' || el.getBoundingClientRect().top < innerHeight) { setIn('now'); return }
+    const show = () => { setIn('1'); io.disconnect(); clearTimeout(t) }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) show() }, { rootMargin: '0px 0px 15% 0px', threshold: 0 })
+    const t = window.setTimeout(show, 1200)
     io.observe(el)
-    return () => io.disconnect()
+    return () => { io.disconnect(); clearTimeout(t) }
   }, [])
   return (
-    <Tag ref={ref} className={`pg-reveal ${className}`} data-in={inView ? '1' : '0'} style={{ '--d': `${delay}ms` } as CSSProperties}>
+    <Tag ref={ref} className={`pg-reveal ${className}`} data-in={inView} style={{ '--d': `${Math.min(delay / 2, 180)}ms` } as CSSProperties}>
       {children}
     </Tag>
   )

@@ -15,9 +15,10 @@ export function Img({ src, alt, ratio, className, imgClassName, fit = 'cover', p
       <img
         src={cur} alt={alt} sizes={sizes}
         loading={priority ? 'eager' : 'lazy'} decoding="async" {...(priority ? { fetchPriority: 'high' as const } : {})}
+        ref={el => { if (el && el.complete && el.naturalWidth && !loaded) setLoaded(true) }}
         onLoad={() => setLoaded(true)}
         onError={() => { if (fallback && cur !== fallback) setCur(fallback); else setLoaded(true) }}
-        className={cn('absolute inset-0 size-full transition-[opacity,transform] duration-700', fit === 'cover' ? 'object-cover' : 'object-contain', loaded ? 'opacity-100' : 'opacity-0', imgClassName)}
+        className={cn('absolute inset-0 size-full transition-[opacity,transform] duration-300', fit === 'cover' ? 'object-cover' : 'object-contain', loaded ? 'opacity-100' : 'opacity-0', imgClassName)}
         style={{ objectPosition: position }}
       />
     </div>

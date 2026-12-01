@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { waLink } from '../../lib/data'
 import { SectionHeading, Img, Reveal, Button, WhatsAppIcon, PhoneIcon, cn } from '../ui'
+import { AutoRail } from '../ui/AutoRail'
 import { useVisible, prefersReduced } from './hooks'
 import { opt, byCat } from './media'
 
@@ -38,32 +39,25 @@ export function Leadership() {
   )
 }
 
-/* 11. Events strip: horizontal auto-scroll with pause */
+/* 11. Events strip: auto-advancing rail (moves on its own, resumes after a swipe) */
 export function Events() {
   const items = [...byCat('Corporate Events'), ...byCat('Farmer Seminars')].slice(0, 14)
-  const [paused, setPaused] = useState(false)
-  const row = [...items, ...items]
   return (
     <section aria-labelledby="ev-h" className="relative overflow-hidden py-20 sm:py-28">
       <div className="container-site flex flex-wrap items-end justify-between gap-6">
         <SectionHeading eyebrow="Events and seminars" telugu="సమావేశాలు" title={<span id="ev-h">Meetings that move</span>} accent="farms." />
-        <div className="flex gap-2">
-          <button type="button" onClick={() => setPaused(p => !p)} aria-pressed={paused} className="h-11 rounded-full border border-black/10 bg-white px-5 text-sm font-semibold">{paused ? 'Play' : 'Pause'} strip</button>
-          <Button to="/gallery" variant="secondary">Gallery</Button>
-        </div>
+        <Button to="/gallery" variant="secondary">Gallery</Button>
       </div>
-      <div className="icc-marquee-wrap mt-10" data-paused={paused} onTouchStart={() => setPaused(true)}>
-        <ul className="icc-marquee flex w-max gap-4 pl-4" style={{ ['--mq-dur' as string]: '70s' }}>
-          {row.map((g, k) => (
-            <li key={k} aria-hidden={k >= items.length || undefined} className={cn('w-[280px] shrink-0 sm:w-[360px]', k % 3 === 1 && 'mt-8')}>
-              <figure className="overflow-hidden rounded-[24px] border border-black/[.06] bg-white p-1.5 shadow-[0_14px_30px_-20px_rgba(12,26,18,.4)]">
-                <Img src={opt(g.imageUrl)} fallback={g.imageUrl} alt={k >= items.length ? '' : g.altText || g.title} ratio="4/3" className="rounded-[19px]" />
-                <figcaption className="line-clamp-1 px-2.5 pb-1.5 pt-2.5 text-[14px] font-semibold text-ink/80">{g.title}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <AutoRail label="Events and seminars" className="mt-10" trackClassName="pb-4 pt-1">
+        {items.map(g => (
+          <figure key={g.id} className="flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-black/[.06] bg-white p-1.5 shadow-[0_14px_30px_-20px_rgba(12,26,18,.4)] sm:w-[360px]">
+            <Img src={opt(g.imageUrl)} fallback={g.imageUrl} alt={g.altText || g.title} ratio="4/3" position="50% 28%" className="rounded-[19px]" />
+            <figcaption className="px-2.5 pb-3 pt-2.5 text-[14px] font-semibold leading-[1.35] text-ink/80">
+              <span className="line-clamp-2 min-h-[2.7em]">{g.title}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </AutoRail>
     </section>
   )
 }

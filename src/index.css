@@ -38,8 +38,18 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 /* Reveal primitive */
-.reveal { opacity: 0; transform: translate3d(0, var(--rv-y, 28px), 0); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); }
+.reveal { opacity: 0; transform: translate3d(0, var(--rv-y, 24px), 0); transition: opacity .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); }
 .reveal.is-in { opacity: 1; transform: none; }
+.reveal.is-now { opacity: 1; transform: none; transition: none; }
+.anim-off, .anim-off * { animation-play-state: paused !important; }
+/* Phones / tablets: no live blur, drop-shadow or blur filters (they repaint every scroll frame on mid-range phones);
+   translucent bars and cards get a solid-enough tint instead. */
+@media (max-width: 1023px) {
+  [class*="backdrop-blur"], [class*="backdrop-saturate"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  [class*="drop-shadow"] { --tw-drop-shadow: initial !important; }
+  video[class*="blur-"], img[class*="blur-"] { --tw-blur: initial !important; }
+  .hx-shadow, .hx-shadow::after { filter: none !important; }
+}
 
 /* Marquee (auto-scroll, pause on hover/focus) */
 @keyframes icc-marquee { to { transform: translate3d(-50%, 0, 0); } }
