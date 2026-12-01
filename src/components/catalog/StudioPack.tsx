@@ -43,7 +43,7 @@ export function StageScene({ pack, mobilePack = false, children }: { pack?: Reac
         {pack && <div className="stg-anchor">{pack}</div>}
       </div>
       <div className="stg stg-m md:hidden">
-        <picture><source media="(min-width: 768px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img src="/media/v2/stage-mobile.webp" srcSet="/media/v2/stage-mobile-sm.webp 470w, /media/v2/stage-mobile.webp 1080w" sizes="100vw" alt="" fetchPriority="high" decoding="async" /></picture>
+        <picture><source media="(min-width: 768px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><img src="/media/v2/stage-mobile.webp" srcSet="/media/v2/stage-mobile-sm.webp 470w, /media/v2/stage-mobile-860.webp 860w, /media/v2/stage-mobile.webp 1080w" sizes="100vw" alt="" fetchPriority="high" decoding="async" /></picture>
         {pack && mobilePack && <div className="stg-anchor">{pack}</div>}
       </div>
       {children}

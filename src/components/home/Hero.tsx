@@ -137,7 +137,7 @@ export default function Hero() {
       <div className="hx-scene -z-20" data-depth="0.25">
         <div className="hx-drift absolute inset-0 transition-transform duration-[1600ms] ease-[cubic-bezier(.2,.75,.15,1)]" style={{ transform: cam ? 'scale(1)' : 'scale(1.12)' }}>
           <picture>
-            <source media="(max-aspect-ratio: 1/1)" srcSet="/media/v2/stage-mobile-sm.webp 470w, /media/v2/stage-mobile.webp 1080w" sizes="(max-width: 480px) 120vw, 100vw" />
+            <source media="(max-aspect-ratio: 1/1)" srcSet="/media/v2/stage-mobile-sm.webp 470w, /media/v2/stage-mobile-860.webp 860w, /media/v2/stage-mobile.webp 1080w" sizes="(max-width: 480px) 125vw, 100vw" />
             <img src="/media/v2/stage-desktop.webp" srcSet="/media/v2/stage-desktop-sm.webp 836w, /media/v2/stage-desktop.webp 1920w" sizes="110vw" alt="" className="absolute inset-0 size-full object-cover" fetchPriority="high" />
           </picture>
           <video ref={vid} muted playsInline loop preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)}
