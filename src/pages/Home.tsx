@@ -38,7 +38,10 @@ function Near({ c: C, h, k }: { c: ComponentType; h: string; k: number }) {
     const el = ref.current; if (!el || on) return
     if (typeof IntersectionObserver === 'undefined' || location.hash) { setOn(true); return }
     let t = 0
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setOn(true) }, { rootMargin: '150% 0px 150% 0px' })
+    // before any interaction, nearby sections mount in idle time so they never compete with the hero's first render
+    const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o: object) => number }).requestIdleCallback
+    const soon = () => { if (armed || !ric) setOn(true); else ric(() => setOn(true), { timeout: 1500 }) }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) soon() }, { rootMargin: '100% 0px 100% 0px' })
     io.observe(el)
     const onArm = () => { t = window.setTimeout(() => setOn(true), 40 * k) }
     if (armed) onArm(); else armListeners.add(onArm)
@@ -49,7 +52,14 @@ function Near({ c: C, h, k }: { c: ComponentType; h: string; k: number }) {
 }
 
 export default function Home() {
-  useEffect(() => { if (armed) return; ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, arm, { passive: true })) }, [])
+  useEffect(() => {
+    if (armed) return
+    ;['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, arm, { passive: true }))
+    // no interaction yet: the rest of the page still builds itself quietly once the first screen has settled
+    const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o: object) => number }).requestIdleCallback
+    const t = window.setTimeout(() => (ric ? ric(arm, { timeout: 2000 }) : arm()), 3500)
+    return () => clearTimeout(t)
+  }, [])
   // copy for "/" comes from seo-meta.mjs PAGES (same as the prerendered HTML)
   useSeo({ title: '', description: '', path: '/' })
   return (
