@@ -151,7 +151,7 @@ export default function Hero() {
               transition={{ duration: .55, ease: [.2, .8, .2, 1] }} className="relative h-full max-h-[64vh] w-full">
               <Link to={subj.href} className="group absolute inset-0 flex items-end justify-center lg:items-center" aria-label={`${subj.name}: ${subj.sub}`}>
                 {!ready ? <span className="block h-full" style={{ aspectRatio: '4 / 5' }} /> : cutSrc ? (
-                  <img src={cutSrc} alt={`${subj.name} pack`} className="h-full w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.45)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-[-1.5deg]" />
+                  <img src={cutSrc} alt={`${subj.name} pack`} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" className="h-full w-auto max-w-full object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.45)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-[-1.5deg]" />
                 ) : (
                   <span className="relative block h-full max-h-full overflow-hidden rounded-[28px] border border-white/30 bg-white/10 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] backdrop-blur-xl transition-transform duration-700 group-hover:-translate-y-2" style={{ aspectRatio: '4 / 5' }}>
                     <img src={subj.opt || subj.img} alt={`${subj.name} pack`} onError={e => { const t = e.currentTarget; if (t.src.indexOf(subj.img) < 0) t.src = subj.img }} className="size-full rounded-[22px] object-cover" style={{ objectPosition: '50% 45%' }} />

@@ -80,7 +80,7 @@ export function ProductCard({ p, i }: { p: (typeof products)[number]; i?: number
         ? <Img src={cut} fallback={pimg(p.slug, 'card')} alt={`${p.name} pack`} ratio="375/480" fit="contain" className="rounded-[18px] bg-[radial-gradient(80%_70%_at_50%_40%,#ffffff,#e3f4ea)]" imgClassName="p-5 drop-shadow-[0_18px_18px_rgba(12,26,18,.25)] group-hover:scale-[1.05] group-hover:-rotate-2" />
         : <Img src={pimg(p.slug, 'card')} fallback={p.sheetImageUrl || p.imageUrl} alt={`${p.name} pack`} ratio="375/480" className="rounded-[18px] bg-[#b9bcbc]" imgClassName="group-hover:scale-[1.04]" />}
       <div className="px-1.5 pb-1.5 pt-3.5">
-        <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[.14em] text-leaf-700"><span>{groupOf(p.category)}</span>{i !== undefined && <span className="text-ink/35">{pad2(i + 1)}</span>}</p>
+        <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[.14em] text-leaf-700"><span>{groupOf(p.category)}</span>{i !== undefined && <span className="text-ink/55">{pad2(i + 1)}</span>}</p>
         <p className="mt-1 font-display text-xl font-extrabold tracking-[-0.02em] text-ink">{p.name}</p>
         <p className="mt-0.5 line-clamp-1 text-sm text-ink/65">{p.formulation}</p>
         <span className="mt-2 inline-block rounded-full bg-leaf-50 px-2.5 py-1 font-mono text-[11px] text-leaf-800">{p.code}</span>

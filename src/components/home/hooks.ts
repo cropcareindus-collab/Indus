@@ -34,7 +34,7 @@ const BAD_CUTOUTS = new Set(["indus-sulfire", "indus-groful-prom", "indus-insta"
 let cutCache: Promise<Record<string, string>> | null = null
 export function loadCutouts(): Promise<Record<string, string>> {
   if (!cutCache) {
-    cutCache = fetch('/media/cutouts/manifest.json', { cache: 'no-cache' })
+    cutCache = fetch('/media/cutouts/manifest.json')
       .then(r => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : {}))
       .then((m: unknown) => {
         const out: Record<string, string> = {}
