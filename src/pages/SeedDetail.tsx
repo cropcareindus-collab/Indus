@@ -56,7 +56,7 @@ function Detail({ slug }: { slug: string }) {
   return (
     <div className="bg-paper">
       <section className="relative isolate overflow-hidden rounded-b-[36px] bg-leaf-950 text-white md:rounded-b-[56px]">
-        <div aria-hidden className="absolute inset-0 -z-20"><img src={cropScene(s.category)} srcSet={`${cropScene(s.category).replace('-1600', '-800')} 800w, ${cropScene(s.category)} 1600w`} sizes="(max-aspect-ratio: 1/1) 300vw, 100vw" alt="" className="pg-kenburns h-full w-full object-cover" /></div>
+        <div aria-hidden className="absolute inset-0 -z-20"><picture><source media="(max-aspect-ratio: 1/1)" srcSet={cropScene(s.category).replace('-1600', '-m')} /><img src={cropScene(s.category)} srcSet={`${cropScene(s.category).replace('-1600', '-800')} 800w, ${cropScene(s.category)} 1600w`} sizes="100vw" alt="" fetchPriority="high" className="pg-kenburns h-full w-full object-cover" /></picture></div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,30,18,.7)_0%,rgba(8,30,18,.45)_40%,rgba(8,30,18,.9)_100%)] lg:bg-[linear-gradient(100deg,rgba(8,30,18,.35)_0%,rgba(8,30,18,.55)_45%,rgba(8,30,18,.88)_100%)]" />
         <div aria-hidden className="pg-ghost absolute -bottom-[.08em] right-[2%] -z-10 text-right text-[34vw] md:text-[22vw]">F1</div>
         <div className="container-site pb-14 pt-24 md:pb-20 md:pt-32">

@@ -79,6 +79,9 @@ export const Leaf = ({ className = '', style }: { className?: string; style?: CS
   </svg>
 )
 
+/** Portrait phone crop of a page-hero photo (540 px wide), when one exists. Keep in sync with scripts/prerender.mjs. */
+export const heroMobile = (image: string) => /^\/media\/v2\/(crops\/[a-z]+|aerial-field|gallery-hero)-(1600|1920)\.webp$/.test(image) ? image.replace(/-(1600|1920)\.webp$/, '-m.webp') : undefined
+
 /** v2 cinematic inner-page hero: full-bleed real-look scene (optional drone video), warm golden grade,
  * outlined ghost word fully visible, big Manrope headline with a gold accent. */
 export function PageHero({ image, ghost, eyebrow, title, accent, sub, crumbs, children, aside, imgPos = 'center', video, bg }: {
@@ -94,11 +97,16 @@ export function PageHero({ image, ghost, eyebrow, title, accent, sub, crumbs, ch
   }, [video])
   const set = image.endsWith('-1920.webp') ? `${image.replace('-1920.webp', '-900.webp')} 900w, ${image} 1920w`
     : image.endsWith('-1600.webp') ? `${image.replace('-1600.webp', '-800.webp')} 800w, ${image} 1600w` : undefined
+  // portrait 540x960 crop for phones (same file the prerendered shell shows first)
+  const mob = heroMobile(image)
   return (
     <section className="relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden rounded-b-[36px] pt-[calc(96px+15vw)] md:pt-0 bg-leaf-950 text-white md:min-h-[700px] md:rounded-b-[56px] lg:h-[92svh] lg:max-h-[960px]">
       {bg ? <div className="absolute inset-0 -z-20">{bg}</div> : <div className="absolute inset-0 -z-20 overflow-hidden">
         <div className={playing ? 'absolute inset-0' : 'pg-kenburns absolute inset-0'}>
-          <img src={image} alt="" className="h-full w-full object-cover" style={{ objectPosition: imgPos }} fetchPriority="high" {...(set ? { srcSet: set, sizes: '(max-aspect-ratio: 1/1) 250vw, 100vw' } : {})} />
+          <picture>
+            {mob && <source media="(max-aspect-ratio: 1/1)" srcSet={mob} />}
+            <img src={image} alt="" className="h-full w-full object-cover" style={{ objectPosition: mob ? undefined : imgPos }} fetchPriority="high" {...(set ? { srcSet: set, sizes: mob ? '100vw' : '(max-aspect-ratio: 1/1) 250vw, 100vw' } : {})} />
+          </picture>
           {video && <video ref={vid} muted playsInline loop preload="none" aria-hidden="true" onPlaying={() => setPlaying(true)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`} style={{ objectPosition: imgPos }} />}
         </div>
