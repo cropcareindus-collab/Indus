@@ -124,7 +124,8 @@ export function PageHero({ image, ghost, eyebrow, title, accent, sub, crumbs, ch
       <div aria-hidden className="pg-ghost absolute inset-x-0 top-[84px] -z-10 text-center text-[18vw] md:top-[15%] md:text-[15.5vw]">{ghost}</div>
       <Leaf className="pg-float pointer-events-none absolute right-[5%] top-[30%] -z-10 hidden h-12 w-12 text-leaf-500/60 blur-[1px] md:block" style={{ '--r': '-18deg' } as CSSProperties} />
       <div className="container-site grid items-end gap-8 pb-12 pt-36 md:pb-16 md:pt-32 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
-        <div className="min-w-0">
+        {/* stage heroes carry a pack on the right: on tablets keep the copy clear of it */}
+        <div className={bg ? 'min-w-0 md:max-w-[62%] lg:max-w-none' : 'min-w-0'}>
           <Crumbs items={crumbs} light />
           <div className="mt-5"><Eyebrow light>{eyebrow}</Eyebrow></div>
           <h1 className="mt-5 text-balance font-display text-[clamp(2.6rem,6.4vw,6rem)] font-extrabold leading-[.96] tracking-[-0.045em] [text-shadow:0_2px_30px_rgba(0,0,0,.35)]">

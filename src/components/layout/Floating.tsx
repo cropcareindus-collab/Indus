@@ -42,7 +42,7 @@ export default function Floating() {
       </button>
       <div className={cn('fixed inset-x-3 z-40 flex gap-2 rounded-full border border-black/[.06] bg-white/90 p-1.5 shadow-[0_14px_40px_-14px_rgba(12,26,18,.45)] backdrop-blur-xl transition-[opacity,transform] duration-500 lg:hidden bottom-[max(12px,env(safe-area-inset-bottom))]',
         pastHero ? 'opacity-100' : 'pointer-events-none translate-y-6 opacity-0')}>
-        <a href={waLink('Hello Indus Crop Care, I need advice for my crop.')} target="_blank" rel="noopener noreferrer" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#137a3c] text-[15px] font-semibold text-white"><WhatsAppIcon className="size-5" />WhatsApp</a>
+        <a href={waLink('Hello Indus Crop Care, I need advice for my crop.', pathname)} target="_blank" rel="noopener noreferrer" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#137a3c] text-[15px] font-semibold text-white"><WhatsAppIcon className="size-5" />WhatsApp</a>
         <a href={CARE_TEL} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-semibold text-white"><PhoneIcon className="size-5" />Call</a>
         <button type="button" onClick={toTop} aria-label="Back to top" className="grid size-12 shrink-0 place-items-center rounded-full bg-leaf-50 text-leaf-800"><Icon name="up" className="size-5" /></button>
       </div>
