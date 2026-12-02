@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { products, waLink, groupOf } from '../../lib/data'
+import { products, waLink, groupOf, site } from '../../lib/data'
+import { useLive } from '../../lib/live'
+import { heroText } from '../../lib/hero-text.mjs'
 import { Button, WhatsAppIcon, ArrowIcon, cn } from '../ui'
 import { onIntroDone, onIntroPortal, introPortal } from '../layout/intro-state'
 import { useCutoutsState, prefersReduced, pad2, liteMedia } from './hooks'
@@ -28,6 +30,8 @@ const STAGE = {
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
 export default function Hero() {
+  useLive() // re-render when admin-saved hero text lands
+  const ht = heroText(site)
   const [i, setI] = useState(0)
   const [auto, setAuto] = useState(true)
   const [cam, setCam] = useState(introPortal())
@@ -181,12 +185,12 @@ export default function Hero() {
       <div ref={copyRef} className="hx-copy">
         <h1 style={{ transform: cam ? 'none' : 'translate3d(0,22px,0)', transition: 'transform 1.1s cubic-bezier(.2,.8,.2,1)' }}
           className="hx-h1 font-display font-extrabold leading-[.98] tracking-[-0.045em] [text-shadow:0_2px_24px_rgba(0,0,0,.35)]">
-          <span className="block">Advancing</span><span className="block">Crop Health.</span><span className="block">Growing <span className="text-harvest-500">Tomorrow.</span></span>
+          <span className="block">{ht.line1a}</span>{ht.line1b && <span className="block">{ht.line1b}</span>}<span className="block">{ht.lead && <>{ht.lead} </>}<span className="text-harvest-500">{ht.accent}</span></span>
         </h1>
-        <p lang="te" className="hx-motto font-telugu font-semibold text-white/95 [text-shadow:0_1px_12px_rgba(0,0,0,.4)]">రైతన్నకు భరోసా.. ఇండస్ ఉత్పాదనలు</p>
+        <p lang="te" className="hx-motto font-telugu font-semibold text-white/95 [text-shadow:0_1px_12px_rgba(0,0,0,.4)]">{ht.motto}</p>
         <div className="hx-ctas">
-          <Button to="/products" variant="gold" size="lg" className="hx-cta">Explore products <ArrowIcon className="hx-cta-arrow size-4 shrink-0" /></Button>
-          <Button href={waLink('Hello Indus Crop Care, I would like product advice for my crop.')} variant="light" size="lg" className="hx-cta" ariaLabel="WhatsApp" icon={<WhatsAppIcon className="size-5 shrink-0" />}><span className="hx-cta-label">WhatsApp</span></Button>
+          <Button {...(ht.ctaLink.startsWith('/') ? { to: ht.ctaLink } : { href: ht.ctaLink })} variant="gold" size="lg" className="hx-cta">{ht.ctaText} <ArrowIcon className="hx-cta-arrow size-4 shrink-0" /></Button>
+          <Button href={waLink('Hello Indus Crop Care, I would like product advice for my crop.')} variant="light" size="lg" className="hx-cta" ariaLabel={ht.waText} icon={<WhatsAppIcon className="size-5 shrink-0" />}><span className="hx-cta-label">{ht.waText}</span></Button>
         </div>
       </div>
 

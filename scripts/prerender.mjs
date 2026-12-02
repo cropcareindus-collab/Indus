@@ -9,6 +9,7 @@ import {
   SITE, PAGES, PAGE_OG, ogFor, abs, pageUrl, groupOf, kindOf, siteGraph, breadcrumbLd, productLd, seedLd, itemListLd, ldJson,
   productTitle, productDescription, productAlt, seedTitle, seedDescription, seedAlt, waEnquiry,
 } from '../src/lib/seo-meta.mjs'
+import { heroText } from '../src/lib/hero-text.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
@@ -26,7 +27,10 @@ const rootOpen = template.indexOf('<div id="root">')
 const bodyClose = template.lastIndexOf('</body>')
 const rootClose = template.lastIndexOf('</div>', bodyClose)
 if (rootOpen < 0 || rootClose < rootOpen) throw new Error('prerender: #root not found in dist/index.html')
+const ht = heroText(read('site-settings.json').general)
+// the home shell's h1 follows admin > Settings > Home hero text (same words + gold last word as the React hero)
 const homeShell = template.slice(rootOpen + '<div id="root">'.length, rootClose)
+  .replace(/<h1>[\s\S]*?<\/h1>/, () => `<h1>${e(ht.line1)} ${ht.lead ? e(ht.lead) + ' ' : ''}<b>${e(ht.accent)}</b></h1>`)
 
 // strip the template's own SEO tags; each route gets a fresh set
 const stripped = template

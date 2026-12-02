@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getGeneral, saveGeneral, type Rec } from '../store'
 import { Btn, Field, Input, Area, PageHead, Notice, card } from '../ui'
 import { PublishButton } from '../AdminApp'
+import { HERO_DEFAULTS } from '../../lib/hero-text.mjs'
 
 const FIELDS: [string, string, 'in' | 'area'][] = [
   ['phoneSecondary', 'Customer care phone (shown in footer and contact page)', 'in'],
@@ -13,7 +14,11 @@ const FIELDS: [string, string, 'in' | 'area'][] = [
   ['tagline', 'Tagline (English)', 'in'],
   ['teluguTagline', 'Telugu motto', 'in'],
 ]
-const HERO: [string, string][] = [['titleLine1', 'Hero title line 1'], ['titleLine2', 'Hero title line 2'], ['subtitle', 'Hero sub text']]
+// keys read by src/lib/hero-text.mjs (empty = the default text, shown as the placeholder)
+const HERO: [string, string][] = [
+  ['titleLine1', 'Hero title line 1'], ['titleLine2', 'Hero title line 2 (last word shows in gold)'], ['teluguMotto', 'Telugu motto under the title'],
+  ['primaryCtaText', 'Main button text'], ['primaryCtaLink', 'Main button link (/products or https://…)'], ['whatsappCtaText', 'WhatsApp button text'],
+]
 
 export default function Settings() {
   const [g, setG] = useState<Rec | null>(null)
@@ -43,7 +48,7 @@ export default function Settings() {
         ))}
         <h2 className="pt-2 font-display text-lg font-extrabold md:col-span-2">Home hero text</h2>
         {HERO.map(([k, l]) => (
-          <Field key={k} label={l}><Input name={`hero.${k}`} value={g.hero?.[k] ?? ''} onChange={e => setG({ ...g, hero: { ...(g.hero ?? {}), [k]: e.target.value } })} /></Field>
+          <Field key={k} label={l}><Input name={`hero.${k}`} value={g.hero?.[k] ?? ''} placeholder={HERO_DEFAULTS[k as keyof typeof HERO_DEFAULTS]} lang={k === 'teluguMotto' ? 'te' : undefined} onChange={e => setG({ ...g, hero: { ...(g.hero ?? {}), [k]: e.target.value } })} /></Field>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap items-start justify-between gap-4"><PublishButton /><Btn onClick={save} disabled={busy}>Save settings</Btn></div>
