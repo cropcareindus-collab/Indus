@@ -16,7 +16,11 @@ export type Seed = {
   shortDescription?: string; description?: string; teluguDescription?: string; imageUrl?: string
   [k: string]: unknown
 }
-export type GalleryItem = { id: string; title: string; description?: string; category: string; imageUrl: string; altText?: string; caption?: string }
+export type GalleryItem = {
+  id: string; title: string; description?: string; category: string; imageUrl: string; altText?: string; caption?: string
+  /** Admin video items: mediaType 'video' + videoUrl (Cloudinary), posterUrl = first frame JPG, width/height when known. */
+  mediaType?: 'image' | 'video'; videoUrl?: string; posterUrl?: string; width?: number; height?: number
+}
 
 export const products = (productsRaw as Product[]).filter(p => p.isPublished !== false)
 /** Full records saved by the admin after the v2 baseline (Firestore), by slug. Filled by lib/live.ts. */
@@ -41,7 +45,8 @@ export const groupOf = (c: string) =>
   : /biofert/i.test(c) ? 'Biofertilizers'
   : /water-soluble/i.test(c) ? 'Water-Soluble Fertilizers'
   : /organic/i.test(c) ? 'Organic Fertilizers'
-  : 'Micronutrients'
+  : /nutrient/i.test(c) || !c?.trim() ? 'Micronutrients'
+  : c.trim() // admin-made category (QA BUG-10): its own group on the public site
 
 /** WhatsApp number (digits, with 91) from site settings; admin-editable. */
 export const waNumber = () => { const d = String(site.whatsappNumber ?? '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d.length === 12 ? d : '918886069143' }

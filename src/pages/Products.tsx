@@ -6,7 +6,7 @@ import { useSeo, breadcrumbLd } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, pad2 } from '../components/pages/kit'
 import { StageScene, StagePack, useCutoutsState } from '../components/catalog/StudioPack'
 import ProductCard from '../components/catalog/ProductCard'
-import { GROUP_ORDER, GROUP_META, groupCounts, groupFromSlug, slugify } from '../components/catalog/catalog'
+import { GROUP_META, allGroups, groupMeta, groupCounts, groupFromSlug, slugify } from '../components/catalog/catalog'
 
 type Sort = 'catalogue' | 'az' | 'za' | 'code'
 const SORTS: { v: Sort; label: string }[] = [
@@ -39,6 +39,18 @@ export default function Products() {
     const next = new URLSearchParams(window.location.search)
     if (v) next.set(k, v); else next.delete(k)
     setParams(next, { replace: true, preventScrollReset: true })
+  }
+  // QA BUG-12: a category chip filters in place; if the results heading is out of view, glide to it (never to the page top)
+  const pickGroup = (v: string | null) => {
+    setParam('group', v)
+    requestAnimationFrame(() => {
+      const h = document.getElementById('results'); if (!h) return
+      const top = h.getBoundingClientRect().top
+      if (top > 96 && top < window.innerHeight * 0.55) return
+      const y = window.scrollY + top - 110
+      const l = (window as unknown as { __lenis?: { scrollTo: (n: number) => void } }).__lenis
+      if (l) l.scrollTo(y); else window.scrollTo({ top: y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    })
   }
 
   const list = useMemo(() => {
@@ -75,7 +87,7 @@ export default function Products() {
         image="/media/v2/stage-desktop.webp"
         bg={<StageScene pack={hero ? <StagePack key={hero.p.slug} src={hero.cut} alt={`${hero.p.name} pack`} /> : undefined} />}
         ghost={group ? GROUP_META[group]?.word ?? 'PROTECT' : 'PROTECT'}
-        eyebrow={`${products.length} products · 8 groups`}
+        eyebrow={`${products.length} products · ${allGroups().length} groups`}
         title={group ? 'Our' : 'Every crop need,'} accent={group ? group + '.' : 'one catalogue.'}
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]}
         sub={<>Crop protection and plant nutrition from Indus Crop Care, made under ISO 9001:2015 quality standards.</>}
@@ -102,15 +114,15 @@ export default function Products() {
             </label>
           </div>
           <div className="pg-noscroll pg-fade-x -mx-3 mt-3 flex gap-2 overflow-x-auto px-3 pb-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Filter by product group">
-            <Chip active={!group} onClick={() => setParam('group', null)} label="All" count={products.length} />
-            {GROUP_ORDER.map(g => (
-              <Chip key={g} active={group === g} onClick={() => setParam('group', group === g ? null : slugify(g))} label={g} count={counts[g] ?? 0} tint={GROUP_META[g].tint} />
+            <Chip active={!group} onClick={() => pickGroup(null)} label="All" count={products.length} />
+            {allGroups().map(g => (
+              <Chip key={g} active={group === g} onClick={() => pickGroup(group === g ? null : slugify(g))} label={g} count={counts[g] ?? 0} tint={groupMeta(g).tint} />
             ))}
           </div>
         </div>
 
         <div className="mt-8 flex items-end justify-between gap-4">
-          <h2 className="font-display text-[26px] font-extrabold tracking-[-0.02em] text-ink md:text-[34px]">{group ?? 'All products'}</h2>
+          <h2 id="results" className="scroll-mt-28 font-display text-[26px] font-extrabold tracking-[-0.02em] text-ink md:text-[34px]">{group ?? 'All products'}</h2>
           <p className="shrink-0 text-[14px] font-semibold text-ink/70" aria-live="polite">
             <span className="text-ink">{pad2(list.length)}</span> / {products.length}
           </p>

@@ -37,8 +37,9 @@
 .sp-box { position: absolute; left: 50%; bottom: 27.5cqw; height: 78cqw; width: 80cqw; transform: translateX(-50%); z-index: 3;
   display: flex; align-items: flex-end; justify-content: center; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .sp-pack { max-height: 100%; max-width: 100%; height: 100%; width: 100%; object-fit: contain; object-position: center bottom; display: block; }
-/* rejected packshots: never upscaled, centred smaller, white backgrounds melt into the cove */
-.sp-frame { height: auto; width: auto; max-height: 72%; max-width: 70%; border-radius: 3cqw; mix-blend-mode: multiply; }
+/* packshots without a usable cut-out (QA BUG-03): margin-trimmed WebP, the whole pack at full card height,
+   standing on the same baseline as cut-outs; white backgrounds melt into the cove */
+.sp-frame { height: 100%; width: 100%; object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; }
 .sp-refl { position: absolute; left: 0; top: 100%; height: 100%; width: 100%; transform: scaleY(-1); opacity: .07;
   display: flex; align-items: flex-end; justify-content: center; pointer-events: none;
   -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 22%); mask-image: linear-gradient(0deg, #000 0%, transparent 22%); }

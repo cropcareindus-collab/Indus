@@ -26,7 +26,14 @@ export const groupCounts = () => {
 }
 
 /** Accepts a slug (`water-soluble-fertilizers`) or a raw group name (`Water-Soluble Fertilizers`, used by home/footer links). */
-export const groupFromSlug = (slug: string | null) => (slug ? GROUP_ORDER.find(g => slugify(g) === slugify(slug)) : null) ?? null
+export const groupFromSlug = (slug: string | null) => (slug ? allGroups().find(g => slugify(g) === slugify(slug)) : null) ?? null
+
+/** The eight built-in groups, then any admin-made category (QA BUG-10) that has products, A-Z. */
+export const allGroups = (): string[] => {
+  const extra = [...new Set(products.map(p => groupOf(p.category)))].filter(g => !(GROUP_ORDER as readonly string[]).includes(g)).sort()
+  return [...GROUP_ORDER, ...extra]
+}
+export const groupMeta = (g: string) => GROUP_META[g] ?? { tint: '#2f6b4f', word: 'GROW', short: g }
 
 export const productImg = (p: Product) => p.imageUrl || p.sheetImageUrl || '/images/branding/indus/indus-emblem-transparent.png'
 

@@ -25,7 +25,7 @@ try {
 
   await page.goto(`${BASE}/admin`)
   await page.getByLabel('Email').fill('admin@induscropcare.com')
-  await page.getByLabel('Password').fill('Admin#12345')
+  await page.getByLabel('Password', { exact: true }).fill('Admin#12345')
   await page.getByRole('button', { name: 'Sign in' }).click()
   await page.getByRole('heading', { name: 'Dashboard' }).waitFor()
   await page.getByRole('navigation', { name: 'Admin' }).getByRole('link', { name: 'Site settings', exact: true }).click()

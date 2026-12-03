@@ -17,7 +17,8 @@ export const groupOf = c =>
   : /biofert/i.test(c) ? 'Biofertilizers'
   : /water-soluble/i.test(c) ? 'Water-Soluble Fertilizers'
   : /organic/i.test(c) ? 'Organic Fertilizers'
-  : 'Micronutrients'
+  : /nutrient/i.test(c) || !c?.trim() ? 'Micronutrients'
+  : c.trim()
 
 /** Singular buyer word for a product category ("Insecticide", "Water-Soluble Fertilizer"). */
 export const kindOf = c =>

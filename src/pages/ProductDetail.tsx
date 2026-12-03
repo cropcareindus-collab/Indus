@@ -1,6 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { AutoRail } from '../components/ui/AutoRail'
 import { products, groupOf, loadProductFull, liveFull, type Product } from '../lib/data'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { productTitle, productDescription, productAlt, productLd, ogFor, waEnquiry } from '../lib/seo-meta.mjs'
@@ -31,8 +30,15 @@ function Detail({ slug }: { slug: string }) {
   const [zoomOpen, setZoomOpen] = useState(false)
   const { map: cutMap, ready } = useCutoutsState()
   const cut = cutMap[p.slug]
-  const related = useMemo(() => products.filter(x => x.id !== p.id && groupOf(x.category) === g).slice(0, 8), [p.id, g])
-  const idx = products.findIndex(x => x.id === p.id)
+  // QA BUG-07: browse the catalogue four at a time (catalogue order), starting right after this product
+  const catalogue = useMemo(() => [...products].sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999)), [])
+  const idx = catalogue.findIndex(x => x.id === p.id)
+  const BATCH = 4
+  const firstStart = Math.max(0, Math.min(idx + 1, catalogue.length - BATCH))
+  const [start, setStart] = useState(firstStart)
+  useEffect(() => { setStart(firstStart) }, [firstStart])
+  const batch = catalogue.slice(start, start + BATCH)
+  const canPrev = start > 0, canNext = start + BATCH < catalogue.length
   const enquiry = `Hello Indus Crop Care, I want details of ${p.name} (${p.code})${p.formulation ? `, ${p.formulation}` : ''}.`
   const waEnq = waEnquiry(enquiry, `/products/${p.slug}`)
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, { name: g, path: `/products?group=${slugify(g)}` }, { name: p.name, path: `/products/${p.slug}` }]
@@ -168,25 +174,25 @@ function Detail({ slug }: { slug: string }) {
         </Reveal>
       </section>
 
-      {related.length > 0 && (
-        <section className="container-site pb-16 md:pb-24">
+      {batch.length > 0 && (
+        <section className="container-site pb-16 md:pb-24" aria-labelledby="more-products">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Eyebrow>More {g.toLowerCase()}</Eyebrow>
-              <h2 className="mt-4 font-display text-[32px] font-extrabold tracking-[-0.03em] text-ink md:text-[46px]">From the same <span className="text-leaf-700">family</span></h2>
+              <Eyebrow>Catalogue</Eyebrow>
+              <h2 id="more-products" className="mt-4 font-display text-[32px] font-extrabold tracking-[-0.03em] text-ink md:text-[46px]">More Indus <span className="text-leaf-700">products</span></h2>
             </div>
             <Pill to={`/products?group=${slugify(g)}`} variant="outline">View all {g.toLowerCase()} <Arrow /></Pill>
           </div>
-          <AutoRail label={`More ${g.toLowerCase()}`} className="mt-8" pad="-mx-4 scroll-px-4 px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:px-0" trackClassName="pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible" controlsClassName="mt-2 lg:hidden">
-            {related.slice(0, 4).map(r => (
-              <div key={r.id} className="flex w-[62%] shrink-0 snap-start sm:w-[40%] lg:w-auto [&>*]:w-full"><ProductCard p={r} /></div>
-            ))}
-          </AutoRail>
-          <div className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6 text-[14px] font-semibold">
-            {idx > 0 ? <Link className="inline-flex min-h-11 items-center rounded-full text-ink/70 hover:text-leaf-700" to={`/products/${products[idx - 1].slug}`}>← {products[idx - 1].name}</Link> : <span />}
-            <span className="text-ink/70">{pad2(idx + 1)} / {products.length}</span>
-            {idx < products.length - 1 ? <Link className="inline-flex min-h-11 items-center justify-end rounded-full text-right text-ink/70 hover:text-leaf-700" to={`/products/${products[idx + 1].slug}`}>{products[idx + 1].name} →</Link> : <span />}
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4" aria-live="polite">
+            {batch.map(r => <div key={r.id} className="flex [&>*]:w-full"><ProductCard p={r} /></div>)}
           </div>
+          <nav aria-label="Browse products four at a time" className="mt-10 flex items-center justify-between gap-3 border-t border-ink/10 pt-6">
+            <BatchBtn dir="prev" disabled={!canPrev} onClick={() => setStart(s => Math.max(0, s - BATCH))} />
+            <span className="text-center text-[14px] font-semibold tabular-nums text-ink/70">
+              <span className="text-ink">{pad2(start + 1)}–{pad2(start + batch.length)}</span> / {catalogue.length}
+            </span>
+            <BatchBtn dir="next" disabled={!canNext} onClick={() => setStart(s => Math.min(catalogue.length - BATCH, s + BATCH))} />
+          </nav>
         </section>
       )}
 
@@ -217,3 +223,14 @@ function Detail({ slug }: { slug: string }) {
   )
 }
 
+
+/** PREVIOUS / NEXT pill for the four-at-a-time catalogue browser (QA BUG-07). Disabled at either end. */
+function BatchBtn({ dir, disabled, onClick }: { dir: 'prev' | 'next'; disabled: boolean; onClick: () => void }) {
+  const next = dir === 'next'
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} aria-label={next ? 'Next four products' : 'Previous four products'}
+      className="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-[14px] font-bold tracking-wide text-leaf-800 ring-1 ring-leaf-700/25 transition hover:bg-leaf-50 hover:ring-leaf-700/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-600 disabled:pointer-events-none disabled:opacity-35">
+      {!next && <span aria-hidden>←</span>}{next ? 'NEXT' : 'PREVIOUS'}{next && <span aria-hidden>→</span>}
+    </button>
+  )
+}

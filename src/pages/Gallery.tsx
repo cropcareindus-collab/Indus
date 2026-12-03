@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { gallery, waLink } from '../lib/data'
+import { gallery, waLink, type GalleryItem } from '../lib/data'
 import { useLive } from '../lib/live'
 import { useSeo, breadcrumbLd } from '../lib/seo'
 import { PageHero, Pill, Reveal, WaIcon, pad2 } from '../components/pages/kit'
@@ -9,7 +9,9 @@ import dims from '../components/pages/galleryDims.json'
 
 /** Phone photos carry a "GPS Map Camera" stamp at the bottom: show them cropped above it (events are clean). */
 const CROP = 0.25
-const frame = (id: string, category: string) => {
+const isVideo = (g: GalleryItem) => g.mediaType === 'video' && !!g.videoUrl
+const frame = (id: string, category: string, g?: GalleryItem) => {
+  if (g && isVideo(g)) return { aspectRatio: g.width && g.height ? `${g.width} / ${g.height}` : '16 / 9', c: 0 }
   const d = (dims as Record<string, number[]>)[id]
   const c = category === 'Corporate Events' ? 0 : CROP
   return d ? { aspectRatio: `${d[0]} / ${Math.round(d[1] * (1 - c))}`, c } : { aspectRatio: '4 / 3', c }
@@ -17,13 +19,21 @@ const frame = (id: string, category: string) => {
 const opt = (id: string, w: 800 | 1600) => `/media/opt/gallery/${id}-${w}.webp`
 
 const CATS = ['Field Trials & Crop Health', 'Farmer Interactions', 'Farmer Seminars', 'Distribution Network', 'Corporate Events']
+/** Same key the admin uses: case-, space- and hyphen-insensitive. */
+const catKey = (s: unknown) => String(s ?? '').toLowerCase().replace(/[\s\-_]+/g, '')
 
 export default function Gallery() {
   const [params, setParams] = useSearchParams()
-  const cat = CATS.find(c => slugify(c) === params.get('cat')) ?? null
   const live = useLive()
-  const items = useMemo(() => gallery.filter(g => !cat || g.category === cat), [cat, live])
-  const counts = useMemo(() => Object.fromEntries(CATS.map(c => [c, gallery.filter(g => g.category === c).length])), [live])
+  // built-in tabs always; admin-made categories only once a published item uses them
+  const cats = useMemo(() => {
+    const seen = new Set(CATS.map(catKey)); const extra: string[] = []
+    for (const g of gallery) { const k = catKey(g.category); if (k && !seen.has(k)) { seen.add(k); extra.push(String(g.category).trim()) } }
+    return [...CATS, ...extra.sort((a, b) => a.localeCompare(b))]
+  }, [live])
+  const cat = cats.find(c => slugify(c) === params.get('cat')) ?? null
+  const items = useMemo(() => gallery.filter(g => !cat || catKey(g.category) === catKey(cat)), [cat, live])
+  const counts = useMemo(() => Object.fromEntries(cats.map(c => [c, gallery.filter(g => catKey(g.category) === catKey(c)).length])), [cats, live])
   const [open, setOpen] = useState<number | null>(null)
 
   useSeo({
@@ -50,7 +60,7 @@ export default function Gallery() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="pg-noscroll pg-fade-x -mx-4 flex min-w-0 flex-1 basis-full gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:basis-auto md:flex-wrap md:px-0" role="group" aria-label="Filter photos">
             <Tab active={!cat} label="All" n={gallery.length} onClick={() => setParams({}, { replace: true, preventScrollReset: true })} />
-            {CATS.map(c => <Tab key={c} active={cat === c} label={c} n={counts[c]} onClick={() => setParams(cat === c ? {} : { cat: slugify(c) }, { replace: true, preventScrollReset: true })} />)}
+            {cats.map(c => <Tab key={c} active={cat === c} label={c} n={counts[c]} onClick={() => setParams(cat === c ? {} : { cat: slugify(c) }, { replace: true, preventScrollReset: true })} />)}
           </div>
           <p className="ml-auto text-[14px] font-semibold text-ink/70" aria-live="polite"><span className="text-ink">{pad2(items.length)}</span> / {gallery.length}</p>
         </div>
@@ -58,7 +68,7 @@ export default function Gallery() {
         <div className="pg-masonry mt-8">
           {items.map((g, i) => (
             <Reveal key={g.id} delay={(i % 4) * 60} className="mb-2.5 break-inside-avoid sm:mb-4 md:mb-5">
-              <button type="button" onClick={() => setOpen(i)} className="pg-card pg-lift group block w-full overflow-hidden p-1.5 text-left sm:p-2" aria-label={`Open photo: ${g.title}`}>
+              {isVideo(g) ? <VideoCard g={g} /> : <button type="button" onClick={() => setOpen(i)} className="pg-card pg-lift group block w-full overflow-hidden p-1.5 text-left sm:p-2" aria-label={`Open photo: ${g.title}`}>
                 <div className="relative overflow-hidden rounded-[16px] sm:rounded-[18px]" style={{ aspectRatio: frame(g.id, g.category).aspectRatio }}>
                   <img src={opt(g.id, 800)} srcSet={`${opt(g.id, 800)} 800w, ${opt(g.id, 1600)} 1600w`} sizes="(min-width: 960px) 30vw, 50vw" alt={g.altText ?? g.title} loading={i < 6 ? 'eager' : 'lazy'} decoding="async"
                     onError={e => { const t = e.currentTarget; t.removeAttribute('srcset'); if (t.src !== g.imageUrl) t.src = g.imageUrl }}
@@ -68,7 +78,7 @@ export default function Gallery() {
                   <p className="hidden text-[11.5px] font-bold uppercase tracking-[0.12em] text-leaf-700 sm:block">{g.category}</p>
                   <p className="font-display text-[13.5px] font-extrabold leading-snug text-ink sm:mt-1 sm:text-[16px]">{g.title}</p>
                 </div>
-              </button>
+              </button>}
             </Reveal>
           ))}
         </div>
@@ -84,6 +94,22 @@ export default function Gallery() {
 
       {open !== null && items[open] && <Lightbox items={items} index={open} setIndex={setOpen} />}
     </div>
+  )
+}
+
+/** Video items play in place (a <video> cannot sit inside the photo card's button). Nothing downloads until play. */
+function VideoCard({ g }: { g: GalleryItem }) {
+  return (
+    <figure className="pg-card pg-lift block w-full overflow-hidden p-1.5 sm:p-2" data-testid="gallery-video">
+      <div className="relative overflow-hidden rounded-[16px] bg-[#06140d] sm:rounded-[18px]" style={{ aspectRatio: frame(g.id, g.category, g).aspectRatio }}>
+        <video src={g.videoUrl} poster={g.posterUrl || g.imageUrl || undefined} controls playsInline preload="none" controlsList="nodownload"
+          aria-label={`Video: ${g.title}`} className="absolute inset-0 h-full w-full object-cover" />
+      </div>
+      <figcaption className="px-1.5 pb-1.5 pt-2.5 sm:px-2 sm:pb-2 sm:pt-3">
+        <p className="hidden text-[11.5px] font-bold uppercase tracking-[0.12em] text-leaf-700 sm:block">{g.category} · Video</p>
+        <p className="font-display text-[13.5px] font-extrabold leading-snug text-ink sm:mt-1 sm:text-[16px]">{g.title}</p>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -119,7 +145,7 @@ function Lightbox({ items, index, setIndex }: { items: typeof gallery; index: nu
     return () => window.removeEventListener('keydown', k)
   }, [close, go])
   useEffect(() => { // preload neighbours
-    [1, -1].forEach(d => { const n = items[(index + d + items.length) % items.length]; if (n) { const im = new Image(); im.src = opt(n.id, 1600) } })
+    [1, -1].forEach(d => { const n = items[(index + d + items.length) % items.length]; if (n && !isVideo(n)) { const im = new Image(); im.src = opt(n.id, 1600) } })
   }, [index, items])
 
   return (
@@ -139,9 +165,9 @@ function Lightbox({ items, index, setIndex }: { items: typeof gallery; index: nu
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 py-3 sm:px-20" onClick={e => { if (e.target === e.currentTarget) close() }}>
-        <div key={g.id} className="relative max-h-full max-w-full overflow-hidden rounded-[20px] shadow-2xl" style={{ aspectRatio: frame(g.id, g.category).aspectRatio, height: '100%', animation: 'pg-lb .35s cubic-bezier(.2,.7,.2,1)' }}>
-          <img src={opt(g.id, 1600)} alt={g.altText ?? g.title} onError={e => { const t = e.currentTarget; if (t.src !== g.imageUrl) t.src = g.imageUrl }}
-            className="absolute inset-0 h-full w-full object-cover object-top" style={{ height: `${100 / (1 - frame(g.id, g.category).c)}%` }} />
+        <div key={g.id} className="relative max-h-full max-w-full overflow-hidden rounded-[20px] shadow-2xl" style={{ aspectRatio: frame(g.id, g.category, g).aspectRatio, height: '100%', animation: 'pg-lb .35s cubic-bezier(.2,.7,.2,1)' }}>
+          {isVideo(g) ? <video src={g.videoUrl} poster={g.posterUrl || g.imageUrl || undefined} controls playsInline preload="metadata" aria-label={`Video: ${g.title}`} className="absolute inset-0 h-full w-full bg-black object-contain" /> : <img src={opt(g.id, 1600)} alt={g.altText ?? g.title} onError={e => { const t = e.currentTarget; if (t.src !== g.imageUrl) t.src = g.imageUrl }}
+            className="absolute inset-0 h-full w-full object-cover object-top" style={{ height: `${100 / (1 - frame(g.id, g.category).c)}%` }} />}
         </div>
         <style>{`@keyframes pg-lb{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){img{animation:none!important}}`}</style>
         {[-1, 1].map(d => (

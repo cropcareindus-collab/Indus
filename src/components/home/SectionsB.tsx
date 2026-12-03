@@ -53,7 +53,7 @@ export function FieldProof() {
               <button key={g.id} type="button" tabIndex={off === 0 ? 0 : -1} aria-hidden={off !== 0} onClick={() => { hold.current = Date.now(); go(1) }}
                 className="absolute inset-0 block overflow-hidden rounded-[28px] border-[6px] border-white bg-white text-left shadow-[0_30px_60px_-30px_rgba(12,26,18,.55)] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
                 style={{ transform: `translate3d(${off * 18}px, ${off * -14}px, ${-off * 60}px) rotate(${off === 0 ? 0 : off % 2 ? 4 : -3}deg)`, opacity: visible ? 1 - off * .12 : 0, zIndex: n - off, pointerEvents: off === 0 ? 'auto' : 'none' }}>
-                {Math.abs(off) < 4 || off > n - 2 ? <Img src={opt(g.imageUrl, 800)} fallback={g.imageUrl} alt={g.altText || g.title} className="size-full" imgClassName="h-[134%]!" position="50% 0%" rounded={false} /> : null}
+                {Math.abs(off) < 4 || off > n - 2 ? <DeckPhoto url={g.imageUrl} alt={g.altText || g.title} /> : null}
                 <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-ink backdrop-blur">{pad2(k + 1)}</span>
               </button>
             )
@@ -224,5 +224,21 @@ export function Network() {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Field-proof deck photo (QA BUG-05). Portrait photos fill the portrait card from the 1600 px copy; a landscape
+ * photo is shown whole (contain) over a soft blurred copy of itself, so it is never cropped and blown up into blur. */
+function DeckPhoto({ url, alt }: { url: string; alt: string }) {
+  const [wide, setWide] = useState(false)
+  const src = opt(url, 1600)
+  const onLoad = (e: React.SyntheticEvent<HTMLImageElement>) => { const t = e.currentTarget; if (t.naturalWidth > t.naturalHeight * 1.05) setWide(true) }
+  const onError = (e: React.SyntheticEvent<HTMLImageElement>) => { const t = e.currentTarget; if (!t.src.endsWith(url)) t.src = url }
+  return (
+    <span className="absolute inset-0 block overflow-hidden bg-leaf-950">
+      {wide && <img src={src} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-xl" decoding="async" />}
+      <img src={src} alt={alt} onLoad={onLoad} onError={onError} loading="lazy" decoding="async"
+        className={`absolute inset-0 size-full ${wide ? 'object-contain' : 'object-cover object-[50%_20%]'}`} />
+    </span>
   )
 }

@@ -17,7 +17,9 @@ const read = f => JSON.parse(readFileSync(resolve(root, 'src/data', f), 'utf8'))
 const products = read('products.json').filter(p => p.isPublished !== false)
 const seeds = read('seeds.json').filter(s => s.isPublished !== false)
 const cutouts = new Set(JSON.parse(readFileSync(resolve(root, 'public/media/cutouts/manifest.json'), 'utf8')))
-const GROUP_ORDER = ['Insecticides', 'Herbicides', 'Fungicides & Bactericides', 'Bio Stimulants & PGR', 'Biofertilizers', 'Water-Soluble Fertilizers', 'Organic Fertilizers', 'Micronutrients']
+const BASE_GROUPS = ['Insecticides', 'Herbicides', 'Fungicides & Bactericides', 'Bio Stimulants & PGR', 'Biofertilizers', 'Water-Soluble Fertilizers', 'Organic Fertilizers', 'Micronutrients']
+// + admin-made categories (QA BUG-10), each its own group after the built-in eight
+const GROUP_ORDER = [...BASE_GROUPS, ...[...new Set(products.map(p => groupOf(p.category)))].filter(g => !BASE_GROUPS.includes(g)).sort()]
 const slugify = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 

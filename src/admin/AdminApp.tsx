@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type FormEvent } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Routes, Route, NavLink, Navigate, Link } from 'react-router-dom'
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, type User } from 'firebase/auth'
 import { auth, roleOf, type Role } from './fb'
@@ -78,7 +78,7 @@ function Login() {
         <p className="mt-1 text-[15px] text-ink/60">Manage products, seeds, gallery and enquiries.</p>
         <div className="mt-6 space-y-4">
           <Field label="Email"><Input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required name="email" /></Field>
-          <Field label="Password"><Input type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} required name="password" /></Field>
+          <PasswordField value={pw} onChange={setPw} />
           {err && <Notice kind="err">{err}</Notice>}
           {msg && <Notice>{msg}</Notice>}
           <Btn type="submit" className="w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</Btn>
@@ -86,6 +86,50 @@ function Login() {
         </div>
         <p className="mt-4 text-center text-[13px] text-ink/50"><Link to="/" className="hover:underline">← Back to website</Link></p>
       </form>
+    </div>
+  )
+}
+
+/** Reveal lasts exactly this long, then the field masks itself again. */
+const REVEAL_MS = 1000
+
+/**
+ * Password with an always-visible eye button. The browser's own reveal icon (Edge ::-ms-reveal) is hidden:
+ * it only shows while typing in a focused, freshly filled field and vanishes on blur, which is why the old
+ * field's eye "disappeared". The value lives only in React state; it is never logged or stored.
+ */
+function PasswordField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [shown, setShown] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  const stop = () => { if (timer.current !== undefined) { window.clearTimeout(timer.current); timer.current = undefined } }
+  useEffect(() => stop, [])
+  const toggle = () => {
+    stop()
+    if (shown) return setShown(false)
+    setShown(true)
+    timer.current = window.setTimeout(() => { timer.current = undefined; setShown(false) }, REVEAL_MS)
+  }
+  return (
+    <div>
+      <label htmlFor="admin-password" className="mb-1.5 block text-[13px] font-semibold text-ink/75">Password</label>
+      <div className="relative">
+        <Input id="admin-password" type={shown ? 'text' : 'password'} autoComplete="current-password" value={value} onChange={e => onChange(e.target.value)}
+          required name="password" spellCheck={false} autoCapitalize="off" autoCorrect="off"
+          className="!pr-14 [&::-ms-clear]:hidden [&::-ms-reveal]:hidden" />
+        <button type="button" onClick={toggle} aria-label={shown ? 'Hide password' : 'Show password'} aria-pressed={shown} aria-controls="admin-password"
+          title={shown ? 'Hide password' : 'Show password (1 second)'} data-testid="pw-toggle"
+          className="absolute right-1.5 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full text-ink/60 transition hover:bg-leaf-50 hover:text-leaf-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500">
+          {shown ? (
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2.5 12 2.5 12s3.5 7 9.5 7a9.6 9.6 0 0 0 5.4-1.6" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" /><circle cx="12" cy="12" r="3" />
+            </svg>
+          )}
+        </button>
+      </div>
     </div>
   )
 }

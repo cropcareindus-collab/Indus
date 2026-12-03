@@ -1,10 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
-import { listRows, saveRow, setHidden, removeRow, slugify, type Kind, type Row, type Rec } from '../store'
+import { listRows, saveRow, setHidden, removeRow, slugify, getCustomCats, addCustomCat, type Kind, type Row, type Rec } from '../store'
+import { buildCats, optionsFor, catKey, PRODUCT_BUILTIN } from '../categories'
+import CategoryPicker from '../CategoryPicker'
 import { groupOf } from '../../lib/data'
+import { GROUP_ORDER } from '../../components/catalog/catalog'
 import { Btn, Field, Input, Area, Select, Toggle, Badge, PageHead, Notice, ImageField, card } from '../ui'
 import { PublishButton } from '../AdminApp'
 
 const linesToSpecs = (s: string) => s.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return i > 0 ? { label: l.slice(0, i).trim(), value: l.slice(i + 1).trim() } : { label: l, value: '' } })
+/** Which website group a product category lands in (lib/data groupOf); a new admin-made name becomes its own filter. */
+const groupHint = (c: string) => {
+  const g = groupOf(c)
+  return c.trim() && !(GROUP_ORDER as readonly string[]).includes(g) ? `Group on the website: ${g} (its own filter on the Products page after the next site update).` : `Group on the website: ${g}`
+}
 const specsToLines = (a: unknown) => Array.isArray(a) ? a.map((s: any) => `${s.label}: ${s.value}`).join('\n') : ''
 
 export default function Catalog({ kind }: { kind: Kind }) {
@@ -20,10 +28,11 @@ export default function Catalog({ kind }: { kind: Kind }) {
   const load = () => listRows(kind).then(setRows).catch(x => setErr((x as Error).message))
   useEffect(() => { setRows(null); setEdit(null); load() }, [kind])
 
-  const groups = useMemo(() => [...new Set((rows ?? []).map(groupFn))].sort(), [rows])
+  // seeds: crop names de-duplicated case/space-insensitively (products: website groups, already unique)
+  const groups = useMemo(() => kind === 'product' ? [...new Set((rows ?? []).map(groupFn))].sort() : buildCats([], [], (rows ?? []).map(groupFn)).map(o => o.value), [rows])
   const list = useMemo(() => {
     const n = q.trim().toLowerCase()
-    return (rows ?? []).filter(r => (!group || groupFn(r) === group) && (!n || [r.name, r.code, r.formulation, r.category, r.slug].some(v => String(v ?? '').toLowerCase().includes(n))))
+    return (rows ?? []).filter(r => (!group || (kind === 'product' ? groupFn(r) === group : catKey(groupFn(r)) === catKey(group))) && (!n || [r.name, r.code, r.formulation, r.category, r.slug].some(v => String(v ?? '').toLowerCase().includes(n))))
       .sort((a, b) => (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999))
   }, [rows, q, group])
 
@@ -89,6 +98,15 @@ function Editor({ kind, init, isNew, existing, groups, onCancel, onSaved }: { ki
   const [specs, setSpecs] = useState(specsToLines(init.specifications))
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const [customCats, setCustomCats] = useState<string[]>([])
+  useEffect(() => { if (kind === 'product') getCustomCats().then(c => setCustomCats(c.product)).catch(() => {}) }, [kind])
+  const catOpts = useMemo(() => optionsFor(buildCats(PRODUCT_BUILTIN, customCats, existing.map(x => x.category)), r.category), [customCats, existing, r.category])
+  const createCat = async (name: string) => {
+    const fresh = (await getCustomCats()).product
+    if (fresh.some(c => catKey(c) === catKey(name))) { setCustomCats(fresh); return }
+    await addCustomCat('product', name)
+    setCustomCats([...fresh, name])
+  }
   const set = (k: string) => (e: { target: { value: string } }) => setR(v => ({ ...v, [k]: e.target.value }))
   const autoSlug = (x: Rec) => slugify(kind === 'product' ? `indus ${x.name} ${x.formulation ?? ''}` : `${x.name} ${x.code}`)
 
@@ -121,15 +139,13 @@ function Editor({ kind, init, isNew, existing, groups, onCancel, onSaved }: { ki
         <Field label="Code"><Input name="code" value={r.code ?? ''} onChange={set('code')} placeholder={kind === 'product' ? 'ICC-140' : 'IAS 410'} /></Field>
         {kind === 'product' ? (
           <>
-            <Field label="Category" hint={`Group on the website: ${groupOf(String(r.category ?? ''))}`}>
-              <Input name="category" list="cats" value={r.category ?? ''} onChange={set('category')} />
-              <datalist id="cats">{['Insecticides', 'Herbicides', 'Fungicides', 'Micronutrients', 'Water-Soluble Fertilizers', 'Organic Fertilizers', 'Biofertilizers', 'Bio Stimulants', ...groups].map(g => <option key={g} value={g} />)}</datalist>
-            </Field>
+            <CategoryPicker label="Category" name="category" value={String(r.category ?? '')} options={catOpts}
+              onChange={v => setR(x => ({ ...x, category: v }))} onCreate={createCat} hint={groupHint(String(r.category ?? ''))} />
             <Field label="Formulation"><Input name="formulation" value={r.formulation ?? ''} onChange={set('formulation')} placeholder="Diafenthiuron 50% WP" /></Field>
           </>
         ) : (
           <>
-            <Field label="Crop"><Input name="category" list="crops" value={r.category ?? ''} onChange={set('category')} /><datalist id="crops">{groups.map(g => <option key={g} value={g} />)}</datalist></Field>
+            <Field label="Crop"><Input name="category" list="crops" value={r.category ?? ''} onChange={set('category')} /><datalist id="crops">{buildCats([], [], [...groups, ...existing.map(x => x.category)]).map(g => <option key={g.value} value={g.value} />)}</datalist></Field>
             <Field label="Crop in Telugu"><Input name="categoryTelugu" value={r.categoryTelugu ?? ''} onChange={set('categoryTelugu')} lang="te" /></Field>
           </>
         )}

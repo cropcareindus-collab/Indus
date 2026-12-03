@@ -26,6 +26,45 @@ export async function uploadImage(file: File, folder: string): Promise<string> {
   return String(j.secure_url).replace('/image/upload/', '/image/upload/f_auto,q_auto/')
 }
 
+export const VIDEO_MAX_MB = 100
+export type VideoUpload = { videoUrl: string; posterUrl: string; width?: number; height?: number }
+/** Checks a chosen video before upload. Returns an error message, or '' when it is fine. */
+export function videoProblem(file: { type: string; size: number; name?: string }): string {
+  const t = file.type || (/\.webm$/i.test(file.name ?? '') ? 'video/webm' : /\.mp4$/i.test(file.name ?? '') ? 'video/mp4' : '')
+  if (!/^video\/(mp4|webm)$/.test(t)) return 'Please choose an MP4 or WebM video.'
+  if (file.size > VIDEO_MAX_MB * 1024 * 1024) return `Video is larger than ${VIDEO_MAX_MB} MB (this one is ${Math.ceil(file.size / 1024 / 1024)} MB). Please trim or compress it.`
+  if (!file.size) return 'This video file is empty.'
+  return ''
+}
+/** Cloudinary poster frame (first frame, JPG) for a Cloudinary video URL. */
+export const posterOf = (videoUrl: string) => /res\.cloudinary\.com\/.+\/video\/upload\//.test(videoUrl)
+  ? videoUrl.replace('/video/upload/', '/video/upload/so_0,f_jpg,q_auto,w_1280/').replace(/\.(mp4|webm|mov)(\?.*)?$/i, '.jpg')
+  : ''
+
+/** Unsigned video upload (same Cloudinary account + preset as images, resource_type video), with progress 0-100. */
+export function uploadVideo(file: File, folder: string, onProgress?: (pct: number) => void): Promise<VideoUpload> {
+  const bad = videoProblem(file)
+  if (bad) return Promise.reject(new Error(bad))
+  return new Promise((resolve, reject) => {
+    const fd = new FormData()
+    fd.append('file', file)
+    fd.append('upload_preset', PRESET)
+    fd.append('folder', `indas_agri/${folder}`)
+    const x = new XMLHttpRequest()
+    x.open('POST', `https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`)
+    x.upload.onprogress = e => { if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100)) }
+    x.onerror = () => reject(new Error('Upload failed. Check your internet and try again.'))
+    x.onload = () => {
+      let j: any = {}
+      try { j = JSON.parse(x.responseText) } catch { /* not JSON */ }
+      if (x.status < 200 || x.status >= 300 || !j.secure_url) return reject(new Error(j?.error?.message || `Upload failed (${x.status})`))
+      const videoUrl = String(j.secure_url)
+      resolve({ videoUrl, posterUrl: posterOf(videoUrl), width: Number(j.width) || undefined, height: Number(j.height) || undefined })
+    }
+    x.send(fd)
+  })
+}
+
 export const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90)
 
 type Vis = { hiddenIds: string[]; deletedIds: string[] }
@@ -84,6 +123,21 @@ export async function setHidden(kind: Kind | 'gallery', r: Row, hidden: boolean)
 export async function removeRow(kind: Kind | 'gallery', r: Row) {
   await deleteDoc(doc(db, kind === 'gallery' ? 'gallery' : 'products', r.id))
   await setVis(r.id, 'delete')
+}
+
+/* Categories: built-in lists live in code; admin-made ones in siteSettings/categories (public read, admin write). */
+export type CatKind = 'product' | 'gallery'
+const catRef = () => doc(db, 'siteSettings', 'categories')
+export async function getCustomCats(): Promise<Record<CatKind, string[]>> {
+  const d = (await getDoc(catRef())).data() ?? {}
+  const arr = (v: unknown) => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x.trim()) : []
+  return { product: arr(d.product), gallery: arr(d.gallery) }
+}
+export async function addCustomCat(kind: CatKind, name: string) {
+  await setDoc(catRef(), { [kind]: arrayUnion(name), updatedAt: serverTimestamp(), updatedBy: auth.currentUser?.email ?? '' }, { merge: true })
+}
+export async function removeCustomCat(kind: CatKind, name: string) {
+  await setDoc(catRef(), { [kind]: arrayRemove(name), updatedAt: serverTimestamp(), updatedBy: auth.currentUser?.email ?? '' }, { merge: true })
 }
 
 /* Enquiries */

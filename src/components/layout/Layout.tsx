@@ -86,13 +86,15 @@ function PauseOffscreen() {
   return null
 }
 
+/** Back to the top on a NEW page only. Query-string updates on the same page (search box, category chips,
+ * sort, gallery tabs) keep the visitor where they are: QA BUG-01 / BUG-12, the page jumped to the top. */
 function ScrollTop() {
-  const { key, hash } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
     if (hash) return
     if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true })
     window.scrollTo(0, 0)
-  }, [key, hash])
+  }, [pathname, hash])
   return null
 }
 

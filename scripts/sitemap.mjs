@@ -32,7 +32,7 @@ writeFileSync(resolve(root, 'public/sitemap.xml'), xml)
 console.log(`sitemap.xml: ${urls.length} URLs (${products.length} products, ${seeds.length} seeds)`)
 
 // llms-full.txt: company summary, contacts, every product (formulation, group, description) and every seed.
-const groupOf = c => /insecticide/i.test(c) ? 'Insecticides' : /herbicide/i.test(c) ? 'Herbicides' : /fungicide|antibiotic/i.test(c) ? 'Fungicides & Bactericides' : /bio ?stimulant|growth regulator/i.test(c) ? 'Bio Stimulants & PGR' : /biofert/i.test(c) ? 'Biofertilizers' : /water-soluble/i.test(c) ? 'Water-Soluble Fertilizers' : /organic/i.test(c) ? 'Organic Fertilizers' : 'Micronutrients'
+const groupOf = c => /insecticide/i.test(c) ? 'Insecticides' : /herbicide/i.test(c) ? 'Herbicides' : /fungicide|antibiotic/i.test(c) ? 'Fungicides & Bactericides' : /bio ?stimulant|growth regulator/i.test(c) ? 'Bio Stimulants & PGR' : /biofert/i.test(c) ? 'Biofertilizers' : /water-soluble/i.test(c) ? 'Water-Soluble Fertilizers' : /organic/i.test(c) ? 'Organic Fertilizers' : /nutrient/i.test(c) || !c?.trim() ? 'Micronutrients' : c.trim()
 const short = readFileSync(resolve(root, 'public/llms.txt'), 'utf8').split(/\r?\n## Main pages/)[0].trim()
 const groups = [...new Set(products.map(p => groupOf(p.category)))]
 const full = [

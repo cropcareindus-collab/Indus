@@ -47,7 +47,7 @@ for (const [vp, width, height] of [['1440', 1440, 900], ['390', 390, 844]].filte
   })
   await step('wrong password shows an error', async () => {
     await page.getByLabel('Email').fill('admin@induscropcare.com')
-    await page.getByLabel('Password').fill('wrong-password')
+    await page.getByLabel('Password', { exact: true }).fill('wrong-password')
     await page.getByRole('button', { name: 'Sign in' }).click()
     await page.getByRole('alert').filter({ hasText: 'Wrong email or password' }).waitFor()
     await shot('02-wrong-password')
@@ -58,7 +58,7 @@ for (const [vp, width, height] of [['1440', 1440, 900], ['390', 390, 844]].filte
   })
   await step('plain user is denied', async () => {
     await page.getByLabel('Email').fill('farmer@example.com')
-    await page.getByLabel('Password').fill('Farmer#12345')
+    await page.getByLabel('Password', { exact: true }).fill('Farmer#12345')
     await page.getByRole('button', { name: 'Sign in' }).click()
     await page.getByRole('heading', { name: 'No admin access' }).waitFor()
     await shot('03-denied')
@@ -67,7 +67,7 @@ for (const [vp, width, height] of [['1440', 1440, 900], ['390', 390, 844]].filte
   })
   await step('admin logs in and sees dashboard', async () => {
     await page.getByLabel('Email').fill('admin@induscropcare.com')
-    await page.getByLabel('Password').fill('Admin#12345')
+    await page.getByLabel('Password', { exact: true }).fill('Admin#12345')
     await page.getByRole('button', { name: 'Sign in' }).click()
     await page.getByRole('heading', { name: 'Dashboard' }).waitFor()
     await page.getByText('Products live').waitFor()
@@ -85,7 +85,7 @@ for (const [vp, width, height] of [['1440', 1440, 900], ['390', 390, 844]].filte
     await page.getByTestId('new-item').click()
     await page.locator('input[name=name]').fill(name)
     await page.locator('input[name=code]').fill(`ICC-9${vp}`)
-    await page.locator('input[name=category]').fill('Insecticides')
+    await page.locator('select[name=category]').selectOption('Insecticides')
     await page.locator('input[name=formulation]').fill('Testamide 10% SC')
     await page.locator('textarea[name=shortDescription]').fill('QA short description for the test product.')
     await page.locator('textarea[name=description]').fill('QA long description.')
